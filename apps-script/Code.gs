@@ -83,6 +83,7 @@ function doPost(e) {
 
   const first = clean_(d.first, 60), last = clean_(d.last, 60);
   const email = clean_(d.email, 120).toLowerCase(), phone = clean_(d.phone, 30);
+  const donation = clean_(d.donation, 60);
   if (!first || !last || !email || !phone) return fail_('please fill in every field.');
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail_('please check your email address.');
   if (phone.replace(/\D/g, '').length < 10) return fail_('please enter a full phone number.');
@@ -102,7 +103,7 @@ function doPost(e) {
     if (already) return fail_("you're already signed up for this circle 🤍 check your email for the details.");
 
     status = g.taken < g.capacity ? 'confirmed' : 'waitlist';
-    sh.appendRow([new Date(), g.id, g.date, g.title, safe_(first), safe_(last), safe_(email), safe_(phone), status, '']);
+    sh.appendRow([new Date(), g.id, g.date, g.title, safe_(first), safe_(last), safe_(email), safe_(phone), status, donation ? 'donation: ' + safe_(donation) : '']);
     SpreadsheetApp.flush();
   } finally {
     lock.releaseLock();

@@ -177,6 +177,26 @@
   .thanks p{color:var(--muted);margin-top:12px}
   @media (max-width:600px){.signup{padding:42px 24px}.row{grid-template-columns:1fr;gap:0}}
 
+  /* donation step */
+  .give{position:fixed;inset:0;z-index:70;display:grid;place-items:center;padding:20px;background:rgba(59,44,42,.42);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;transition:opacity .25s}
+  .give.open{opacity:1}
+  .give[hidden]{display:none}
+  .give-card{position:relative;overflow:hidden;width:100%;max-width:460px;background:var(--paper);border-radius:26px;padding:46px 38px 30px;text-align:center;transform:translateY(16px) scale(.98);transition:transform .35s cubic-bezier(.2,.7,.2,1);box-shadow:0 40px 80px -30px rgba(40,28,26,.5)}
+  .give.open .give-card{transform:none}
+  .give-geo{position:absolute;width:300px;height:300px;right:-110px;top:-110px;color:var(--rose);opacity:.22;pointer-events:none;animation:spin 120s linear infinite}
+  .give h3{font-size:34px;margin:10px 0 12px}
+  .give p{color:var(--muted);font-size:15.5px}
+  .give .amount{display:block;font-family:var(--serif);font-style:italic;font-size:20px;color:var(--terracotta);margin-top:8px}
+  .give-amounts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:24px 0 10px}
+  .give-amounts a{display:block;text-decoration:none;padding:13px 0;border:1px solid var(--line);border-radius:14px;font-family:var(--serif);font-size:21px;color:var(--cocoa);transition:all .2s}
+  .give-amounts a:hover{border-color:var(--rose)}
+  .give-amounts a.chosen{border-color:var(--sage-deep);background:var(--sage-deep);color:var(--paper)}
+  .give-hint{display:block;font-size:12.5px;color:var(--muted);margin-bottom:22px}
+  .give .btn{width:100%;padding:16px}
+  .give-later{background:none;border:0;font:inherit;font-size:14px;color:var(--sage-deep);margin-top:14px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+  .give-x{position:absolute;top:14px;right:18px;background:none;border:0;font-size:28px;line-height:1;color:var(--muted);cursor:pointer;z-index:1}
+  @media (prefers-reduced-motion:reduce){.give,.give-card{transition:none}.give-geo{animation:none}}
+
   /* about ovi */
   .ovi .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:80px;align-items:center}
   .ovi .photos{position:relative}
@@ -360,6 +380,25 @@
         <div class="waitnote" id="formNote" aria-live="polite"></div>
       </div>
     </form>
+
+    <div class="give" id="giveModal" role="dialog" aria-modal="true" aria-labelledby="giveTitle" hidden>
+      <div class="give-card">
+        <button class="give-x" id="giveClose" type="button" aria-label="go back to the form">×</button>
+        <div class="give-geo" data-geo="flower"></div>
+        <div class="eyebrow">one last step · optional</div>
+        <h3 id="giveTitle">offer <em>a donation</em></h3>
+        <p>these circles are offered by donation, so they can be open to every woman. if it feels right, you can give now on venmo. <span class="amount">$11 – 33 suggested · no one turned away</span></p>
+        <div class="give-amounts">
+          <a data-give="$11" href="https://venmo.com/?txn=pay&audience=private&recipients=ovitappe&amount=11&note=the%20gathering%20of%20women" target="_blank" rel="noopener">$11</a>
+          <a data-give="$22" href="https://venmo.com/?txn=pay&audience=private&recipients=ovitappe&amount=22&note=the%20gathering%20of%20women" target="_blank" rel="noopener">$22</a>
+          <a data-give="$33" href="https://venmo.com/?txn=pay&audience=private&recipients=ovitappe&amount=33&note=the%20gathering%20of%20women" target="_blank" rel="noopener">$33</a>
+          <a data-give="other" href="https://venmo.com/u/ovitappe" target="_blank" rel="noopener">other</a>
+        </div>
+        <small class="give-hint">opens venmo (@ovitappe) in a new tab. come back here to finish.</small>
+        <button class="btn" id="giveDone" type="button">complete my sign-up</button>
+        <button class="give-later" id="giveLater" type="button">i'll give in person</button>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -541,7 +580,35 @@ function updateNote(){
   else { btn.textContent = "reserve my spot"; note.textContent = ""; }
 }
 
-formEl.addEventListener("submit", async e=>{
+/* step 1: check details. step 2: optional donation pop-up. then submit. */
+const modal = document.getElementById("giveModal");
+let lastFocus = null;
+function openGive(){
+  lastFocus = document.activeElement;
+  modal.hidden = false; document.body.style.overflow = "hidden";
+  modal.querySelectorAll("[data-give]").forEach(a => a.classList.remove("chosen"));
+  document.getElementById("giveDone").textContent = "complete my sign-up";
+  modal.dataset.donation = "";
+  requestAnimationFrame(()=>{ modal.classList.add("open"); document.getElementById("giveDone").focus(); });
+}
+function closeGive(){
+  modal.classList.remove("open"); document.body.style.overflow = "";
+  setTimeout(()=>{ modal.hidden = true; }, 250);
+  if(lastFocus) lastFocus.focus();
+}
+modal.querySelectorAll("[data-give]").forEach(a => a.addEventListener("click", ()=>{
+  modal.querySelectorAll("[data-give]").forEach(x => x.classList.remove("chosen"));
+  a.classList.add("chosen");
+  modal.dataset.donation = "venmo " + a.dataset.give;
+  document.getElementById("giveDone").textContent = "i've given · complete my sign-up";
+}));
+document.getElementById("giveClose").addEventListener("click", closeGive);
+modal.addEventListener("click", e => { if(e.target === modal) closeGive(); });
+addEventListener("keydown", e => { if(e.key === "Escape" && !modal.hidden) closeGive(); });
+document.getElementById("giveDone").addEventListener("click", ()=>{ closeGive(); submitSignup(modal.dataset.donation || "not yet / in person"); });
+document.getElementById("giveLater").addEventListener("click", ()=>{ closeGive(); submitSignup("will give in person"); });
+
+formEl.addEventListener("submit", e=>{
   e.preventDefault();
   const f = e.target, g = selected(), note = document.getElementById("formNote"), btn = document.getElementById("submitBtn");
   if(btn.disabled) return;
@@ -551,7 +618,13 @@ formEl.addEventListener("submit", async e=>{
     const el = f[id]; if(!el.value.trim() || !el.checkValidity()){ el.focus(); note.textContent = "please add your " + names[id] + "."; return; }
   }
   if(f.phone.value.replace(/\D/g,"").length < 10){ f.phone.focus(); note.textContent = "please enter a full phone number."; return; }
+  note.textContent = "";
+  if(isFull(g)) submitSignup(""); // waitlist: no donation ask yet
+  else openGive();
+});
 
+async function submitSignup(donation){
+  const f = formEl, g = selected(), note = document.getElementById("formNote"), btn = document.getElementById("submitBtn");
   btn.disabled = true; btn.textContent = "sending…"; note.textContent = "";
   let status;
   if(DEMO){
@@ -560,7 +633,7 @@ formEl.addEventListener("submit", async e=>{
   } else {
     try{
       const r = await fetch(API_URL, {method:"POST", body: JSON.stringify({
-        gatheringId: g.id, first: f.first.value, last: f.last.value, email: f.email.value, phone: f.phone.value, website: f.website.value })});
+        gatheringId: g.id, first: f.first.value, last: f.last.value, email: f.email.value, phone: f.phone.value, donation, website: f.website.value })});
       const d = await r.json();
       if(!d.ok){ note.textContent = d.error || "something went wrong. please try again."; btn.disabled = false; updateNote(); return; }
       status = d.status;
@@ -577,10 +650,11 @@ formEl.addEventListener("submit", async e=>{
       <h3>${wait ? "you're on the <em>waitlist</em>" : "you're <em>in</em>"}, ${esc(f.first.value.trim().toLowerCase())}</h3>
       <p>${wait ? `ovi will reach out if a spot opens for ${fmt(g.date)}. a note is on its way to your inbox.`
                 : `see you ${fmt(g.date)}, ${esc(g.time)}. ovi will text you the address before the gathering, and a confirmation is on its way to your inbox.`}</p>
+      ${wait || donation.startsWith("venmo") ? "" : `<p style="margin-top:18px">if you'd like to give ahead of time, <a href="https://venmo.com/u/ovitappe" target="_blank" rel="noopener" style="color:var(--terracotta)">ovi's venmo is @ovitappe</a> 🤍</p>`}
       ${DEMO ? `<p style="font-size:13px;margin-top:24px">(preview mode: nothing was sent. <a href="#" onclick="localStorage.removeItem('demoSignups');location.reload();return false">reset</a>)</p>` : ""}
     </div>`;
   load();
-});
+}
 
 load();
 if(!DEMO) setInterval(()=>{ if(!document.hidden) load(); }, 60000); // keep seat counts fresh
