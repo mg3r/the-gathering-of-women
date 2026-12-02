@@ -50,7 +50,7 @@ function setup() {
   s.getRange('I2:I2000').setDataValidation(
     SpreadsheetApp.newDataValidation().requireValueInList(STATUSES, true).setAllowInvalid(false).build());
 
-  if (g.getLastRow() < 2) {
+  if (g.getRange('B2').isBlank()) { // first run: add the first two sundays
     const desc = 'an intimate evening by the fire: tea, warmth, meaningful conversation, and a theme to explore together.';
     g.getRange(2, 1, 2, 7).setValues([
       ['2026-12-06', '2026-12-06', '6:30 – 8:30 pm', "women's circle", "women's circle", desc, 7],
@@ -98,7 +98,7 @@ function doPost(e) {
 
     const sh = sheet_(SIGNUPS_SHEET);
     const rows = sh.getDataRange().getValues().slice(1);
-    const already = rows.some(r => String(r[1]).trim() === g.id &&
+    const already = rows.some(r => idOf_(r[1]) === g.id &&
       String(r[6]).trim().toLowerCase() === email && statusOf_(r[8]) !== 'cancelled');
     if (already) return fail_("you're already signed up for this circle 🤍 check your email for the details.");
 
@@ -126,7 +126,7 @@ function listGatherings_() {
     .filter(r => r[1] !== '' && r[1] != null)
     .map(r => {
       const date = toIsoDate_(r[1], tz);
-      const id = String(r[0] || date).trim();
+      const id = r[0] === '' || r[0] == null ? date : idOf_(r[0]);
       return {
         id: id,
         date: date,
@@ -147,7 +147,7 @@ function listGatherings_() {
 function confirmedCounts_() {
   const counts = {};
   sheet_(SIGNUPS_SHEET).getDataRange().getValues().slice(1).forEach(r => {
-    const id = String(r[1]).trim();
+    const id = idOf_(r[1]);
     if (id && statusOf_(r[8]) === 'confirmed') counts[id] = (counts[id] || 0) + 1;
   });
   return counts;
@@ -202,6 +202,8 @@ function sheet_(name) {
   if (!sh) throw new Error(`missing "${name}" tab. run setup() first.`);
   return sh;
 }
+// sheets can turn an id like 2026-12-06 into a date; compare ids as text either way
+function idOf_(v) { return v instanceof Date ? Utilities.formatDate(v, Session.getScriptTimeZone(), 'yyyy-MM-dd') : String(v == null ? '' : v).trim(); }
 function statusOf_(v) { const s = String(v || '').trim().toLowerCase(); return s || 'confirmed'; }
 function isoToday_() { return Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd'); }
 function toIsoDate_(v, tz) {
