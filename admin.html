@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>edit the page · the gathering of women</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg fill='none' stroke='%23B4705A' stroke-width='1.6'%3E%3Ccircle cx='20' cy='9' r='2'/%3E%3Cpath d='M20 11v25'/%3E%3Cellipse cx='12' cy='14' rx='8' ry='2.6' transform='rotate(-12 12 14)'/%3E%3Cellipse cx='28' cy='14' rx='8' ry='2.6' transform='rotate(12 28 14)'/%3E%3Cellipse cx='13' cy='19.5' rx='7' ry='2.2' transform='rotate(12 13 19.5)'/%3E%3Cellipse cx='27' cy='19.5' rx='7' ry='2.2' transform='rotate(-12 27 19.5)'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Quicksand:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--cream:#F8F2EC;--paper:#FCF8F4;--blush:#F3E2DC;--rose:#C29497;--rose-deep:#9A6B70;--terracotta:#B4705A;--sage:#8E9A7E;--sage-deep:#6F7B60;--cocoa:#3B2C2A;--muted:#7D6A63;--line:#E8D9CF;
+    --serif:"Cormorant Garamond",Georgia,serif;--sans:"Quicksand",system-ui,sans-serif}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--cream);color:var(--cocoa);font-family:var(--sans);font-weight:400;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  h1,h2{font-family:var(--serif);font-weight:400;line-height:1.15}
+  em{font-family:var(--serif);font-style:italic}
+  a{color:var(--sage-deep)}
+  .btn{font:inherit;font-weight:500;font-size:14px;letter-spacing:.05em;padding:13px 26px;border-radius:999px;border:1px solid var(--sage-deep);background:var(--sage-deep);color:var(--paper);cursor:pointer;transition:all .25s}
+  .btn:hover{background:var(--terracotta);border-color:var(--terracotta)}
+  .btn:disabled{opacity:.55;cursor:default}
+  .btn.ghost{background:transparent;color:var(--sage-deep)}
+
+  /* login */
+  .login{min-height:100vh;display:grid;place-items:center;padding:24px}
+  .login form{width:100%;max-width:400px;background:var(--paper);border-radius:24px;padding:44px 36px;text-align:center;box-shadow:0 30px 60px -36px rgba(59,44,42,.4)}
+  .login svg{width:38px;height:38px;color:var(--terracotta);margin-bottom:12px}
+  .login h1{font-size:34px;margin-bottom:6px}
+  .login p{color:var(--muted);font-size:14.5px;margin-bottom:26px}
+  .login input{width:100%;font:inherit;font-size:17px;padding:13px 16px;border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--cocoa);margin-bottom:14px;outline:none}
+  .login input:focus{border-color:var(--terracotta)}
+  .login .btn{width:100%}
+  .msg{min-height:22px;margin-top:12px;font-family:var(--serif);font-style:italic;font-size:17px;color:var(--rose-deep)}
+
+  /* editor */
+  .editor[hidden],.login[hidden]{display:none}
+  header.bar{position:sticky;top:0;z-index:5;background:rgba(248,242,236,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  header.bar .in{max-width:860px;margin:0 auto;padding:14px 22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  header.bar h1{font-size:24px;flex:1;min-width:180px}
+  header.bar .status{font-size:13.5px;color:var(--muted);width:100%;order:3}
+  header.bar .status.ok{color:var(--sage-deep)}
+  header.bar .status.err{color:var(--rose-deep)}
+  main{max-width:860px;margin:0 auto;padding:26px 22px 120px}
+  .intro{background:var(--paper);border-radius:18px;padding:20px 22px;color:var(--muted);font-size:14.5px;margin-bottom:26px}
+  .intro b{color:var(--cocoa);font-weight:500}
+  .intro ul{margin:8px 0 0 18px}
+  .search{width:100%;font:inherit;padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:#fff;margin-bottom:22px;outline:none}
+  .search:focus{border-color:var(--terracotta)}
+  details.group{background:var(--paper);border-radius:18px;margin-bottom:14px;overflow:hidden}
+  details.group summary{cursor:pointer;list-style:none;padding:18px 22px;display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:23px}
+  details.group summary::-webkit-details-marker{display:none}
+  details.group summary::before{content:"+";font-family:var(--sans);font-size:18px;color:var(--terracotta);width:16px}
+  details.group[open] summary::before{content:"–"}
+  details.group summary .count{margin-left:auto;font-family:var(--sans);font-size:12px;color:var(--muted)}
+  details.group summary .count.edited{color:var(--terracotta)}
+  .fields{padding:0 22px 18px}
+  .field{padding:14px 0;border-top:1px solid var(--line)}
+  .field label{display:flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--sage-deep);font-weight:500;margin-bottom:6px}
+  .field .tag{display:none;font-size:10.5px;letter-spacing:.08em;background:var(--blush);color:var(--terracotta);border-radius:999px;padding:2px 8px}
+  .field.edited .tag{display:inline-block}
+  .field .reset{display:none;margin-left:auto;background:none;border:0;font:inherit;font-size:12px;letter-spacing:0;text-transform:none;color:var(--muted);text-decoration:underline;cursor:pointer}
+  .field.edited .reset{display:inline}
+  .field textarea{width:100%;font:inherit;font-size:16px;line-height:1.55;color:var(--cocoa);padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;resize:vertical;outline:none;min-height:44px}
+  .field textarea:focus{border-color:var(--terracotta)}
+  .field.edited textarea{border-color:var(--rose)}
+  .savebar{position:fixed;left:0;right:0;bottom:0;z-index:6;background:rgba(252,248,244,.95);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+  .savebar .in{max-width:860px;margin:0 auto;padding:14px 22px;display:flex;gap:12px;align-items:center}
+  .savebar .note{flex:1;font-size:14px;color:var(--muted)}
+  .savebar .note.dirty{color:var(--terracotta)}
+  .hidden{display:none!important}
+</style>
+</head>
+<body>
+
+<section class="login" id="login">
+  <form id="loginForm">
+    <svg viewBox="0 0 40 40"><g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><circle cx="20" cy="8.6" r="1.9"/><path d="M20 10.6 L20 15.5 M20 15.5 Q19.2 26 20 37 Q20.8 26 20 15.5"/><ellipse cx="12" cy="13.6" rx="8.2" ry="2.5" transform="rotate(-10 12 13.6)"/><ellipse cx="28" cy="13.6" rx="8.2" ry="2.5" transform="rotate(10 28 13.6)"/><ellipse cx="13" cy="18.6" rx="7" ry="2.1" transform="rotate(14 13 18.6)"/><ellipse cx="27" cy="18.6" rx="7" ry="2.1" transform="rotate(-14 27 18.6)"/></g></svg>
+    <h1>edit <em>the page</em></h1>
+    <p>the gathering of women · for ovi</p>
+    <input type="password" id="pw" placeholder="password" autocomplete="current-password" required>
+    <button class="btn" type="submit" id="loginBtn">open the editor</button>
+    <div class="msg" id="loginMsg" aria-live="polite"></div>
+  </form>
+</section>
+
+<section class="editor" id="editor" hidden>
+  <header class="bar"><div class="in">
+    <h1>edit <em>the page</em></h1>
+    <a href="./" target="_blank" rel="noopener">view the site ↗</a>
+    <button class="btn ghost" id="logout" type="button" style="padding:9px 18px">log out</button>
+    <div class="status" id="status"></div>
+  </div></header>
+  <main>
+    <div class="intro">
+      <b>how it works:</b> change any text below, then press <b>save changes</b>. the website updates right away (refresh it to see).
+      <ul>
+        <li>wrap words in *asterisks* to make them <em>italic</em>, like the headings.</li>
+        <li>press enter for a new line. "reset" puts back the original wording.</li>
+        <li>gathering dates, titles and descriptions live in <a href="https://docs.google.com/spreadsheets/d/1TRFJ74lTI1nFoDygiDdwc6L0PVqoUlnfjXwHkMzXjFA/edit" target="_blank" rel="noopener">the google sheet</a> (gatherings tab).</li>
+      </ul>
+    </div>
+    <input class="search" id="search" type="search" placeholder="search for a word or phrase…">
+    <div id="groups"></div>
+  </main>
+  <div class="savebar"><div class="in">
+    <div class="note" id="dirtyNote">no unsaved changes</div>
+    <button class="btn" id="save" type="button" disabled>save changes</button>
+  </div></div>
+</section>
+
+<script>
+const API_URL = "https://script.google.com/macros/s/AKfycbxZsdLUM1fBHCBTXRrZdzfUucU0w2knupZXRIGiXvZmunHUG8K1sBncTUH3M3x7nWrGww/exec";
+const GROUPS = { nav:"menu", hero:"welcome (top of the page)", circle:"the circle", expect:"what to expect", quote:"quote",
+  gatherings:"upcoming gatherings", form:"sign-up form", popup:"donation pop-up", ovi:"about ovi", donate:"offered by donation", footer:"footer" };
+const $ = id => document.getElementById(id);
+let password = sessionStorage.getItem("adminPw") || "";
+let FIELDS = [], saved = {};
+
+async function api(body){
+  const r = await fetch(API_URL, body ? { method:"POST", body: JSON.stringify(body) } : { cache:"no-store" });
+  return r.json();
+}
+
+// read the live page's own text as the defaults, so every field stays in sync with the site
+async function readDefaults(){
+  const html = await (await fetch("./?t=" + Date.now(), { cache:"no-store" })).text();
+  const doc = new DOMParser().parseFromString(html, "text/html");
+  return [...doc.querySelectorAll("[data-edit]")].map(el => {
+    const c = el.cloneNode(true);
+    c.querySelectorAll("em").forEach(e => e.replaceWith("*" + e.textContent + "*"));
+    c.querySelectorAll("br").forEach(b => b.replaceWith("\n"));
+    return { key: el.dataset.edit, def: c.textContent.replace(/[ \t]+/g, " ").trim() };
+  });
+}
+
+function label(key){ return key.split(".").slice(1).join(" ").replace(/-/g, " ").replace(/(\D)(\d)/g, "$1 $2"); }
+function autosize(t){ t.style.height = "auto"; t.style.height = (t.scrollHeight + 2) + "px"; }
+
+function build(){
+  const wrap = $("groups"); wrap.innerHTML = "";
+  const byGroup = {};
+  FIELDS.forEach(f => (byGroup[f.key.split(".")[0]] ||= []).push(f));
+  Object.keys(byGroup).forEach(g => {
+    const d = document.createElement("details"); d.className = "group"; d.dataset.group = g;
+    d.innerHTML = `<summary>${GROUPS[g] || g}<span class="count"></span></summary><div class="fields"></div>`;
+    const box = d.querySelector(".fields");
+    byGroup[g].forEach(f => {
+      const row = document.createElement("div"); row.className = "field"; row.dataset.key = f.key;
+      row.innerHTML = `<label><span></span><span class="tag">edited</span><button class="reset" type="button">reset</button></label><textarea rows="1"></textarea>`;
+      row.querySelector("label span").textContent = label(f.key);
+      const t = row.querySelector("textarea");
+      t.value = f.key in saved ? saved[f.key] : f.def;
+      t.addEventListener("input", () => { autosize(t); refresh(); });
+      row.querySelector(".reset").addEventListener("click", () => { t.value = f.def; autosize(t); refresh(); });
+      box.append(row);
+    });
+    d.addEventListener("toggle", () => d.querySelectorAll("textarea").forEach(autosize));
+    wrap.append(d);
+  });
+  refresh();
+}
+
+function current(){
+  const out = {};
+  FIELDS.forEach(f => { const v = document.querySelector(`.field[data-key="${f.key}"] textarea`).value.trim(); if(v !== f.def) out[f.key] = v; });
+  return out;
+}
+function refresh(){
+  const cur = current();
+  document.querySelectorAll(".field").forEach(r => r.classList.toggle("edited", r.dataset.key in cur));
+  document.querySelectorAll("details.group").forEach(d => {
+    const n = d.querySelectorAll(".field.edited").length, c = d.querySelector(".count");
+    c.textContent = n ? `${n} edited` : `${d.querySelectorAll(".field").length} fields`; c.classList.toggle("edited", !!n);
+  });
+  const dirty = JSON.stringify(cur) !== JSON.stringify(saved);
+  $("save").disabled = !dirty;
+  $("dirtyNote").textContent = dirty ? "you have unsaved changes" : "no unsaved changes";
+  $("dirtyNote").classList.toggle("dirty", dirty);
+}
+function status(text, kind){ const s = $("status"); s.textContent = text; s.className = "status " + (kind || ""); }
+
+async function openEditor(){
+  $("login").hidden = true; $("editor").hidden = false;
+  status("loading the page text…");
+  try {
+    const [defs, live] = await Promise.all([readDefaults(), api()]);
+    FIELDS = defs; saved = {};
+    const content = (live && live.content) || {};
+    FIELDS.forEach(f => { if(f.key in content && content[f.key] !== f.def) saved[f.key] = content[f.key]; });
+    build(); status("");
+    document.querySelector("details.group")?.setAttribute("open", "");
+    document.querySelectorAll("textarea").forEach(autosize);
+  } catch(e) { console.error(e); status("couldn't load the page text. please refresh.", "err"); }
+}
+
+$("loginForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const btn = $("loginBtn"); btn.disabled = true; $("loginMsg").textContent = "";
+  try {
+    const d = await api({ action:"login", password: $("pw").value });
+    if(!d.ok){ $("loginMsg").textContent = d.error || "that didn't work."; return; }
+    password = $("pw").value; sessionStorage.setItem("adminPw", password);
+    openEditor();
+  } catch(err) { $("loginMsg").textContent = "couldn't connect. please try again."; }
+  finally { btn.disabled = false; }
+});
+
+$("save").addEventListener("click", async () => {
+  const btn = $("save"), content = current();
+  btn.disabled = true; btn.textContent = "saving…"; status("");
+  try {
+    const d = await api({ action:"saveContent", password, content });
+    if(!d.ok){ status(d.error || "couldn't save.", "err"); if(/password/.test(d.error || "")) setTimeout(logout, 1500); return; }
+    saved = content; status("saved 🤍 the website is updated. refresh it to see your changes.", "ok");
+  } catch(err) { status("couldn't save. check your connection and try again.", "err"); }
+  finally { btn.textContent = "save changes"; refresh(); }
+});
+
+$("search").addEventListener("input", e => {
+  const q = e.target.value.trim().toLowerCase();
+  document.querySelectorAll("details.group").forEach(d => {
+    let any = false;
+    d.querySelectorAll(".field").forEach(r => {
+      const hit = !q || r.dataset.key.includes(q) || r.querySelector("textarea").value.toLowerCase().includes(q) || r.querySelector("label").textContent.toLowerCase().includes(q);
+      r.classList.toggle("hidden", !hit); any ||= hit;
+    });
+    d.classList.toggle("hidden", !any);
+    if(q && any) d.open = true;
+  });
+});
+
+function logout(){ sessionStorage.removeItem("adminPw"); password = ""; location.reload(); }
+$("logout").addEventListener("click", logout);
+addEventListener("beforeunload", e => { if(!$("save").disabled){ e.preventDefault(); e.returnValue = ""; } });
+
+if(password){
+  api({ action:"login", password }).then(d => d.ok ? openEditor() : logout()).catch(() => {});
+}
+</script>
+</body>
+</html>

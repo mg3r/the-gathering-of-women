@@ -7,6 +7,8 @@ Everything is live:
 - **Script:** Apps Script project "gathering sign-ups" in the same account (script.google.com). It's linked to the sheet by its ID and deployed as a web app (execute as Ovi, access: anyone). The website's `API_URL` in `index.html` points to that web app.
 - **Emails:** confirmations are sent from ovitappe@gmail.com when someone signs up.
 
+- **Admin panel:** `/admin.html` on the site. Ovi signs in with the admin password and can change any text on the page. The password is stored in the script's Project Settings → Script properties (`ADMIN_PASSWORD`); change it there anytime. Saved text is kept in the same script properties (keys starting with `c:`).
+
 To update the website, edit the files and push to the repo's `main` branch. GitHub Pages republishes within a minute.
 
 ---

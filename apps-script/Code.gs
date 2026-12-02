@@ -71,13 +71,16 @@ function sendTestEmail() {
 /* website endpoints                                                   */
 /* ------------------------------------------------------------------ */
 function doGet() {
-  return json_({ ok: true, gatherings: listGatherings_() });
+  return json_({ ok: true, gatherings: listGatherings_(), content: readContent_() });
 }
 
 function doPost(e) {
   let d;
   try { d = JSON.parse(e.postData.contents); }
   catch (err) { return fail_('something went wrong. please try again.'); }
+
+  if (d.action === 'login') return checkAdmin_(d.password) || json_({ ok: true });
+  if (d.action === 'saveContent') return saveContent_(d);
 
   if (d.website) return json_({ ok: true, status: 'confirmed' }); // hidden field only bots fill in
 
@@ -154,6 +157,60 @@ function confirmedCounts_() {
 }
 
 /* ------------------------------------------------------------------ */
+/* editable page text (admin panel)                                    */
+/* the password lives in Project Settings → Script properties, under   */
+/* ADMIN_PASSWORD, so it is never in the public website code.          */
+/* ------------------------------------------------------------------ */
+const CONTENT_PREFIX = 'c:';
+
+function readContent_() {
+  const all = PropertiesService.getScriptProperties().getProperties();
+  const out = {};
+  Object.keys(all).forEach(k => { if (k.indexOf(CONTENT_PREFIX) === 0) out[k.slice(CONTENT_PREFIX.length)] = all[k]; });
+  return out;
+}
+
+// returns a failure response, or null when the password is right
+function checkAdmin_(password) {
+  const cache = CacheService.getScriptCache();
+  const fails = Number(cache.get('adminFails') || 0);
+  if (fails >= 8) return fail_('too many tries. please wait 10 minutes and try again.');
+  const real = PropertiesService.getScriptProperties().getProperty('ADMIN_PASSWORD');
+  if (!real) return fail_('the admin password has not been set up yet.');
+  if (String(password || '') !== real) {
+    cache.put('adminFails', String(fails + 1), 600);
+    return fail_('that password is not right.');
+  }
+  return null;
+}
+
+function saveContent_(d) {
+  const denied = checkAdmin_(d.password);
+  if (denied) return denied;
+  const content = d.content && typeof d.content === 'object' ? d.content : null;
+  if (!content) return fail_('nothing to save.');
+  const keys = Object.keys(content);
+  if (keys.length > 300) return fail_('too many fields.');
+  const next = {};
+  for (const k of keys) {
+    if (!/^[a-z0-9_.-]{1,60}$/i.test(k)) return fail_('unexpected field: ' + k);
+    const v = String(content[k] == null ? '' : content[k]);
+    if (v.length > 3000) return fail_('"' + k + '" is too long.');
+    next[CONTENT_PREFIX + k] = v;
+  }
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(20000)) return fail_('busy, please try again.');
+  try {
+    const props = PropertiesService.getScriptProperties();
+    Object.keys(props.getProperties()).forEach(k => { if (k.indexOf(CONTENT_PREFIX) === 0 && !(k in next)) props.deleteProperty(k); });
+    if (Object.keys(next).length) props.setProperties(next);
+  } finally {
+    lock.releaseLock();
+  }
+  return json_({ ok: true, saved: keys.length });
+}
+
+/* ------------------------------------------------------------------ */
 /* confirmation email                                                  */
 /* ------------------------------------------------------------------ */
 function sendEmail_(g, first, email, status) {
@@ -161,20 +218,21 @@ function sendEmail_(g, first, email, status) {
   const confirmed = status === 'confirmed';
   const name = esc_(first.toLowerCase());
   const subject = confirmed ? `you're in 🤍 ${g.title}, ${day}` : `you're on the waitlist · ${day}`;
-  const venmo = `<a href="${SETTINGS.venmoUrl}" style="color:#B4705A">${SETTINGS.venmoHandle}</a>`;
+  const venmo = `<a href="${SETTINGS.venmoUrl}" style="color:#B4705A">${SETTINGS.venmoHandle}</a> (<a href="${SETTINGS.venmoUrl}" style="color:#B4705A">${SETTINGS.venmoUrl}</a>)`;
+  const chat = `<a href="${SETTINGS.whatsappUrl}" style="color:#B4705A">group chat</a>`;
   const paras = confirmed ? [
     `dear ${name},`,
     `thank you for signing up. i'm so glad you're coming.`,
     `<span style="font-family:Georgia,serif;font-size:20px;color:#3B2C2A">${esc_(g.title)}</span><br>${day}, ${esc_(g.time)}<br>my home in charlottesville`,
-    `i'll text you the address before we gather. bring cozy clothes, a journal if you like, and an open heart. tea and snacks will be waiting by the fire.`,
-    `the circle is offered by donation, $11 – 33 suggested, and no one is turned away. you can give in person or on venmo at ${venmo}.`,
-    `if your plans change, just reply to this email so someone on the waitlist can take your spot.`,
-    `with warmth,<br>ovi`,
+    `i'll text you the address before we gather. bring cozy clothes, a journal, and a blanket. tea and snacks will be waiting for you.`,
+    `the circle is offered by donation, $11 – 33 suggested, and no one is turned away. you can give in person or via venmo at ${venmo}.`,
+    `if your plans change, reply to this email or message me in the ${chat} so someone on the waitlist can take your spot.`,
+    `🤍 ovi`,
   ] : [
     `dear ${name},`,
     `thank you for reaching out. the circle on ${day} is full right now, so i've added you to the waitlist.`,
     `if a spot opens, i'll reach out right away. you're also welcome to sign up for another date, or join our <a href="${SETTINGS.whatsappUrl}" style="color:#B4705A">whatsapp group</a> to hear about new gatherings first.`,
-    `with warmth,<br>ovi`,
+    `🤍 ovi`,
   ];
   const htmlBody =
     `<div style="background:#F8F2EC;padding:40px 20px;font-family:Helvetica,Arial,sans-serif">
