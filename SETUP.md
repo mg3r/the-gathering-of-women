@@ -7,7 +7,8 @@ Everything is live:
 - **Script:** Apps Script project "gathering sign-ups" in the same account (script.google.com). It's linked to the sheet by its ID and deployed as a web app (execute as Ovi, access: anyone). The website's `API_URL` in `index.html` points to that web app.
 - **Emails:** confirmations are sent from ovitappe@gmail.com when someone signs up.
 
-- **Admin panel:** `/admin.html` on the site. Ovi signs in with the admin password and can change any text on the page. The password is stored in the script's Project Settings → Script properties (`ADMIN_PASSWORD`); change it there anytime. Saved text is kept in the same script properties (keys starting with `c:`).
+- **Back office:** `/admin.html` on the site, signed in with the admin password. Tabs: **events** (add, edit, duplicate, complete, archive, delete), **sign-ups** (filter, sort, change status and notes, export CSV, copy phones/emails), **calendar** (month view, add to Google Calendar, download all as .ics) and **website** (all page text and the five photos). The password is in the script's Project Settings → Script properties (`ADMIN_PASSWORD`); page text is stored there too (keys starting with `c:`). Uploaded photos are stored in the sheet's hidden **website photos** tab.
+- **Per-event tabs:** every event has its own tab in the sheet, filled automatically from **signups**. Edit sign-ups in the main **signups** tab (or the back office), not in the per-event tabs.
 
 To update the website, edit the files and push to the repo's `main` branch. GitHub Pages republishes within a minute.
 

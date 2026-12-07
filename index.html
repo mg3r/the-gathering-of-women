@@ -146,7 +146,7 @@
   .event .tag{font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--sage-deep);font-weight:500}
   .event .date{font-family:var(--serif);font-size:20px;font-style:italic;color:var(--terracotta);margin:14px 0 4px}
   .event h3{margin-bottom:12px}
-  .event p{font-size:15px;line-height:1.7;color:var(--muted);flex:1}
+  .event p{font-size:15px;line-height:1.7;color:var(--muted);flex:1;white-space:pre-line}
   .spots{display:flex;align-items:center;gap:12px;margin:24px 0 22px;font-size:13.5px;color:var(--muted)}
   .dots{display:flex;gap:5px}
   .dots i{width:9px;height:9px;border-radius:50%;border:1px solid var(--rose);transition:background .4s}
@@ -321,7 +321,7 @@
         <div class="facts"><span data-edit="hero.fact1">by donation</span><span data-edit="hero.fact2">7 women per circle</span><span data-edit="hero.fact3">all generations welcome</span></div>
       </div>
     </div>
-    <div class="photo arch reveal d2"><img src="img/candle.jpg" alt="ovi sitting by candlelight among large green plants" fetchpriority="high"></div>
+    <div class="photo arch reveal d2"><img data-img="hero" data-img-label="top of the page" src="img/candle.jpg" alt="ovi sitting by candlelight among large green plants" fetchpriority="high"></div>
   </div>
 </header>
 
@@ -342,7 +342,7 @@
 
 <section class="expect" id="expect">
   <div class="wrap">
-    <div class="photo arch-down reveal"><img src="img/laughing.jpg" alt="ovi laughing, sitting on a rock in a garden" loading="lazy" style="object-position:48% 50%"></div>
+    <div class="photo arch-down reveal"><img data-img="expect" data-img-label="what to expect" src="img/laughing.jpg" alt="ovi laughing, sitting on a rock in a garden" loading="lazy" style="object-position:48% 50%"></div>
     <div>
       <div class="eyebrow reveal" data-edit="expect.eyebrow">what to expect</div>
       <h2 class="reveal d1" data-edit="expect.heading">a sunday evening <em>by the fire</em></h2>
@@ -367,7 +367,7 @@
 
 <section class="banner" aria-label="a quote from ovi">
   <div class="banner-art">
-    <img src="img/circle.jpg" alt="an illustration of women gathered in a circle by the fireplace, sharing tea by candlelight" loading="lazy" id="parallax">
+    <img data-img="banner" data-img-label="quote section" src="img/circle.jpg" alt="an illustration of women gathered in a circle by the fireplace, sharing tea by candlelight" loading="lazy" id="parallax">
     <div class="tint"></div><div class="glow"></div>
   </div>
   <blockquote class="reveal">
@@ -433,8 +433,8 @@
 <section class="ovi" id="ovi">
   <div class="wrap">
     <div class="photos reveal">
-      <div class="photo arch main"><img src="img/mountain.jpg" alt="ovi in a white dress sitting on a boulder below a mountain" loading="lazy" style="object-position:52% 60%"></div>
-      <div class="photo small"><img src="img/flowers.jpg" alt="ovi lying in the grass among yellow flowers, smiling" loading="lazy" style="object-position:58% 60%"></div>
+      <div class="photo arch main"><img data-img="ovi" data-img-label="about ovi · large" src="img/mountain.jpg" alt="ovi in a white dress sitting on a boulder below a mountain" loading="lazy" style="object-position:52% 60%"></div>
+      <div class="photo small"><img data-img="ovi-small" data-img-label="about ovi · small circle" src="img/flowers.jpg" alt="ovi lying in the grass among yellow flowers, smiling" loading="lazy" style="object-position:58% 60%"></div>
     </div>
     <div>
       <div class="eyebrow reveal" data-edit="ovi.eyebrow">your host</div>
@@ -506,8 +506,29 @@ function splitWords(el){
   });
   walk(el);
 }
+// photos ovi uploads in the back office live in her google sheet; keep a copy in this browser
+function loadSheetPhoto(img, key, ref){
+  if(img.dataset.ref === ref) return;
+  img.dataset.ref = ref;
+  const ck = "photo:" + key;
+  try { const c = JSON.parse(localStorage.getItem(ck) || "null"); if(c && c.ref === ref){ img.src = c.data; return; } } catch(e) {}
+  setTimeout(async () => {
+    try {
+      const d = await (await fetch(API_URL + "?img=" + encodeURIComponent(key))).json();
+      if(d.ok && img.dataset.ref === ref){ img.src = d.data; try { localStorage.setItem(ck, JSON.stringify({ ref, data: d.data })); } catch(e) {} }
+    } catch(e) {}
+  }, 0);
+}
 function applyContent(c){
   CONTENT = c && typeof c === "object" ? c : {};
+  document.querySelectorAll("img[data-img]").forEach(img => {
+    if(!img.dataset.defaultSrc) img.dataset.defaultSrc = img.getAttribute("src");
+    const key = img.dataset.img, v = CONTENT["img." + key];
+    if(typeof v === "string" && /^sheet:/.test(v)) return loadSheetPhoto(img, key, v);
+    delete img.dataset.ref;
+    const src = typeof v === "string" && /^https:\/\//.test(v) ? v : img.dataset.defaultSrc;
+    if(img.getAttribute("src") !== src) img.setAttribute("src", src);
+  });
   document.querySelectorAll("[data-edit]").forEach(el => {
     const k = el.dataset.edit;
     const html = k in CONTENT ? richText(CONTENT[k]) : el.dataset.defaultHtml;

@@ -25,7 +25,8 @@ const SHEET_ID = '1TRFJ74lTI1nFoDygiDdwc6L0PVqoUlnfjXwHkMzXjFA';
 
 const GATHERINGS_SHEET = 'gatherings';
 const SIGNUPS_SHEET = 'signups';
-const G_HEADERS = ['id', 'date', 'time', 'type', 'title', 'description', 'capacity', 'hide from site'];
+const G_HEADERS = ['id', 'date', 'time', 'type', 'title', 'description', 'capacity', 'hide from site', 'status'];
+const EVENT_STATUSES = ['upcoming', 'completed', 'archived'];
 const S_HEADERS = ['submitted', 'gathering id', 'gathering date', 'gathering', 'first name', 'last name', 'email', 'phone', 'status', 'notes'];
 const STATUSES = ['confirmed', 'waitlist', 'cancelled'];
 
@@ -59,6 +60,12 @@ function setup() {
   }
   const blank = ss.getSheetByName('Sheet1');
   if (blank && blank.getLastRow() === 0) ss.deleteSheet(blank);
+  syncEventTabs_();
+}
+
+/* run from the editor after an update: builds a tab per event */
+function authorize() {
+  syncEventTabs_();
 }
 
 /* send yourself a sample confirmation (also approves gmail sending) */
@@ -70,7 +77,9 @@ function sendTestEmail() {
 /* ------------------------------------------------------------------ */
 /* website endpoints                                                   */
 /* ------------------------------------------------------------------ */
-function doGet() {
+function doGet(e) {
+  const img = e && e.parameter && e.parameter.img;
+  if (img) return json_(readImage_(String(img)));
   return json_({ ok: true, gatherings: listGatherings_(), content: readContent_() });
 }
 
@@ -81,6 +90,12 @@ function doPost(e) {
 
   if (d.action === 'login') return checkAdmin_(d.password) || json_({ ok: true });
   if (d.action === 'saveContent') return saveContent_(d);
+  if (ADMIN_ACTIONS[d.action]) {
+    const denied = checkAdmin_(d.password);
+    if (denied) return denied;
+    try { return ADMIN_ACTIONS[d.action](d); }
+    catch (err) { console.error(err); return fail_('something went wrong: ' + (err && err.message || err)); }
+  }
 
   if (d.website) return json_({ ok: true, status: 'confirmed' }); // hidden field only bots fill in
 
@@ -106,7 +121,7 @@ function doPost(e) {
     if (already) return fail_("you're already signed up for this circle 🤍 check your email for the details.");
 
     status = g.taken < g.capacity ? 'confirmed' : 'waitlist';
-    sh.appendRow([new Date(), g.id, g.date, g.title, safe_(first), safe_(last), safe_(email), safe_(phone), status, donation ? 'donation: ' + safe_(donation) : '']);
+    sh.appendRow([new Date(), "'" + g.id, g.date, g.title, safe_(first), safe_(last), safe_(email), safe_(phone), status, donation ? 'donation: ' + safe_(donation) : '']);
     SpreadsheetApp.flush();
   } finally {
     lock.releaseLock();
@@ -121,16 +136,19 @@ function doPost(e) {
 /* ------------------------------------------------------------------ */
 /* reading the sheet                                                   */
 /* ------------------------------------------------------------------ */
-function listGatherings_() {
+function readEvents_() {
   const tz = Session.getScriptTimeZone();
-  const today = isoToday_();
-  const counts = confirmedCounts_();
+  const counts = signupCounts_();
   return sheet_(GATHERINGS_SHEET).getDataRange().getValues().slice(1)
-    .filter(r => r[1] !== '' && r[1] != null)
-    .map(r => {
-      const date = toIsoDate_(r[1], tz);
+    .map((r, i) => ({ r: r, row: i + 2 }))
+    .filter(x => x.r[1] !== '' && x.r[1] != null)
+    .map(x => {
+      const r = x.r, date = toIsoDate_(r[1], tz);
       const id = r[0] === '' || r[0] == null ? date : idOf_(r[0]);
+      const c = counts[id] || { confirmed: 0, waitlist: 0, cancelled: 0 };
+      const st = String(r[8] || '').trim().toLowerCase();
       return {
+        row: x.row,
         id: id,
         date: date,
         time: r[2] instanceof Date ? Utilities.formatDate(r[2], tz, 'h:mm a').toLowerCase() : String(r[2] || '').trim(),
@@ -139,21 +157,206 @@ function listGatherings_() {
         description: String(r[5] || '').trim(),
         capacity: Number(r[6]) || SETTINGS.defaultCapacity,
         hidden: r[7] === true || /^(true|yes|x)$/i.test(String(r[7]).trim()),
-        taken: counts[id] || 0,
+        status: EVENT_STATUSES.indexOf(st) >= 0 ? st : 'upcoming',
+        taken: c.confirmed, waitlist: c.waitlist, cancelled: c.cancelled,
       };
     })
-    .filter(g => g.date && !g.hidden && g.date >= today)
-    .sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time))
-    .map(g => { delete g.hidden; return g; });
+    .filter(e => e.date)
+    .sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
 }
 
-function confirmedCounts_() {
+// what the public website sees: upcoming, visible, not past
+function listGatherings_() {
+  const today = isoToday_();
+  return readEvents_()
+    .filter(g => !g.hidden && g.status === 'upcoming' && g.date >= today)
+    .map(g => ({ id: g.id, date: g.date, time: g.time, type: g.type, title: g.title, description: g.description, capacity: g.capacity, taken: g.taken }));
+}
+
+function signupCounts_() {
   const counts = {};
   sheet_(SIGNUPS_SHEET).getDataRange().getValues().slice(1).forEach(r => {
     const id = idOf_(r[1]);
-    if (id && statusOf_(r[8]) === 'confirmed') counts[id] = (counts[id] || 0) + 1;
+    if (!id) return;
+    const c = counts[id] || (counts[id] = { confirmed: 0, waitlist: 0, cancelled: 0 });
+    const st = statusOf_(r[8]);
+    if (st in c) c[st]++;
   });
   return counts;
+}
+
+/* ------------------------------------------------------------------ */
+/* back office (password protected)                                    */
+/* ------------------------------------------------------------------ */
+const ADMIN_ACTIONS = {
+  adminData: adminData_,
+  saveEvent: saveEvent_,
+  deleteEvent: deleteEvent_,
+  updateSignup: updateSignup_,
+  uploadImage: uploadImage_,
+  syncTabs: d => { syncEventTabs_(); return json_({ ok: true }); },
+};
+
+function adminData_() {
+  const tz = Session.getScriptTimeZone();
+  const signups = sheet_(SIGNUPS_SHEET).getDataRange().getValues().slice(1).map((r, i) => ({
+    row: i + 2,
+    submitted: r[0] instanceof Date ? Utilities.formatDate(r[0], tz, "yyyy-MM-dd'T'HH:mm") : String(r[0] || ''),
+    eventId: idOf_(r[1]),
+    date: toIsoDate_(r[2], tz) || String(r[2] || ''),
+    event: String(r[3] || ''),
+    first: String(r[4] || ''), last: String(r[5] || ''),
+    email: String(r[6] || ''), phone: String(r[7] || ''),
+    status: statusOf_(r[8]), notes: String(r[9] || ''),
+  })).filter(x => x.eventId || x.email);
+  return json_({ ok: true, events: readEvents_(), signups: signups, sheetUrl: book_().getUrl(), today: isoToday_(), timeZone: tz });
+}
+
+function saveEvent_(d) {
+  const e = d.event || {};
+  const date = String(e.date || '').trim();
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return fail_('please choose a date.');
+  const title = clean_(e.title, 120) || "women's circle";
+  const type = clean_(e.type, 60) || "women's circle";
+  const time = clean_(e.time, 60);
+  const description = String(e.description == null ? '' : e.description).replace(/\r/g, '').trim().slice(0, 2000);
+  const capacity = Math.max(1, Math.min(500, Math.round(Number(e.capacity) || SETTINGS.defaultCapacity)));
+  const status = EVENT_STATUSES.indexOf(e.status) >= 0 ? e.status : 'upcoming';
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(20000)) return fail_('busy, please try again.');
+  let id = e.id ? String(e.id) : '';
+  try {
+    const sh = sheet_(GATHERINGS_SHEET);
+    sh.getRange(1, 9).setValue('status');
+    const existing = id ? readEvents_().find(x => x.id === id) : null;
+    if (id && !existing) return fail_('that event no longer exists. please refresh.');
+    if (!id) id = date + '-' + Utilities.getUuid().slice(0, 4);
+    const row = ["'" + id, date, "'" + time, safe_(type), safe_(title), safe_(description), capacity, !!e.hidden, status];
+    if (existing) sh.getRange(existing.row, 1, 1, row.length).setValues([row]);
+    else sh.appendRow(row);
+    SpreadsheetApp.flush();
+  } finally {
+    lock.releaseLock();
+  }
+  try { syncEventTabs_(); } catch (err) { console.error('tabs', err); }
+  return json_({ ok: true, id: id });
+}
+
+function deleteEvent_(d) {
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(20000)) return fail_('busy, please try again.');
+  try {
+    const ev = readEvents_().find(x => x.id === String(d.id));
+    if (!ev) return fail_('that event no longer exists. please refresh.');
+    if (ev.taken + ev.waitlist + ev.cancelled > 0) return fail_('this event has sign-ups, so it can’t be deleted. archive it instead.');
+    sheet_(GATHERINGS_SHEET).deleteRow(ev.row);
+    const tab = eventTabs_()[ev.id];
+    if (tab) book_().deleteSheet(tab);
+  } finally {
+    lock.releaseLock();
+  }
+  return json_({ ok: true });
+}
+
+function updateSignup_(d) {
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(20000)) return fail_('busy, please try again.');
+  try {
+    const sh = sheet_(SIGNUPS_SHEET), row = Number(d.row);
+    if (!(row >= 2 && row <= sh.getLastRow())) return fail_('that sign-up no longer exists. please refresh.');
+    const r = sh.getRange(row, 1, 1, 10).getValues()[0];
+    if (idOf_(r[1]) !== String(d.eventId) || String(r[6]).trim().toLowerCase() !== String(d.email || '').trim().toLowerCase())
+      return fail_('the sheet changed since you opened this page. please refresh and try again.');
+    if (d.status != null) {
+      if (STATUSES.indexOf(d.status) < 0) return fail_('unknown status.');
+      sh.getRange(row, 9).setValue(d.status);
+    }
+    if (d.notes != null) sh.getRange(row, 10).setValue(safe_(clean_(d.notes, 500)));
+  } finally {
+    lock.releaseLock();
+  }
+  return json_({ ok: true });
+}
+
+// photos for the website, kept in a hidden "website photos" tab of the sheet
+// (split into chunks, since a cell holds at most 50,000 characters)
+const PHOTOS_SHEET = 'website photos';
+const CHUNK = 40000;
+
+function photosSheet_() {
+  const ss = book_();
+  let sh = ss.getSheetByName(PHOTOS_SHEET);
+  if (!sh) { sh = ss.insertSheet(PHOTOS_SHEET); sh.hideSheet(); }
+  return sh;
+}
+
+function uploadImage_(d) {
+  const key = String(d.key || '');
+  if (!/^[a-z0-9-]{1,40}$/.test(key)) return fail_('unexpected image slot.');
+  const data = String(d.data || '').replace(/[^A-Za-z0-9+/=]/g, '');
+  if (!data) return fail_('that photo could not be read.');
+  if (data.length > 2400000) return fail_('that photo is too large. please try a smaller one.');
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(20000)) return fail_('busy, please try again.');
+  try {
+    const sh = photosSheet_();
+    const keep = sh.getLastRow() ? sh.getDataRange().getValues().filter(r => String(r[0]) !== key) : [];
+    for (let i = 0; i * CHUNK < data.length; i++) keep.push([key, i, data.slice(i * CHUNK, (i + 1) * CHUNK)]);
+    sh.clearContents();
+    sh.getRange(1, 1, keep.length, 3).setValues(keep);
+    SpreadsheetApp.flush();
+  } finally {
+    lock.releaseLock();
+  }
+  return json_({ ok: true, ref: 'sheet:' + Date.now() });
+}
+
+function readImage_(key) {
+  const sh = book_().getSheetByName(PHOTOS_SHEET);
+  if (!sh || !sh.getLastRow()) return { ok: false, error: 'no photo' };
+  const parts = sh.getDataRange().getValues().filter(r => String(r[0]) === key).sort((a, b) => Number(a[1]) - Number(b[1]));
+  if (!parts.length) return { ok: false, error: 'no photo' };
+  return { ok: true, data: 'data:image/jpeg;base64,' + parts.map(r => String(r[2])).join('') };
+}
+
+/* ------------------------------------------------------------------ */
+/* one tab per event in the sheet, filled automatically from signups   */
+/* the event id sits in hidden cell L1 of each tab                     */
+/* ------------------------------------------------------------------ */
+function eventTabs_() {
+  const map = {};
+  book_().getSheets().forEach(sh => {
+    const n = sh.getName();
+    if (n === GATHERINGS_SHEET || n === SIGNUPS_SHEET) return;
+    const v = String(sh.getRange('L1').getValue() || '').trim();
+    if (v) map[v] = sh;
+  });
+  return map;
+}
+
+function tabName_(e) {
+  const p = e.date.split('-').map(Number);
+  const day = Utilities.formatDate(new Date(p[0], p[1] - 1, p[2], 12), Session.getScriptTimeZone(), 'MMM d');
+  return (day + ' · ' + e.title).toLowerCase().replace(/[\[\]*?\/\\:]/g, ' ').slice(0, 90);
+}
+
+function syncEventTabs_() {
+  const ss = book_(), tabs = eventTabs_();
+  readEvents_().filter(e => e.status !== 'archived').forEach(e => {
+    const name = tabName_(e);
+    let sh = tabs[e.id];
+    if (!sh) {
+      sh = ss.getSheetByName(name) || ss.insertSheet(name);
+      sh.getRange(1, 1, 1, S_HEADERS.length).setValues([S_HEADERS]).setFontWeight('bold').setBackground('#F3E2DC');
+      sh.setFrozenRows(1);
+      sh.getRange('L1').setValue("'" + e.id);
+      sh.hideColumns(12);
+      sh.getRange('A:A').setNumberFormat('yyyy-mm-dd h:mm');
+      sh.getRange('A2').setFormula('=IFERROR(SORT(FILTER(' + SIGNUPS_SHEET + '!A2:J, ' + SIGNUPS_SHEET + '!B2:B=$L$1), 1, TRUE), "no sign-ups yet")');
+    } else if (sh.getName() !== name && !ss.getSheetByName(name)) {
+      sh.setName(name);
+    }
+  });
 }
 
 /* ------------------------------------------------------------------ */
