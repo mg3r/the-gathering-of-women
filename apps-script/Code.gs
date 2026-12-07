@@ -351,11 +351,14 @@ function syncEventTabs_() {
       sh.setFrozenRows(1);
       sh.getRange('L1').setValue("'" + e.id);
       sh.hideColumns(12);
-      sh.getRange('A:A').setNumberFormat('yyyy-mm-dd h:mm');
-      sh.getRange('A2').setFormula('=IFERROR(SORT(FILTER(' + SIGNUPS_SHEET + '!A2:J, ' + SIGNUPS_SHEET + '!B2:B=$L$1), 1, TRUE), "no sign-ups yet")');
     } else if (sh.getName() !== name && !ss.getSheetByName(name)) {
       sh.setName(name);
     }
+    // ids can be stored as text or (older rows) as dates, so compare them as text
+    const S = SIGNUPS_SHEET;
+    sh.getRange('A:A').setNumberFormat('yyyy-mm-dd h:mm');
+    sh.getRange('B:C').setNumberFormat('yyyy-mm-dd');
+    sh.getRange('A2').setFormula('=IFERROR(SORT(FILTER(' + S + '!A2:J, IF(ISNUMBER(' + S + '!B2:B), TEXT(' + S + '!B2:B, "yyyy-mm-dd"), ' + S + '!B2:B)=$L$1), 1, TRUE), "no sign-ups yet")');
   });
 }
 
