@@ -450,7 +450,7 @@
     <svg class="fly-mark"><use href="#dragonfly"/></svg>
     <h2 data-edit="donate.heading">offered <em>by donation</em></h2>
     <p><span data-edit="donate.text">these circles are offered by donation so they can be open to every woman. give in person or on venmo, whatever feels right.</span><span class="amount" data-edit="donate.amount">$11 – 33 suggested · no one turned away</span></p>
-    <a class="btn" href="https://venmo.com/u/ovitappe" target="_blank" rel="noopener" data-edit="donate.button">venmo @ovitappe</a>
+    <a class="btn" href="https://account.venmo.com/u/ovitappe" target="_blank" rel="noopener" data-edit="donate.button">venmo @ovitappe</a>
   </div>
 </section>
 
@@ -686,8 +686,8 @@ function buildAmounts(){
   const amounts = nums.length ? nums : [11, 22, 33];
   const label = n => "$" + (Number.isInteger(n) ? n : n.toFixed(2));
   document.getElementById("giveAmounts").innerHTML = amounts.map(n =>
-    `<a data-give="${label(n)}" href="https://venmo.com/?txn=pay&audience=private&recipients=${VENMO_USER}&amount=${Number.isInteger(n) ? n : n.toFixed(2)}&note=the%20gathering%20of%20women" target="_blank" rel="noopener">${label(n)}</a>`
-  ).join("") + `<a data-give="other" href="https://venmo.com/u/${VENMO_USER}" target="_blank" rel="noopener">other</a>`;
+    `<a data-give="${label(n)}" href="https://account.venmo.com/u/${VENMO_USER}" target="_blank" rel="noopener">${label(n)}</a>`
+  ).join("") + `<a data-give="other" href="https://account.venmo.com/u/${VENMO_USER}" target="_blank" rel="noopener">other</a>`;
   if(typeof bindHover === "function") bindHover();
 }
 buildAmounts();
@@ -746,7 +746,7 @@ async function submitSignup(donation){
       <h3>${wait ? "you're on the <em>waitlist</em>" : "you're <em>in</em>"}, ${esc(f.first.value.trim().toLowerCase())}</h3>
       <p>${wait ? `ovi will reach out if a spot opens for ${fmt(g.date)}. a note is on its way to your inbox.`
                 : `see you ${fmt(g.date)}, ${esc(g.time)}. ovi will text you the address before the gathering, and a confirmation is on its way to your inbox.`}</p>
-      ${wait || donation.startsWith("venmo") ? "" : `<p style="margin-top:18px">if you'd like to give ahead of time, <a href="https://venmo.com/u/ovitappe" target="_blank" rel="noopener" style="color:var(--terracotta)">ovi's venmo is @ovitappe</a> 🤍</p>`}
+      ${wait || donation.startsWith("venmo") ? "" : `<p style="margin-top:18px">if you'd like to give ahead of time, <a href="https://account.venmo.com/u/ovitappe" target="_blank" rel="noopener" style="color:var(--terracotta)">ovi's venmo is @ovitappe</a> 🤍</p>`}
       ${DEMO ? `<p style="font-size:13px;margin-top:24px">(preview mode: nothing was sent. <a href="#" onclick="localStorage.removeItem('demoSignups');location.reload();return false">reset</a>)</p>` : ""}
     </div>`;
   load();

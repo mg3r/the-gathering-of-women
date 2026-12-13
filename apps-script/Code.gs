@@ -13,7 +13,7 @@ const SETTINGS = {
   siteName: 'the gathering of women',
   hostName: 'ovi',
   hostEmail: 'ovitappe@gmail.com',
-  venmoUrl: 'https://venmo.com/u/ovitappe',
+  venmoUrl: 'https://account.venmo.com/u/ovitappe',
   venmoHandle: '@ovitappe',
   whatsappUrl: 'https://chat.whatsapp.com/KVHeXjIJzV0EMe85EEDFXt?mode=gi_t',
   defaultCapacity: 7,
