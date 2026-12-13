@@ -758,7 +758,7 @@ function buildText(){
     by[g].forEach(f => {
       const row = document.createElement("div"); row.className = "tf"; row.dataset.key = f.key;
       row.innerHTML = `<label><span></span><span class="etag">edited</span><button class="reset" type="button">reset</button></label><textarea rows="1"></textarea>`;
-      row.querySelector("label span").textContent = label(f.key);
+      row.querySelector("label span").textContent = f.key === "popup.amounts" ? "amounts to choose (separate with commas)" : label(f.key);
       const t = row.querySelector("textarea"); t.value = f.key in savedText ? savedText[f.key] : f.def;
       t.addEventListener("input", () => { autosize(t); refreshText(); });
       row.querySelector(".reset").addEventListener("click", () => { t.value = f.def; autosize(t); refreshText(); });

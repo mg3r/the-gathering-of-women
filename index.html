@@ -196,7 +196,7 @@
   .give h3{font-size:34px;margin:10px 0 12px}
   .give p{color:var(--muted);font-size:15.5px}
   .give .amount{display:block;font-family:var(--serif);font-style:italic;font-size:20px;color:var(--terracotta);margin-top:8px}
-  .give-amounts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:24px 0 10px}
+  .give-amounts{display:grid;grid-template-columns:repeat(auto-fit,minmax(68px,1fr));gap:10px;margin:24px 0 10px}
   .give-amounts a{display:block;text-decoration:none;padding:13px 0;border:1px solid var(--line);border-radius:14px;font-family:var(--serif);font-size:21px;color:var(--cocoa);transition:all .2s}
   .give-amounts a:hover{border-color:var(--rose)}
   .give-amounts a.chosen{border-color:var(--sage-deep);background:var(--sage-deep);color:var(--paper)}
@@ -416,12 +416,8 @@
         <div class="eyebrow" data-edit="popup.eyebrow">one last step · optional</div>
         <h3 id="giveTitle" data-edit="popup.heading">offer <em>a donation</em></h3>
         <p><span data-edit="popup.text">these circles are offered by donation, so they can be open to every woman. if it feels right, you can give now on venmo.</span> <span class="amount" data-edit="popup.amount">$11 – 33 suggested · no one turned away</span></p>
-        <div class="give-amounts">
-          <a data-give="$11" href="https://venmo.com/?txn=pay&audience=private&recipients=ovitappe&amount=11&note=the%20gathering%20of%20women" target="_blank" rel="noopener">$11</a>
-          <a data-give="$22" href="https://venmo.com/?txn=pay&audience=private&recipients=ovitappe&amount=22&note=the%20gathering%20of%20women" target="_blank" rel="noopener">$22</a>
-          <a data-give="$33" href="https://venmo.com/?txn=pay&audience=private&recipients=ovitappe&amount=33&note=the%20gathering%20of%20women" target="_blank" rel="noopener">$33</a>
-          <a data-give="other" href="https://venmo.com/u/ovitappe" target="_blank" rel="noopener">other</a>
-        </div>
+        <span data-edit="popup.amounts" hidden>11, 22, 33</span>
+        <div class="give-amounts" id="giveAmounts"></div>
         <small class="give-hint" data-edit="popup.hint">opens venmo (@ovitappe) in a new tab. come back here to finish.</small>
         <button class="btn" id="giveDone" type="button" data-edit="popup.done">complete my sign-up</button>
         <button class="give-later" id="giveLater" type="button" data-edit="popup.later">i'll give in person</button>
@@ -672,7 +668,7 @@ let lastFocus = null;
 function openGive(){
   lastFocus = document.activeElement;
   modal.hidden = false; document.body.style.overflow = "hidden";
-  modal.querySelectorAll("[data-give]").forEach(a => a.classList.remove("chosen"));
+  buildAmounts();
   document.getElementById("giveDone").textContent = T("popup.done");
   modal.dataset.donation = "";
   requestAnimationFrame(()=>{ modal.classList.add("open"); document.getElementById("giveDone").focus(); });
@@ -682,12 +678,26 @@ function closeGive(){
   setTimeout(()=>{ modal.hidden = true; }, 250);
   if(lastFocus) lastFocus.focus();
 }
-modal.querySelectorAll("[data-give]").forEach(a => a.addEventListener("click", ()=>{
+// donation amounts come from the back office (website → donation pop-up → amounts), e.g. "11, 22, 33"
+const VENMO_USER = "ovitappe";
+function buildAmounts(){
+  const nums = String(T("popup.amounts") || "").split(/[,\s]+/).map(v => parseFloat(v.replace(/[^0-9.]/g, "")))
+    .filter(n => n > 0 && n < 100000).slice(0, 6);
+  const amounts = nums.length ? nums : [11, 22, 33];
+  const label = n => "$" + (Number.isInteger(n) ? n : n.toFixed(2));
+  document.getElementById("giveAmounts").innerHTML = amounts.map(n =>
+    `<a data-give="${label(n)}" href="https://venmo.com/?txn=pay&audience=private&recipients=${VENMO_USER}&amount=${Number.isInteger(n) ? n : n.toFixed(2)}&note=the%20gathering%20of%20women" target="_blank" rel="noopener">${label(n)}</a>`
+  ).join("") + `<a data-give="other" href="https://venmo.com/u/${VENMO_USER}" target="_blank" rel="noopener">other</a>`;
+  if(typeof bindHover === "function") bindHover();
+}
+buildAmounts();
+document.getElementById("giveAmounts").addEventListener("click", e => {
+  const a = e.target.closest("[data-give]"); if(!a) return;
   modal.querySelectorAll("[data-give]").forEach(x => x.classList.remove("chosen"));
   a.classList.add("chosen");
   modal.dataset.donation = "venmo " + a.dataset.give;
   document.getElementById("giveDone").textContent = "i've given · " + T("popup.done");
-}));
+});
 document.getElementById("giveClose").addEventListener("click", closeGive);
 modal.addEventListener("click", e => { if(e.target === modal) closeGive(); });
 addEventListener("keydown", e => { if(e.key === "Escape" && !modal.hidden) closeGive(); });
