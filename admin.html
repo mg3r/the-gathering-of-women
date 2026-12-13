@@ -676,7 +676,16 @@ $("#icsAll").addEventListener("click", () => {
 
 /* ---------- website: photos + text ---------- */
 const GROUPS = { nav:"menu", hero:"welcome (top of the page)", circle:"the circle", expect:"what to expect", quote:"quote",
-  gatherings:"upcoming gatherings", form:"sign-up form", popup:"donation pop-up", ovi:"about ovi", donate:"offered by donation", footer:"footer" };
+  gatherings:"upcoming gatherings", form:"sign-up form", popup:"donation pop-up", ovi:"about ovi", donate:"offered by donation", footer:"footer", email:"confirmation emails" };
+// keep these defaults identical to EMAIL_DEFAULTS in apps-script/Code.gs
+const EMAIL_FIELDS = [
+  { key:"email.confirmed-subject", label:"“you're in” email · subject", def:"you're in 🤍 {title}, {date}" },
+  { key:"email.confirmed-body", label:"“you're in” email · message", def:["dear {name},","thank you for signing up. i'm so glad you're coming.","{title}\n{date}, {time}\nmy home in charlottesville","i'll text you the address before we gather. bring cozy clothes, a journal, and a blanket. tea and snacks will be waiting for you.","the circle is offered by donation, $11 – 33 suggested, and no one is turned away. you can give in person or via venmo at {venmo}.","if your plans change, reply to this email or message me in the {group chat} so someone on the waitlist can take your spot.","🤍 ovi"].join("\n\n") },
+  { key:"email.waitlist-subject", label:"waitlist email · subject", def:"you're on the waitlist · {date}" },
+  { key:"email.waitlist-body", label:"waitlist email · message", def:["dear {name},","thank you for reaching out. the circle on {date} is full right now, so i've added you to the waitlist.","if a spot opens, i'll reach out right away. you're also welcome to sign up for another date, or join our {group chat} to hear about new gatherings first.","🤍 ovi"].join("\n\n") },
+  { key:"email.venmo-link", label:"venmo link (used for {venmo})", def:"https://account.venmo.com/u/ovitappe" },
+  { key:"email.venmo-name", label:"venmo name (used for {venmo})", def:"@ovitappe" },
+];
 let FIELDS = [], PHOTOS = [], savedText = {}, savedImgs = {}, siteReady = false;
 async function initWebsite(){
   if(siteReady) return;
@@ -689,6 +698,7 @@ async function initWebsite(){
       c.querySelectorAll("br").forEach(b => b.replaceWith("\n"));
       return { key: el.dataset.edit, def: c.textContent.replace(/[ \t]+/g, " ").trim() };
     });
+    FIELDS = FIELDS.concat(EMAIL_FIELDS.map(f => ({ ...f })));
     PHOTOS = [...doc.querySelectorAll("img[data-img]")].map(img => ({ key: img.dataset.img, label: img.dataset.imgLabel || img.dataset.img, def: new URL(img.getAttribute("src"), location.href).href }));
     const content = (live && live.content) || {};
     savedText = {}; savedImgs = {};
@@ -755,10 +765,11 @@ function buildText(){
   Object.keys(by).forEach(g => {
     const d = document.createElement("details"); d.className = "group";
     d.innerHTML = `<summary>${GROUPS[g] || g}<span class="count"></span></summary><div class="fields"></div>`;
+    if(g === "email") d.querySelector(".fields").insertAdjacentHTML("beforeend", `<p style="color:var(--muted);font-size:14px;padding:4px 0 12px">these are sent automatically when someone signs up. leave a blank line between paragraphs. these words fill themselves in: <b>{name}</b> (her first name), <b>{title}</b>, <b>{date}</b>, <b>{time}</b>, <b>{venmo}</b> (your venmo link) and <b>{group chat}</b> (the whatsapp link).</p>`);
     by[g].forEach(f => {
       const row = document.createElement("div"); row.className = "tf"; row.dataset.key = f.key;
       row.innerHTML = `<label><span></span><span class="etag">edited</span><button class="reset" type="button">reset</button></label><textarea rows="1"></textarea>`;
-      row.querySelector("label span").textContent = f.key === "popup.amounts" ? "amounts to choose (separate with commas)" : label(f.key);
+      row.querySelector("label span").textContent = f.label || (f.key === "popup.amounts" ? "amounts to choose (separate with commas)" : label(f.key));
       const t = row.querySelector("textarea"); t.value = f.key in savedText ? savedText[f.key] : f.def;
       t.addEventListener("input", () => { autosize(t); refreshText(); });
       row.querySelector(".reset").addEventListener("click", () => { t.value = f.def; autosize(t); refreshText(); });

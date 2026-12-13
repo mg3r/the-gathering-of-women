@@ -419,35 +419,57 @@ function saveContent_(d) {
 /* ------------------------------------------------------------------ */
 /* confirmation email                                                  */
 /* ------------------------------------------------------------------ */
+// default wording; ovi can change any of it in the back office (website → confirmation emails).
+// placeholders: {name} {title} {date} {time} {venmo} {group chat}
+const EMAIL_DEFAULTS = {
+  'email.confirmed-subject': "you're in 🤍 {title}, {date}",
+  'email.confirmed-body': [
+    'dear {name},',
+    "thank you for signing up. i'm so glad you're coming.",
+    '{title}\n{date}, {time}\nmy home in charlottesville',
+    "i'll text you the address before we gather. bring cozy clothes, a journal, and a blanket. tea and snacks will be waiting for you.",
+    'the circle is offered by donation, $11 – 33 suggested, and no one is turned away. you can give in person or via venmo at {venmo}.',
+    'if your plans change, reply to this email or message me in the {group chat} so someone on the waitlist can take your spot.',
+    '🤍 ovi',
+  ].join('\n\n'),
+  'email.waitlist-subject': "you're on the waitlist · {date}",
+  'email.waitlist-body': [
+    'dear {name},',
+    "thank you for reaching out. the circle on {date} is full right now, so i've added you to the waitlist.",
+    "if a spot opens, i'll reach out right away. you're also welcome to sign up for another date, or join our {group chat} to hear about new gatherings first.",
+    '🤍 ovi',
+  ].join('\n\n'),
+  'email.venmo-link': SETTINGS.venmoUrl,
+  'email.venmo-name': SETTINGS.venmoHandle,
+};
+
 function sendEmail_(g, first, email, status) {
-  const day = prettyDate_(g.date);
-  const confirmed = status === 'confirmed';
-  const name = esc_(first.toLowerCase());
-  const subject = confirmed ? `you're in 🤍 ${g.title}, ${day}` : `you're on the waitlist · ${day}`;
-  const venmo = `<a href="${SETTINGS.venmoUrl}" style="color:#B4705A">${SETTINGS.venmoHandle}</a> (<a href="${SETTINGS.venmoUrl}" style="color:#B4705A">${SETTINGS.venmoUrl}</a>)`;
-  const chat = `<a href="${SETTINGS.whatsappUrl}" style="color:#B4705A">group chat</a>`;
-  const paras = confirmed ? [
-    `dear ${name},`,
-    `thank you for signing up. i'm so glad you're coming.`,
-    `<span style="font-family:Georgia,serif;font-size:20px;color:#3B2C2A">${esc_(g.title)}</span><br>${day}, ${esc_(g.time)}<br>my home in charlottesville`,
-    `i'll text you the address before we gather. bring cozy clothes, a journal, and a blanket. tea and snacks will be waiting for you.`,
-    `the circle is offered by donation, $11 – 33 suggested, and no one is turned away. you can give in person or via venmo at ${venmo}.`,
-    `if your plans change, reply to this email or message me in the ${chat} so someone on the waitlist can take your spot.`,
-    `🤍 ovi`,
-  ] : [
-    `dear ${name},`,
-    `thank you for reaching out. the circle on ${day} is full right now, so i've added you to the waitlist.`,
-    `if a spot opens, i'll reach out right away. you're also welcome to sign up for another date, or join our <a href="${SETTINGS.whatsappUrl}" style="color:#B4705A">whatsapp group</a> to hear about new gatherings first.`,
-    `🤍 ovi`,
-  ];
+  const c = readContent_();
+  const t = k => (typeof c[k] === 'string' && c[k].trim()) ? c[k] : EMAIL_DEFAULTS[k];
+  const kind = status === 'confirmed' ? 'confirmed' : 'waitlist';
+  const venmoUrl = /^https:\/\//.test(t('email.venmo-link')) ? t('email.venmo-link') : SETTINGS.venmoUrl;
+  const venmoName = t('email.venmo-name');
+  const link = (href, label) => `<a href="${esc_(href)}" style="color:#B4705A">${esc_(label)}</a>`;
+  const vars = {
+    name: { text: first.toLowerCase(), html: esc_(first.toLowerCase()) },
+    title: { text: g.title, html: `<span style="font-family:Georgia,serif;font-size:20px;color:#3B2C2A">${esc_(g.title)}</span>` },
+    date: { text: prettyDate_(g.date), html: esc_(prettyDate_(g.date)) },
+    time: { text: g.time, html: esc_(g.time) },
+    venmo: { text: `${venmoName} (${venmoUrl})`, html: `${link(venmoUrl, venmoName)} (${link(venmoUrl, venmoUrl)})` },
+    'group chat': { text: `group chat (${SETTINGS.whatsappUrl})`, html: link(SETTINGS.whatsappUrl, 'group chat') },
+  };
+  const fill = (tpl, mode) => tpl.replace(/\{([a-z ]+)\}/g, (m, k) => (k in vars ? vars[k][mode] : m));
+  const subject = fill(t(`email.${kind}-subject`), 'text').replace(/\s+/g, ' ').trim();
+  const paras = t(`email.${kind}-body`).replace(/\r/g, '').split(/\n\s*\n/).map(p => p.trim()).filter(Boolean);
+  const htmlParas = paras.map(p => fill(esc_(p), 'html').replace(/\n/g, '<br>'));
   const htmlBody =
     `<div style="background:#F8F2EC;padding:40px 20px;font-family:Helvetica,Arial,sans-serif">
       <div style="max-width:520px;margin:0 auto;background:#FCF8F4;border-radius:18px;padding:40px 36px;color:#7D6A63;font-size:15px;line-height:1.75">
         <div style="font-family:Georgia,serif;font-style:italic;font-size:22px;color:#3B2C2A;margin-bottom:24px">${SETTINGS.siteName}</div>
-        ${paras.map(p => `<p style="margin:0 0 16px">${p}</p>`).join('')}
+        ${htmlParas.map(p => `<p style="margin:0 0 16px">${p}</p>`).join('')}
       </div>
     </div>`;
-  const body = paras.join('\n\n').replace(/<br>/g, '\n').replace(/<[^>]+>/g, '');
+  const body = paras.map(p => fill(p, 'text')).join('\n\n');
   MailApp.sendEmail({ to: email, subject: subject, htmlBody: htmlBody, body: body, name: SETTINGS.siteName, replyTo: SETTINGS.hostEmail });
 }
 
