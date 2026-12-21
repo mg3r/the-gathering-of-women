@@ -420,6 +420,8 @@
   .request-sec{padding-top:20px}
   .request-sec .signup{margin-top:0}
   .creds + .request-sec{padding-top:100px}
+  /* everything a little smaller on computers (feels like the browser at 80%); the dragonfly cursor stays true to the mouse */
+  @media (min-width:1024px){ body > *:not(#fly):not(script):not(style){zoom:.8} }
   /* grief: the painting at the top */
   .hero-art .wrap{display:block}
   .hero-art .center .lead{margin:0 auto 34px}
@@ -500,13 +502,13 @@
     </div>
     <div class="ways">
       <a class="way reveal" href="thegatheringofwomen/">
-        <div class="photo"><img data-img="home-way-circles" data-img-label="home · women's circles card" src="img/candle.jpg" alt="ovi by candlelight" loading="lazy" style="object-position:50% 40%"></div>
+        <div class="photo"><img data-img="home-way-circles" data-img-label="home · women's circles card" src="img/circle.jpg" alt="an illustration of women gathered in a circle by the fireplace, sharing tea by candlelight" loading="lazy" style="object-position:50% 45%"></div>
         <div class="way-b"><h3 data-edit="home-ways.circles-title">the gathering <em>of women</em></h3>
           <p data-edit="home-ways.circles-text">small, intimate circles by the fire for women of all generations to gather, nourish themselves, and deepen their connection with themselves and one another.</p>
           <span class="more" data-edit="home-ways.circles-link">about the circles →</span></div>
       </a>
       <a class="way reveal d1" href="grief/">
-        <div class="photo"><img data-img="home-way-grief" data-img-label="home · grief gatherings card" src="img/flower-altar.jpg" alt="an altar of flowers and petals" loading="lazy"></div>
+        <div class="photo"><img data-img="home-way-grief" data-img-label="home · grief gatherings card" src="img/grief-circle-wide.jpg" alt="a painting of women gathered around a small fire beneath an oak tree under a full moon" loading="lazy" style="object-position:50% 60%"></div>
         <div class="way-b"><h3 data-edit="home-ways.grief-title">tending <em>grief together</em></h3>
           <p data-edit="home-ways.grief-text">a space for women moving through grief to be received, witnessed, and held in community, with meaningful rituals and embodied practices.</p>
           <span class="more" data-edit="home-ways.grief-link">about grief gatherings →</span></div>

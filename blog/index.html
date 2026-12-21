@@ -420,6 +420,8 @@
   .request-sec{padding-top:20px}
   .request-sec .signup{margin-top:0}
   .creds + .request-sec{padding-top:100px}
+  /* everything a little smaller on computers (feels like the browser at 80%); the dragonfly cursor stays true to the mouse */
+  @media (min-width:1024px){ body > *:not(#fly):not(script):not(style){zoom:.8} }
   /* grief: the painting at the top */
   .hero-art .wrap{display:block}
   .hero-art .center .lead{margin:0 auto 34px}

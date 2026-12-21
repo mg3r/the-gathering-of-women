@@ -656,7 +656,7 @@ function saveContent_(d) {
 /* confirmation email                                                  */
 /* ------------------------------------------------------------------ */
 // default wording; ovi can change any of it in the back office (website → confirmation emails).
-// placeholders: {name} {title} {date} {time} {venmo} {group chat}
+// placeholders: {name} {title} {date} {time} {venmo} {whatsapp group}
 const EMAIL_DEFAULTS = {
   'email.confirmed-subject': "you're in 🤍 {title}, {date}",
   'email.confirmed-body': [
@@ -665,14 +665,14 @@ const EMAIL_DEFAULTS = {
     '{title}\n{date}, {time}\nmy home in charlottesville',
     "i'll text you the address before we gather. bring cozy clothes, a journal, and a blanket. tea and snacks will be waiting for you.",
     'the circle is offered by donation, $11 – 33 suggested, and no one is turned away. you can give in person or via venmo at {venmo}.',
-    'if your plans change, reply to this email or message me in the {group chat} so someone on the waitlist can take your spot.',
+    'if your plans change, reply to this email or message me in the {whatsapp group} so someone on the waitlist can take your spot.',
     '🤍 ovi',
   ].join('\n\n'),
   'email.waitlist-subject': "you're on the waitlist · {date}",
   'email.waitlist-body': [
     'dear {name},',
     "thank you for reaching out. the circle on {date} is full right now, so i've added you to the waitlist.",
-    "if a spot opens, i'll reach out right away. you're also welcome to sign up for another date, or join our {group chat} to hear about new gatherings first.",
+    "if a spot opens, i'll reach out right away. you're also welcome to sign up for another date, or join our {whatsapp group} to hear about new gatherings first.",
     '🤍 ovi',
   ].join('\n\n'),
   'email.venmo-link': SETTINGS.venmoUrl,
@@ -703,7 +703,8 @@ function sendEmail_(g, first, email, status) {
     date: { text: prettyDate_(g.date), html: esc_(prettyDate_(g.date)) },
     time: { text: g.time, html: esc_(g.time) },
     venmo: { text: `${venmoName} (${venmoUrl})`, html: `${link(venmoUrl, venmoName)} (${link(venmoUrl, venmoUrl)})` },
-    'group chat': { text: `group chat (${chatUrl})`, html: link(chatUrl, 'group chat') },
+    'whatsapp group': { text: `whatsapp group (${chatUrl})`, html: link(chatUrl, 'whatsapp group') },
+    'group chat': { text: `whatsapp group (${chatUrl})`, html: link(chatUrl, 'whatsapp group') }, // older wording
   };
   const fill = (tpl, mode) => tpl.replace(/\{([a-z ]+)\}/g, (m, k) => (k in vars ? vars[k][mode] : m));
   const subject = fill(t(`email.${kind}-subject`), 'text').replace(/\s+/g, ' ').trim();
