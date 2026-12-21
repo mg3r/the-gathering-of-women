@@ -178,6 +178,21 @@
   .ph .b .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
   .ph .b .state{font-size:12px;color:var(--rose-deep)}
   h3.sec{font-size:26px;margin:6px 0 12px}
+  .ml-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:38px}
+  .ml-head .sp{flex:1}
+  .ml-head h3.sec{margin:0}
+  .ml-search{width:240px;max-width:100%;padding:9px 14px}
+  .ml-note{color:var(--muted);font-size:14px;margin:8px 0 14px}
+  .ml-wrap{background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:auto;max-height:620px}
+  table.ml{width:100%;border-collapse:collapse;font-size:14px}
+  table.ml th{position:sticky;top:0;background:var(--blush);text-align:left;font-weight:500;color:var(--cocoa);padding:11px 14px;white-space:nowrap}
+  table.ml td{padding:10px 14px;border-top:1px solid var(--line);vertical-align:top}
+  table.ml td.em{word-break:break-all}
+  table.ml td.d{white-space:nowrap;color:var(--muted)}
+  table.ml tr.off td{opacity:.45}
+  table.ml .tagx{display:inline-block;font-size:12px;background:var(--cream);border:1px solid var(--line);border-radius:999px;padding:2px 9px;margin:0 4px 4px 0}
+  table.ml td.empty{text-align:center;color:var(--muted);padding:22px}
+  @media (max-width:700px){ table.ml th:nth-child(4),table.ml td:nth-child(4){display:none} }
   .search{margin-bottom:18px}
   details.group{background:var(--paper);border-radius:18px;margin-bottom:12px;overflow:hidden}
   details.group summary{cursor:pointer;list-style:none;padding:16px 20px;display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:22px}
@@ -314,7 +329,7 @@
     <!-- NEWSLETTER -->
     <section data-panel="newsletter" class="hidden">
       <div class="panel-head"><h2>news<em>letter</em></h2>
-        <p>goes from your gmail to everyone who has signed up for a circle or gathering (minus anyone who unsubscribed). gmail allows about 100 emails a day, so a big list is sent over a couple of days: come back and press “send the rest”.</p></div>
+        <p>goes from your gmail to everyone on your mailing list: people who signed up for the newsletter on the home page or for a circle or gathering (minus anyone who unsubscribed). gmail allows about 100 emails a day, so a big list is sent over a couple of days: come back and press “send the rest”.</p></div>
       <div class="chips" id="nlChips"></div>
       <div class="composer">
         <div class="f"><label class="lbl" for="nlSubject">subject</label><input class="field-in" id="nlSubject" placeholder="e.g. new gatherings this winter"></div>
@@ -324,12 +339,17 @@
       </div>
       <h3 class="sec" style="margin-top:34px">sent</h3>
       <div class="events" id="nlList"></div>
+      <div class="ml-head"><h3 class="sec">mailing list</h3><span class="sp"></span>
+        <input class="field-in ml-search" id="mlSearch" type="search" placeholder="search names or emails" aria-label="search the mailing list">
+        <button class="btn ghost small" id="mlDownload" type="button">download as spreadsheet</button></div>
+      <p class="ml-note">everyone who signed up for the newsletter on the home page or for a circle or gathering. people who unsubscribed are shown faded and don't get newsletters.</p>
+      <div class="ml-wrap"><table class="ml"><thead><tr><th>name</th><th>email</th><th>signed up through</th><th>since</th></tr></thead><tbody id="mlBody"><tr><td colspan="4" class="empty">loading…</td></tr></tbody></table></div>
     </section>
 
     <!-- BLOG -->
     <section data-panel="blog" class="hidden">
       <div class="panel-head"><h2>the <em>blog</em></h2><button class="btn" id="newPost" type="button">+ new post</button>
-        <p>posts marked “published” appear on the blog page, and the newest one is shown on the home page.</p></div>
+        <p>posts marked “published” appear on the blog page.</p></div>
       <div class="events" id="postList"></div>
     </section>
 
@@ -536,6 +556,7 @@ function showTab(name){
   $("#savebar").classList.toggle("hidden", name !== "website");
   history.replaceState(null, "", "#" + name);
   scrollTo(0, 0);
+  if(name === "newsletter" && !PEOPLE && password) refreshList();
 }
 $$("nav.tabs button").forEach(b => b.addEventListener("click", () => showTab(b.dataset.tab)));
 
@@ -800,7 +821,33 @@ function renderNewsletter(){
       <div class="acts">${i.remaining ? `<button class="btn small" data-act="rest">send the rest</button>` : ""}<button class="link" data-act="reuse">use as a starting point</button></div>
     </article>`).join("") : `<div class="empty">nothing sent yet.</div>`;
 }
-async function refreshNewsletter(){ try { const d = await call("newsletterInfo"); DATA.newsletter = d; renderNewsletter(); } catch(e) {} }
+async function refreshNewsletter(){ try { const d = await call("newsletterInfo"); DATA.newsletter = d; renderNewsletter(); } catch(e) {} refreshList(); }
+/* mailing list */
+let PEOPLE = null;
+async function refreshList(){
+  try { PEOPLE = (await call("mailingList")).people || []; renderList(); }
+  catch(e){ $("#mlBody").innerHTML = `<tr><td colspan="4" class="empty">couldn't load the list: ${esc(e.message)}</td></tr>`; }
+}
+function renderList(){
+  if(!PEOPLE) return;
+  const q = $("#mlSearch").value.trim().toLowerCase();
+  const rows = PEOPLE.filter(p => !q || (p.name + " " + p.email).toLowerCase().includes(q));
+  $("#mlBody").innerHTML = rows.length ? rows.map(p => `<tr class="${p.unsubscribed ? "off" : ""}">
+      <td>${esc(p.name) || "<span style='color:var(--muted)'>no name</span>"}</td>
+      <td class="em">${esc(p.email)}${p.unsubscribed ? " · unsubscribed" : ""}</td>
+      <td>${p.from.map(f => `<span class="tagx">${esc(f)}</span>`).join("")}</td>
+      <td class="d">${p.joined ? esc(fmt(p.joined, { month:"short", day:"numeric", year:"numeric" })) : ""}</td></tr>`).join("")
+    : `<tr><td colspan="4" class="empty">${PEOPLE.length ? "nobody matches that search." : "nobody on the list yet."}</td></tr>`;
+}
+$("#mlSearch").addEventListener("input", renderList);
+$("#mlDownload").addEventListener("click", () => {
+  if(!PEOPLE || !PEOPLE.length) return toast("the list is empty.", true);
+  const cell = v => /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
+  const lines = [["name","email","signed up through","since","subscribed"]].concat(PEOPLE.map(p => [p.name, p.email, p.from.join("; "), p.joined, p.unsubscribed ? "no (unsubscribed)" : "yes"]));
+  const blob = new Blob(["\ufeff" + lines.map(r => r.map(x => cell(String(x || ""))).join(",")).join("\n")], { type:"text/csv" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "mailing-list-" + isoOf(new Date()) + ".csv";
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+});
 $("#nlTest").addEventListener("click", async () => {
   const subject = $("#nlSubject").value.trim(), body = $("#nlBody").value;
   if(!subject || !body.trim()) return toast("add a subject and a message first.", true);

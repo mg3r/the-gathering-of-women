@@ -224,6 +224,7 @@ const ADMIN_ACTIONS = {
   savePost: savePost_,
   deletePost: deletePost_,
   newsletterInfo: d => json_({ ok: true, ...newsletterInfo_() }),
+  mailingList: d => json_({ ok: true, people: mailingList_() }),
   sendNewsletter: sendNewsletter_,
   previewInfo: previewInfo_,
   savePreviewImage: savePreviewImage_,
@@ -612,6 +613,24 @@ function audience_() {
     if (email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) && !unsub[email]) out[email] = String(r[4] || '').trim();
   });
   return out;
+}
+
+// the whole mailing list for the back office: one row per email, with where they signed up
+function mailingList_() {
+  const tz = Session.getScriptTimeZone(), unsub = unsubscribed_(), by = {};
+  const day = v => v instanceof Date ? Utilities.formatDate(v, tz, 'yyyy-MM-dd') : String(v || '').slice(0, 10);
+  const add = (email, name, from, when) => {
+    email = String(email || '').trim().toLowerCase();
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return;
+    const p = by[email] || (by[email] = { email: email, name: '', from: [], joined: '', unsubscribed: !!unsub[email] });
+    if (name) p.name = String(name).trim();
+    if (from && p.from.indexOf(from) < 0) p.from.push(from);
+    const d = day(when); if (d && (!p.joined || d < p.joined)) p.joined = d;
+  };
+  const list = book_().getSheetByName(LIST_SHEET);
+  if (list && list.getLastRow() > 1) list.getDataRange().getValues().slice(1).forEach(r => add(r[1], r[0], 'newsletter sign-up', r[2]));
+  sheet_(SIGNUPS_SHEET).getDataRange().getValues().slice(1).forEach(r => add(r[6], [r[4], r[5]].filter(String).join(' '), String(r[3] || 'a gathering'), r[0]));
+  return Object.keys(by).map(k => by[k]).sort((a, b) => (b.joined || '').localeCompare(a.joined || ''));
 }
 
 function newsletterInfo_() {
