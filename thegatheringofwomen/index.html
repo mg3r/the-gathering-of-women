@@ -558,6 +558,29 @@
   .pillar:hover .geo svg{animation:spin 90s linear infinite}
   .pillar:nth-child(even):hover .geo svg{animation-direction:reverse}
   @media (prefers-reduced-motion:reduce){ .pillar .geo svg,.pillar .geo::before{animation:none} }
+  /* sign-up form: hidden until a date is picked */
+  .signup.folded{display:none}
+  .signup.unfold{animation:unfold .6s cubic-bezier(.2,.7,.2,1)}
+  @keyframes unfold{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  /* 1-1 support as four geometry tiles in a row (the old site's "my offering"), learn more opens the card */
+  .offer-rows{max-width:1180px;grid-template-columns:repeat(4,1fr);gap:26px;margin-top:64px}
+  .offer-row,.offer-row.flip{grid-template-columns:1fr;gap:22px;align-items:start;text-align:center}
+  .offer-row.flip .offer-art{order:0}
+  .offer-art{border-radius:24px}
+  .offer-art .geo{width:52%;height:52%}
+  .offer-copy h3{font-size:25px;margin-bottom:10px}
+  .offer-copy > p{font-size:15px;line-height:1.7;margin-bottom:18px}
+  .more-btn{font-size:13px;padding:9px 20px}
+  .motion .offer-row .offer-art,.motion .offer-row.flip .offer-art{transform:translateY(26px) scale(.97)}
+  .motion .offer-row{transition-delay:0s}
+  .motion .offer-row:nth-child(2) .offer-art,.motion .offer-row:nth-child(2) .offer-copy{transition-delay:.12s}
+  .motion .offer-row:nth-child(3) .offer-art,.motion .offer-row:nth-child(3) .offer-copy{transition-delay:.24s}
+  .motion .offer-row:nth-child(4) .offer-art,.motion .offer-row:nth-child(4) .offer-copy{transition-delay:.36s}
+  .offer-art{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+  .offer-row:hover .offer-art{transform:translateY(-4px)}
+  @media (max-width:1000px){ .offer-rows{grid-template-columns:1fr 1fr;gap:40px 24px} }
+  @media (max-width:860px){ .offer-art{max-width:none} }
+  @media (max-width:520px){ .offer-rows{grid-template-columns:1fr 1fr;gap:40px 16px;margin-top:44px} .offer-row,.offer-row.flip{gap:14px} .offer-art{max-width:none;width:100%;margin:0;border-radius:20px} .offer-copy h3{font-size:21px;margin-bottom:6px} .offer-copy > p{font-size:13.5px;line-height:1.6;margin-bottom:14px} .more-btn{font-size:12.5px;padding:8px 16px} }
   /* grief: the painting at the top */
   .hero-art .wrap{display:block}
   .hero-art .center .lead{margin:0 auto 34px}
@@ -671,7 +694,7 @@
     </div>
     <div class="events" id="events"></div>
 
-    <form class="signup reveal" id="signup" novalidate>
+    <form class="signup reveal folded" id="signup" novalidate>
       <div id="formBody">
         <h3 data-edit="form.heading">reserve <em>your spot</em></h3>
         <p class="sub" data-edit="form.subtitle">if this speaks to you, i'd love to hear from you 🤍</p>
@@ -1204,6 +1227,13 @@ bindHover();
 </script>
 <script>
 /* ---------- gentle motion: things arrive as you scroll ---------- */
+// the sign-up form stays tucked away until someone picks a date
+(function(){
+  const f = document.getElementById("signup"); if(!f) return;
+  const open = () => { if(f.classList.contains("folded")){ f.classList.remove("folded"); f.classList.add("unfold"); } };
+  document.addEventListener("click", e => { if(e.target.closest('a[href$="#signup"]')) open(); }, true);
+  if(location.hash === "#signup") open();
+})();
 // banner photos fade into whatever colour sits above and below them
 document.querySelectorAll(".banner-art").forEach(art => {
   const sec = art.closest("section"), bg = el => el && getComputedStyle(el).backgroundColor;
