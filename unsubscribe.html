@@ -5,9 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>unsubscribe · ovi</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Quicksand:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/quicksand.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  /* fonts are served from the site itself and preloaded; text waits for them instead of flashing a fallback */
+  @font-face{font-family:"Cormorant Garamond";src:url(/fonts/cormorant-garamond.woff2) format("woff2");font-weight:300 700;font-style:normal;font-display:block}
+  @font-face{font-family:"Quicksand";src:url(/fonts/quicksand.woff2) format("woff2");font-weight:300 700;font-style:normal;font-display:block}
+</style>
 <style>
   :root{--cream:#F7F1EA;--paper:#FCF8F3;--blush:#EFDCD6;--cocoa:#4A3B36;--muted:#8A7A73;--sage-deep:#6E7C62;--terracotta:#9A6B70;
     --serif:"Cormorant Garamond",Georgia,serif;--sans:"Quicksand",system-ui,sans-serif}
