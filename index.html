@@ -530,6 +530,10 @@
   .event:hover,.way:hover,.quotes figure:hover,.post-card:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(59,44,42,.07)}
   .motion .events > .reveal,.motion .quotes > .reveal,.motion .ways > .reveal,.motion .posts > .reveal{transition-delay:calc(var(--k,0) * 110ms)}
   @media (max-width:860px){ .motion .offer-row .offer-art,.motion .offer-row.flip .offer-art{transform:translateY(24px)} }
+  /* the pop-up card sits above the dragonfly, so show the normal cursor there */
+  html.fly-on .offer-modal,html.fly-on .offer-modal *{cursor:auto}
+  html.fly-on .offer-modal a,html.fly-on .offer-modal button{cursor:pointer}
+  html.fly-on .offer-modal::backdrop{cursor:pointer}
   /* grief: the painting at the top */
   .hero-art .wrap{display:block}
   .hero-art .center .lead{margin:0 auto 34px}
