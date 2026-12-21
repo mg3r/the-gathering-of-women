@@ -99,6 +99,8 @@
   #pBody{flex:1;min-height:38vh;resize:vertical}
   #postDialog .dlg-foot{position:sticky;bottom:0;background:var(--paper);padding:14px 0 20px;margin-top:auto;border-top:1px solid var(--line);z-index:2}
   @media (max-width:700px){ #postDialog{width:100vw;height:100dvh;max-height:100dvh;border-radius:0} #postDialog .dlg{padding:24px 18px 0} }
+  /* no italics anywhere */
+  html *, html *::before, html *::after{font-style:normal !important}
   dialog::backdrop{background:rgba(59,44,42,.4);backdrop-filter:blur(4px)}
   .dlg{padding:28px 30px 24px}
   .dlg h2{font-size:30px;margin-bottom:18px}
@@ -219,7 +221,7 @@
   <form id="loginForm">
     <svg><use href="#dragonfly"/></svg>
     <h1>back <em>office</em></h1>
-    <p>soma home · for ovi</p>
+    <p>somahome · for ovi</p>
     <input class="field-in" type="password" id="pw" placeholder="password" autocomplete="current-password" required>
     <button class="btn" type="submit" id="loginBtn">open</button>
     <div class="msg" id="loginMsg" aria-live="polite"></div>
@@ -228,7 +230,7 @@
 
 <div id="app" class="hidden">
   <header class="top"><div class="in">
-    <div class="brand"><svg><use href="#dragonfly"/></svg><div><h1>back <em>office</em></h1><small>soma home · ovi</small></div></div>
+    <div class="brand"><svg><use href="#dragonfly"/></svg><div><h1>back <em>office</em></h1><small>somahome · ovi</small></div></div>
     <div class="top-links">
       <a href="./" target="_blank" rel="noopener">view site ↗</a>
       <a id="sheetLink" href="#" target="_blank" rel="noopener">google sheet ↗</a>
@@ -311,7 +313,7 @@
       <div class="composer">
         <div class="f"><label class="lbl" for="nlSubject">subject</label><input class="field-in" id="nlSubject" placeholder="e.g. new gatherings this winter"></div>
         <div class="f"><label class="lbl" for="nlBody">message</label><textarea class="field-in" id="nlBody" rows="12" placeholder="dear {name},&#10;&#10;write your newsletter here…&#10;&#10;🤍 ovi"></textarea>
-          <small>leave a blank line between paragraphs. {name} becomes each person's first name. links (https://…) become clickable, *asterisks* make italics. an unsubscribe link is added at the bottom.</small></div>
+          <small>leave a blank line between paragraphs. {name} becomes each person's first name. links (https://…) become clickable, *asterisks* make words bold. an unsubscribe link is added at the bottom.</small></div>
         <div class="dlg-foot"><button class="btn ghost" id="nlTest" type="button">send me a test</button><span class="sp"></span><button class="btn" id="nlSend" type="button">send to everyone</button></div>
       </div>
       <h3 class="sec" style="margin-top:34px">sent</h3>
@@ -331,7 +333,7 @@
       <div class="intro">
         <b>photos</b> change on the site as soon as you upload them. <b>text</b> changes go live when you press <b>save text</b>.
         <ul>
-          <li>wrap words in *asterisks* to make them stand out: <em>italic</em> in headings, <strong>bold</strong> in regular text. press enter for a new line.</li>
+          <li>wrap words in *asterisks* to make them stand out: <strong>bold</strong> in regular text. press enter for a new line.</li>
           <li>"reset" puts back the original wording or photo.</li>
         </ul>
       </div>
@@ -390,7 +392,7 @@
     </div>
     <div class="f"><label class="lbl" for="pTags">tags (optional)</label><input class="field-in" id="pTags" placeholder="e.g. grief · reflections"></div>
     <div class="f"><label class="lbl" for="pBody">post</label><textarea class="field-in" id="pBody" rows="14" placeholder="leave a blank line between paragraphs"></textarea>
-      <small>leave a blank line between paragraphs. *asterisks* make words bold (italic in the title).</small></div>
+      <small>leave a blank line between paragraphs. *asterisks* make words bold.</small></div>
     <div class="f"><label class="lbl">photo (optional)</label>
       <div class="post-photo"><div class="img" id="pPhotoPrev"></div>
         <div><label class="btn small ghost" style="cursor:pointer">choose photo<input type="file" id="pPhotoFile" accept="image/jpeg,image/png,image/webp" hidden></label>

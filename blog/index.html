@@ -12,7 +12,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://somahome.space/blog/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="ovi · soma home">
+<meta property="og:site_name" content="ovi · somahome">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://somahome.space/img/og/ovi-shore-prayer.jpg">
 <link rel="canonical" href="https://somahome.space/blog/">
@@ -637,6 +637,13 @@
   .news-card .thanks{padding:10px 0}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   @media (max-width:700px){ .news-card{padding:52px 22px 40px} .news-row{grid-template-columns:1fr} .news-sec{padding:64px 0} }
+  /* no italics anywhere */
+  html *, html *::before, html *::after{font-style:normal !important}
+  /* logo: one word, quicksand, lowercase */
+  .brand{font-family:var(--sans);font-weight:400;letter-spacing:.01em;text-transform:lowercase;font-size:20px}
+  footer .brand{font-size:28px}
+  @media (max-width:880px){ nav .brand{font-size:17px} }
+  @media (max-width:400px){ nav .brand{font-size:15px} }
   /* grief: the painting at the top */
   .hero-art .wrap{display:block}
   .hero-art .center .lead{margin:0 auto 34px}
@@ -663,7 +670,7 @@
 
 <nav id="nav">
   <div class="wrap">
-    <a href="../" class="brand"><svg><use href="#dragonfly"/></svg><span data-edit="site-nav.brand">ovi · soma home</span></a>
+    <a href="../" class="brand"><svg><use href="#dragonfly"/></svg><span data-edit="site-nav.brand">ovi · somahome</span></a>
     <ul>
       <li class="nl"><a href="../" data-edit="site-nav.home">home</a></li>
       <li class="nl"><a href="../thegatheringofwomen/" data-edit="site-nav.circles">women's circles</a></li>
@@ -741,7 +748,7 @@
 </section>
 <footer>
   <div class="wrap">
-    <span class="brand"><svg><use href="#dragonfly"/></svg><span data-edit="site-footer.brand">soma home</span></span>
+    <span class="brand"><svg><use href="#dragonfly"/></svg><span data-edit="site-footer.brand">somahome</span></span>
     <p data-edit="site-footer.tagline">somatic healing, women's circles &amp; grief gatherings</p>
     <div class="links">
       <a href="../" data-edit="site-footer.home">home</a>
