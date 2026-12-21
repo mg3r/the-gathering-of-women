@@ -363,6 +363,69 @@
   .post .back{font-size:14px;color:var(--sage-deep)}
   [hidden]{display:none!important}
   .expect .intro + .intro{margin-top:14px}
+
+  /* calm: no glows, spinning geometry, sheens, blur-in words or hover lifts */
+  section{padding:100px 0}
+  .halo::before,.hero-geo,.bg-geo,.give-geo,.donate .geo-bg,.pillar .geo,.banner-art .tint,.banner-art .glow,.photo::after,.event::after{display:none!important}
+  .hero .photo img{animation:none}
+  .photo:hover img{transform:none}
+  .split .w{opacity:1!important;transform:none!important;filter:none!important;animation:none!important}
+  .reveal{filter:none;transform:translateY(12px);transition:opacity .9s ease,transform .9s ease}
+  .reveal.in{transform:none}
+  h1 em,.hero h1 em,h2 em{color:inherit}
+  .facts{display:none}
+  .eyebrow{font-size:15px;letter-spacing:.02em;text-transform:none;color:var(--muted);font-weight:400}
+  .give .eyebrow{font-size:14px}
+  /* the menu: same on every page, always on its own background */
+  nav,nav.scrolled{background:rgba(248,242,236,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav .wrap{max-width:1240px}
+  nav ul{gap:26px}
+  @media (max-width:1180px){ nav ul li.nl{display:none} }
+  @media (max-width:760px){ nav ul li:not(:last-child){display:list-item} nav ul li.nl{display:none} }
+  @media (max-width:400px){ nav ul li:last-child{display:list-item} nav ul li.nb{display:none} }
+  /* plain cards */
+  .pillar,.pillar:nth-child(even){background:var(--cream);border:1px solid var(--line);padding:30px 24px 26px;text-align:left}
+  .about .pillar{background:var(--cream)}
+  .pillar:hover,.way:hover,.event:hover,.post-card:hover{transform:none;box-shadow:none}
+  .pillar h3{font-size:23px}
+  .pillar p{opacity:1;color:var(--muted)}
+  .way{border:1px solid var(--line)}
+  .way-b small{display:none}
+  .offer-b .list span.li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--sage);top:12px}
+  .donate h2,.donate p,.donate .amount{text-shadow:none}
+  /* one gathering = one card, not the whole width */
+  .events{grid-template-columns:repeat(auto-fit,minmax(280px,400px));justify-content:center;max-width:none}
+  .event{border:1px solid var(--line)}
+  .event .tag{font-size:14px;letter-spacing:.02em;text-transform:none;color:var(--muted);font-weight:400}
+  /* quote band: whole photo, quote underneath */
+  .banner{background:var(--cream)}
+  .banner-art{height:auto;min-height:0;aspect-ratio:16/8;max-height:620px;width:100%}
+  .banner-art img{top:0;height:100%;object-position:50% 75%;filter:none;transform:none!important}
+  .banner-art::after{background:linear-gradient(to bottom,var(--cream) 0%,rgba(248,242,236,0) 10%)}
+  .banner blockquote{margin:44px auto 0;padding:0 28px 30px}
+  .banner + .gatherings{padding-top:90px}
+  @media (max-width:700px){ .banner-art{aspect-ratio:4/3;height:auto;min-height:0} .banner blockquote{margin-top:30px} }
+  /* testimonials: equal cards */
+  .quotes{columns:auto;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:22px}
+  .quotes figure{margin:0;display:flex;flex-direction:column;border:1px solid var(--line)}
+  .quotes blockquote{flex:1;font-size:17.5px}
+  @media (max-width:960px){ .quotes{grid-template-columns:1fr 1fr} }
+  @media (max-width:640px){ .quotes{grid-template-columns:1fr;grid-auto-rows:auto} }
+  /* credentials */
+  .creds{background:var(--cream)}
+  .cred-grid{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;max-width:980px;margin:46px auto 0}
+  .cred-grid li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:26px 16px 22px;background:var(--paper);border:1px solid var(--line);border-radius:18px;font-size:15.5px;line-height:1.45;color:var(--cocoa)}
+  .cred-grid svg{width:30px;height:30px;color:var(--sage-deep)}
+  @media (max-width:860px){ .cred-grid{grid-template-columns:1fr 1fr} }
+  .request-sec{padding-top:20px}
+  .request-sec .signup{margin-top:0}
+  .creds + .request-sec{padding-top:100px}
+  /* grief: the painting at the top */
+  .hero-art .wrap{display:block}
+  .hero-art .center .lead{margin:0 auto 34px}
+  .hero-art .art{display:block;aspect-ratio:16/9;border-radius:22px;margin:56px auto 0;box-shadow:none}
+  .hero-art .art img{width:100%;height:100%;object-fit:cover}
+  @media (max-width:700px){ .hero-art .art{aspect-ratio:9/14;max-width:440px} }
 </style>
 </head>
 <body>
@@ -383,14 +446,14 @@
 
 <nav id="nav">
   <div class="wrap">
-    <a href="../" class="brand"><svg><use href="#dragonfly"/></svg><span data-edit="nav.brand">the gathering of women</span></a>
+    <a href="../" class="brand"><svg><use href="#dragonfly"/></svg><span data-edit="site-nav.brand">ovi · soma home</span></a>
     <ul>
       <li class="nl"><a href="../" data-edit="site-nav.home">home</a></li>
       <li class="nl"><a href="../thegatheringofwomen/" data-edit="site-nav.circles" class="on">women's circles</a></li>
       <li class="nl"><a href="../grief/" data-edit="site-nav.grief">grief gatherings</a></li>
       <li class="nl"><a href="../#support" data-edit="site-nav.support">1-1 support</a></li>
       <li class="nl"><a href="../blog/" data-edit="site-nav.blog">blog</a></li>
-      <li><a href="#signup" class="btn" data-edit="nav.button">reserve a spot</a></li>
+      <li class="nb"><a href="#gatherings" class="btn" data-edit="site-nav.button">upcoming gatherings</a></li>
       <li><button class="menu-btn" type="button" aria-label="menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></li>
     </ul>
     <div class="mobile-menu" id="mobileMenu"></div>
@@ -399,7 +462,6 @@
 
 <header class="hero" id="top">
   <div class="halo"></div>
-  <div class="hero-geo" data-geo="flower"></div>
   <div class="wrap">
     <div>
       <div class="eyebrow reveal" data-edit="hero.eyebrow">a women's circle · charlottesville</div>
@@ -407,7 +469,6 @@
       <p class="lead reveal d2" data-edit="hero.intro">this winter, ovi is opening her home for small women's circles centered around nourishment and connection, both with ourselves and each other.</p>
       <div class="reveal d3">
         <a href="#gatherings" class="btn" data-edit="hero.button">see upcoming gatherings</a>
-        <div class="facts"><span data-edit="hero.fact1">by donation</span><span data-edit="hero.fact2">7 women per circle</span><span data-edit="hero.fact3">all generations welcome</span></div>
       </div>
     </div>
     <div class="photo arch reveal d2"><img data-img="hero" data-img-label="top of the page" src="../img/candle.jpg" alt="ovi sitting by candlelight among large green plants" fetchpriority="high"></div>
@@ -421,10 +482,10 @@
       <p data-edit="circle.text">a space for women of all generations to gather, nourish themselves, and deepen their connection with themselves and one another. each circle explores a different theme, held in a cozy, intimate setting with tea, warmth, and meaningful connection.</p>
     </div>
     <div class="pillars">
-      <div class="pillar reveal"><div class="geo" data-geo="seed"></div><small data-edit="circle.pillar1-label">share</small><h3 data-edit="circle.pillar1-title">conversation</h3><p data-edit="circle.pillar1-text">meaningful, unhurried sharing, and the gift of being truly heard.</p></div>
-      <div class="pillar reveal d1"><div class="geo" data-geo="flower"></div><small data-edit="circle.pillar2-label">connect</small><h3 data-edit="circle.pillar2-title">relational practices</h3><p data-edit="circle.pillar2-text">gentle ways of meeting one another with presence and care.</p></div>
-      <div class="pillar reveal d2"><div class="geo" data-geo="yantra"></div><small data-edit="circle.pillar3-label">nourish</small><h3 data-edit="circle.pillar3-title">self care rituals</h3><p data-edit="circle.pillar3-text">simple, nourishing rituals to carry home with you.</p></div>
-      <div class="pillar reveal d3"><div class="geo" data-geo="metatron"></div><small data-edit="circle.pillar4-label">reflect</small><h3 data-edit="circle.pillar4-title">guided reflection</h3><p data-edit="circle.pillar4-text">quiet time to listen inward, through each circle's theme.</p></div>
+      <div class="pillar reveal"><h3 data-edit="circle.pillar1-title">conversation</h3><p data-edit="circle.pillar1-text">meaningful, unhurried sharing, and the gift of being truly heard.</p></div>
+      <div class="pillar reveal d1"><h3 data-edit="circle.pillar2-title">relational practices</h3><p data-edit="circle.pillar2-text">gentle ways of meeting one another with presence and care.</p></div>
+      <div class="pillar reveal d2"><h3 data-edit="circle.pillar3-title">self care rituals</h3><p data-edit="circle.pillar3-text">simple, nourishing rituals to carry home with you.</p></div>
+      <div class="pillar reveal d3"><h3 data-edit="circle.pillar4-title">guided reflection</h3><p data-edit="circle.pillar4-text">quiet time to listen inward, through each circle's theme.</p></div>
     </div>
   </div>
 </section>
@@ -433,7 +494,6 @@
   <div class="wrap">
     <div class="photo arch-down reveal"><img data-img="expect" data-img-label="what to expect" src="../img/laughing.jpg" alt="ovi laughing, sitting on a rock in a garden" loading="lazy" style="object-position:48% 50%"></div>
     <div>
-      <div class="eyebrow reveal" data-edit="expect.eyebrow">what to expect</div>
       <h2 class="reveal d1" data-edit="expect.heading">a sunday evening <em>by the fire</em></h2>
       <p class="intro reveal d2" data-edit="expect.intro">we gather by the fireplace in ovi's home, a small group of women sharing tea, snacks, and warmth. each circle has its own theme, and the evening unfolds gently:</p>
       <ol class="flow">
@@ -456,7 +516,7 @@
 
 <section class="banner" aria-label="a quote from ovi">
   <div class="banner-art">
-    <img data-img="banner" data-img-label="quote section" src="../img/circle.jpg" alt="an illustration of women gathered in a circle by the fireplace, sharing tea by candlelight" loading="lazy" id="parallax">
+    <img data-img="banner" data-img-label="quote section" src="../img/circle.jpg" alt="an illustration of women gathered in a circle by the fireplace, sharing tea by candlelight" loading="lazy">
     <div class="tint"></div><div class="glow"></div>
   </div>
   <blockquote class="reveal">
@@ -466,10 +526,8 @@
 </section>
 
 <section class="gatherings" id="gatherings">
-  <div class="bg-geo" data-geo="flower"></div>
   <div class="wrap">
     <div class="intro center reveal">
-      <div class="eyebrow" data-edit="gatherings.eyebrow">upcoming gatherings</div>
       <h2 style="margin-top:14px" data-edit="gatherings.heading">this <em>winter</em></h2>
       <p data-edit="gatherings.intro">each circle holds space for seven women. if a date is full, join the waitlist and ovi will reach out if a spot opens.</p>
     </div>
@@ -522,7 +580,6 @@
       <div class="photo small"><img data-img="ovi-small" data-img-label="about ovi · small circle" src="../img/flowers.jpg" alt="ovi lying in the grass among yellow flowers, smiling" loading="lazy" style="object-position:58% 60%"></div>
     </div>
     <div>
-      <div class="eyebrow reveal" data-edit="ovi.eyebrow">your host</div>
       <h2 class="reveal d1" data-edit="ovi.heading">hi, <em>i'm ovi</em></h2>
       <div class="role reveal d1" data-edit="ovi.role">birth doula, intimacy coach &amp; craniosacral therapist</div>
       <p class="reveal d2" data-edit="ovi.paragraph1">my lifelong journey to understand who i am and why i am here began in my early teens with self-inquiry, yoga, and meditation. it led me across 35+ countries, living in ashrams and intentional communities, in search of truth, belonging, and healing.</p>
@@ -534,7 +591,6 @@
 </section>
 
 <section class="donate">
-  <div class="geo-bg" data-geo="metatron"></div>
   <div class="wrap center reveal">
     <svg class="fly-mark"><use href="#dragonfly"/></svg>
     <h2 data-edit="donate.heading">offered <em>by donation</em></h2>
@@ -545,7 +601,7 @@
 
 <footer>
   <div class="wrap">
-    <span class="brand"><svg><use href="#dragonfly"/></svg><span data-edit="footer.brand">the gathering of women</span></span>
+    <span class="brand"><svg><use href="#dragonfly"/></svg><span data-edit="site-footer.brand">soma home</span></span>
     <p data-edit="footer.tagline">women's circles &amp; gatherings · charlottesville, virginia</p>
     <div class="links">
       <a href="../" data-edit="site-footer.home">home</a>
@@ -614,6 +670,7 @@ function applyContent(c){
   document.querySelectorAll("img[data-img]").forEach(img => {
     if(!img.dataset.defaultSrc) img.dataset.defaultSrc = img.getAttribute("src");
     const key = img.dataset.img, v = CONTENT["img." + key];
+    if(typeof v === "string" && /^(sheet:|https:\/\/)/.test(v) && img.parentElement.tagName === "PICTURE") img.parentElement.querySelectorAll("source").forEach(s => s.remove());
     if(typeof v === "string" && /^sheet:/.test(v)) return loadSheetPhoto(img, key, v);
     delete img.dataset.ref;
     const src = typeof v === "string" && /^https:\/\//.test(v) ? v : img.dataset.defaultSrc;

@@ -363,6 +363,69 @@
   .post .back{font-size:14px;color:var(--sage-deep)}
   [hidden]{display:none!important}
   .expect .intro + .intro{margin-top:14px}
+
+  /* calm: no glows, spinning geometry, sheens, blur-in words or hover lifts */
+  section{padding:100px 0}
+  .halo::before,.hero-geo,.bg-geo,.give-geo,.donate .geo-bg,.pillar .geo,.banner-art .tint,.banner-art .glow,.photo::after,.event::after{display:none!important}
+  .hero .photo img{animation:none}
+  .photo:hover img{transform:none}
+  .split .w{opacity:1!important;transform:none!important;filter:none!important;animation:none!important}
+  .reveal{filter:none;transform:translateY(12px);transition:opacity .9s ease,transform .9s ease}
+  .reveal.in{transform:none}
+  h1 em,.hero h1 em,h2 em{color:inherit}
+  .facts{display:none}
+  .eyebrow{font-size:15px;letter-spacing:.02em;text-transform:none;color:var(--muted);font-weight:400}
+  .give .eyebrow{font-size:14px}
+  /* the menu: same on every page, always on its own background */
+  nav,nav.scrolled{background:rgba(248,242,236,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav .wrap{max-width:1240px}
+  nav ul{gap:26px}
+  @media (max-width:1180px){ nav ul li.nl{display:none} }
+  @media (max-width:760px){ nav ul li:not(:last-child){display:list-item} nav ul li.nl{display:none} }
+  @media (max-width:400px){ nav ul li:last-child{display:list-item} nav ul li.nb{display:none} }
+  /* plain cards */
+  .pillar,.pillar:nth-child(even){background:var(--cream);border:1px solid var(--line);padding:30px 24px 26px;text-align:left}
+  .about .pillar{background:var(--cream)}
+  .pillar:hover,.way:hover,.event:hover,.post-card:hover{transform:none;box-shadow:none}
+  .pillar h3{font-size:23px}
+  .pillar p{opacity:1;color:var(--muted)}
+  .way{border:1px solid var(--line)}
+  .way-b small{display:none}
+  .offer-b .list span.li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--sage);top:12px}
+  .donate h2,.donate p,.donate .amount{text-shadow:none}
+  /* one gathering = one card, not the whole width */
+  .events{grid-template-columns:repeat(auto-fit,minmax(280px,400px));justify-content:center;max-width:none}
+  .event{border:1px solid var(--line)}
+  .event .tag{font-size:14px;letter-spacing:.02em;text-transform:none;color:var(--muted);font-weight:400}
+  /* quote band: whole photo, quote underneath */
+  .banner{background:var(--cream)}
+  .banner-art{height:auto;min-height:0;aspect-ratio:16/8;max-height:620px;width:100%}
+  .banner-art img{top:0;height:100%;object-position:50% 75%;filter:none;transform:none!important}
+  .banner-art::after{background:linear-gradient(to bottom,var(--cream) 0%,rgba(248,242,236,0) 10%)}
+  .banner blockquote{margin:44px auto 0;padding:0 28px 30px}
+  .banner + .gatherings{padding-top:90px}
+  @media (max-width:700px){ .banner-art{aspect-ratio:4/3;height:auto;min-height:0} .banner blockquote{margin-top:30px} }
+  /* testimonials: equal cards */
+  .quotes{columns:auto;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:22px}
+  .quotes figure{margin:0;display:flex;flex-direction:column;border:1px solid var(--line)}
+  .quotes blockquote{flex:1;font-size:17.5px}
+  @media (max-width:960px){ .quotes{grid-template-columns:1fr 1fr} }
+  @media (max-width:640px){ .quotes{grid-template-columns:1fr;grid-auto-rows:auto} }
+  /* credentials */
+  .creds{background:var(--cream)}
+  .cred-grid{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;max-width:980px;margin:46px auto 0}
+  .cred-grid li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:26px 16px 22px;background:var(--paper);border:1px solid var(--line);border-radius:18px;font-size:15.5px;line-height:1.45;color:var(--cocoa)}
+  .cred-grid svg{width:30px;height:30px;color:var(--sage-deep)}
+  @media (max-width:860px){ .cred-grid{grid-template-columns:1fr 1fr} }
+  .request-sec{padding-top:20px}
+  .request-sec .signup{margin-top:0}
+  .creds + .request-sec{padding-top:100px}
+  /* grief: the painting at the top */
+  .hero-art .wrap{display:block}
+  .hero-art .center .lead{margin:0 auto 34px}
+  .hero-art .art{display:block;aspect-ratio:16/9;border-radius:22px;margin:56px auto 0;box-shadow:none}
+  .hero-art .art img{width:100%;height:100%;object-fit:cover}
+  @media (max-width:700px){ .hero-art .art{aspect-ratio:9/14;max-width:440px} }
 </style>
 </head>
 <body>
@@ -383,34 +446,30 @@
 
 <nav id="nav">
   <div class="wrap">
-    <a href="../" class="brand"><svg><use href="#dragonfly"/></svg><span data-edit="grief-nav.brand">grief gatherings</span></a>
+    <a href="../" class="brand"><svg><use href="#dragonfly"/></svg><span data-edit="site-nav.brand">ovi · soma home</span></a>
     <ul>
       <li class="nl"><a href="../" data-edit="site-nav.home">home</a></li>
       <li class="nl"><a href="../thegatheringofwomen/" data-edit="site-nav.circles">women's circles</a></li>
       <li class="nl"><a href="../grief/" data-edit="site-nav.grief" class="on">grief gatherings</a></li>
       <li class="nl"><a href="../#support" data-edit="site-nav.support">1-1 support</a></li>
       <li class="nl"><a href="../blog/" data-edit="site-nav.blog">blog</a></li>
-      <li><a href="#signup" class="btn" data-edit="grief-nav.button">reserve a spot</a></li>
+      <li class="nb"><a href="#gatherings" class="btn" data-edit="site-nav.button">upcoming gatherings</a></li>
       <li><button class="menu-btn" type="button" aria-label="menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></li>
     </ul>
     <div class="mobile-menu" id="mobileMenu"></div>
   </div>
 </nav>
 
-<header class="hero" id="top">
+<header class="hero hero-art" id="top">
   <div class="halo"></div>
-  <div class="hero-geo" data-geo="flower"></div>
   <div class="wrap">
-    <div>
+    <div class="center">
       <div class="eyebrow reveal" data-edit="grief-hero.eyebrow">grief gatherings · charlottesville</div>
       <h1 class="split" data-edit="grief-hero.headline">to be met <em>in our grief</em></h1>
       <p class="lead reveal d2" data-edit="grief-hero.intro">a space for women who are moving through grief and long to be in community with others who are also grieving.</p>
-      <div class="reveal d3">
-        <a href="#gatherings" class="btn" data-edit="grief-hero.button">see upcoming gatherings</a>
-        <div class="facts"><span data-edit="grief-hero.fact1">by donation</span><span data-edit="grief-hero.fact2">small and intimate</span><span data-edit="grief-hero.fact3">all women welcome</span></div>
-      </div>
+      <div class="reveal d3"><a href="#gatherings" class="btn" data-edit="grief-hero.button">see upcoming gatherings</a></div>
     </div>
-    <div class="photo arch reveal d2"><img data-img="grief-hero" data-img-label="grief · top of the page" src="../img/sunset-shore.jpg" alt="a quiet shoreline at sunset" fetchpriority="high"></div>
+    <picture class="photo art reveal d2"><source media="(max-width:700px)" srcset="../img/grief-circle-tall.jpg"><img data-img="grief-hero" data-img-label="grief · top of the page" src="../img/grief-circle-wide.jpg" alt="a painting of women gathered around a small fire beneath an oak tree under a full moon" fetchpriority="high"></picture>
   </div>
 </header>
 
@@ -421,10 +480,10 @@
       <p data-edit="grief-about.text">to be met in our grief by community can be deeply healing and transformative. this is a space where grieving is safe, acknowledged, expressed, and witnessed, without the need to change or fix one's experience. it is for each woman to simply be received in her grief.</p>
     </div>
     <div class="pillars">
-      <div class="pillar reveal"><div class="geo" data-geo="seed"></div><small data-edit="grief-about.p1-label">held</small><h3 data-edit="grief-about.p1-title">a safe space</h3><p data-edit="grief-about.p1-text">grief is welcome here, as it is, with nothing to fix or change.</p></div>
-      <div class="pillar reveal d1"><div class="geo" data-geo="flower"></div><small data-edit="grief-about.p2-label">witnessed</small><h3 data-edit="grief-about.p2-title">community</h3><p data-edit="grief-about.p2-text">to be received and seen by other women who understand.</p></div>
-      <div class="pillar reveal d2"><div class="geo" data-geo="yantra"></div><small data-edit="grief-about.p3-label">ritual</small><h3 data-edit="grief-about.p3-title">meaningful rituals</h3><p data-edit="grief-about.p3-text">ceremony and ritual to honor what has been lost and what remains.</p></div>
-      <div class="pillar reveal d3"><div class="geo" data-geo="metatron"></div><small data-edit="grief-about.p4-label">embodied</small><h3 data-edit="grief-about.p4-title">embodied practice</h3><p data-edit="grief-about.p4-text">gentle practices that support tending to and moving through grief.</p></div>
+      <div class="pillar reveal"><h3 data-edit="grief-about.p1-title">a safe space</h3><p data-edit="grief-about.p1-text">grief is welcome here, as it is, with nothing to fix or change.</p></div>
+      <div class="pillar reveal d1"><h3 data-edit="grief-about.p2-title">community</h3><p data-edit="grief-about.p2-text">to be received and seen by other women who understand.</p></div>
+      <div class="pillar reveal d2"><h3 data-edit="grief-about.p3-title">meaningful rituals</h3><p data-edit="grief-about.p3-text">ceremony and ritual to honor what has been lost and what remains.</p></div>
+      <div class="pillar reveal d3"><h3 data-edit="grief-about.p4-title">embodied practice</h3><p data-edit="grief-about.p4-text">gentle practices that support tending to and moving through grief.</p></div>
     </div>
   </div>
 </section>
@@ -433,7 +492,6 @@
   <div class="wrap">
     <div class="photo arch-down reveal"><img data-img="grief-for" data-img-label="grief · who it's for" src="../img/two-women-sunset.jpg" alt="two women sitting together, watching the sunset" loading="lazy"></div>
     <div>
-      <div class="eyebrow reveal" data-edit="grief-for.eyebrow">who it's for</div>
       <h2 class="reveal d1" data-edit="grief-for.heading">this space is <em>for you</em></h2>
       <p class="intro reveal d2" data-edit="grief-for.intro">together we will explore meaningful rituals and embodied practices that support tending to and moving through grief.</p>
       <p class="intro reveal d2" data-edit="grief-for.intro2">it is not a requirement that you are actively grieving a loss to participate. if you're wanting to hold space for other women who are grieving, or if you'd like to cultivate a grief practice of your own, this space is also for you.</p>
@@ -449,7 +507,7 @@
 
 <section class="banner" aria-label="a quote from ovi">
   <div class="banner-art">
-    <img data-img="grief-banner" data-img-label="grief · quote section" src="../img/flower-altar.jpg" alt="" loading="lazy" id="parallax">
+    <img data-img="grief-banner" data-img-label="grief · quote section" src="../img/flower-altar.jpg" alt="" loading="lazy">
     <div class="tint"></div>
   </div>
   <blockquote class="reveal">
@@ -459,10 +517,8 @@
 </section>
 
 <section class="gatherings" id="gatherings">
-  <div class="bg-geo" data-geo="flower"></div>
   <div class="wrap">
     <div class="intro center reveal">
-      <div class="eyebrow" data-edit="grief-events.eyebrow">upcoming gatherings</div>
       <h2 style="margin-top:14px" data-edit="grief-events.heading">gather <em>with us</em></h2>
       <p data-edit="grief-events.intro">each grief gathering holds a small group of women. if a date is full, join the waitlist and ovi will reach out if a spot opens.</p>
     </div>
@@ -514,7 +570,6 @@
       <div class="photo arch main"><img data-img="grief-ovi" data-img-label="grief · about ovi" src="../img/ovi-shore-prayer.jpg" alt="ovi sitting on the shore, hands raised" loading="lazy" style="object-position:40% 50%"></div>
     </div>
     <div>
-      <div class="eyebrow reveal" data-edit="grief-ovi.eyebrow">your host</div>
       <h2 class="reveal d1" data-edit="grief-ovi.heading">hi, <em>i'm ovi</em></h2>
       <p class="reveal d2" data-edit="grief-ovi.paragraph1">i'll be hosting circles specifically dedicated to grief, and will share more about upcoming gatherings in the grief gatherings group. i'd love to see you there if this is something you want to be part of.</p>
       <p class="reveal d3" style="margin-top:22px"><a class="more" href="../" data-edit="grief-ovi.link">more about ovi and her work →</a></p>
@@ -522,7 +577,6 @@
   </div>
 </section>
 <section class="donate">
-  <div class="geo-bg" data-geo="metatron"></div>
   <div class="wrap center reveal">
     <svg class="fly-mark"><use href="#dragonfly"/></svg>
     <h2 data-edit="grief-donate.heading">offered <em>by donation</em></h2>
@@ -602,6 +656,7 @@ function applyContent(c){
   document.querySelectorAll("img[data-img]").forEach(img => {
     if(!img.dataset.defaultSrc) img.dataset.defaultSrc = img.getAttribute("src");
     const key = img.dataset.img, v = CONTENT["img." + key];
+    if(typeof v === "string" && /^(sheet:|https:\/\/)/.test(v) && img.parentElement.tagName === "PICTURE") img.parentElement.querySelectorAll("source").forEach(s => s.remove());
     if(typeof v === "string" && /^sheet:/.test(v)) return loadSheetPhoto(img, key, v);
     delete img.dataset.ref;
     const src = typeof v === "string" && /^https:\/\//.test(v) ? v : img.dataset.defaultSrc;
