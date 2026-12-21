@@ -302,6 +302,8 @@
   .mobile-menu a:last-child{border-bottom:0}
   @media (max-width:760px){ .menu-btn{display:inline-flex} nav.open .mobile-menu{display:flex} nav ul{gap:8px} }
   @media (max-width:400px){ nav ul li:last-child{display:none} }
+  nav ul a{white-space:nowrap}
+  @media (max-width:1180px){ nav ul li.nl{display:none} .menu-btn{display:inline-flex} nav.open .mobile-menu{display:flex} }
   .hero .btn.ghost{margin-left:10px}
   @media (max-width:480px){ .hero .btn.ghost{margin:12px 0 0} }
   .sub-lead{font-family:var(--sans)!important;font-size:17px!important;line-height:1.8!important;color:var(--muted)!important}
@@ -383,11 +385,11 @@
   <div class="wrap">
     <a href="../" class="brand"><svg><use href="#dragonfly"/></svg><span data-edit="nav.brand">the gathering of women</span></a>
     <ul>
-      <li><a href="../" data-edit="site-nav.home">home</a></li>
-      <li><a href="../thegatheringofwomen/" data-edit="site-nav.circles" class="on">women's circles</a></li>
-      <li><a href="../grief/" data-edit="site-nav.grief">grief gatherings</a></li>
-      <li><a href="../#support" data-edit="site-nav.support">1-1 support</a></li>
-      <li><a href="../blog/" data-edit="site-nav.blog">blog</a></li>
+      <li class="nl"><a href="../" data-edit="site-nav.home">home</a></li>
+      <li class="nl"><a href="../thegatheringofwomen/" data-edit="site-nav.circles" class="on">women's circles</a></li>
+      <li class="nl"><a href="../grief/" data-edit="site-nav.grief">grief gatherings</a></li>
+      <li class="nl"><a href="../#support" data-edit="site-nav.support">1-1 support</a></li>
+      <li class="nl"><a href="../blog/" data-edit="site-nav.blog">blog</a></li>
       <li><a href="#signup" class="btn" data-edit="nav.button">reserve a spot</a></li>
       <li><button class="menu-btn" type="button" aria-label="menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></li>
     </ul>
