@@ -511,6 +511,25 @@
   .gatherings,.request-sec,.donate{background:var(--blush)}
   .request-sec{padding-top:100px}
   .pillar,.pillar:nth-child(even),.about .pillar,.quotes figure,.way,details.offer,.faq details.offer,.cred-grid li,.post-card,.event{background:var(--paper)}
+  /* ---- gentle motion (only when the visitor hasn't asked for less motion) ---- */
+  .motion .cred-grid li{opacity:0;transform:translateY(22px) scale(.96);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.7,.2,1),border-color .3s,box-shadow .35s;transition-delay:calc(var(--k,0) * 90ms)}
+  .motion .cred-grid.go li{opacity:1;transform:none}
+  .motion .cred-grid li svg *{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.4s cubic-bezier(.45,.05,.25,1);transition-delay:calc(var(--k,0) * 90ms + 350ms)}
+  .motion .cred-grid.go li svg *{stroke-dashoffset:0}
+  .cred-grid li svg{transition:transform .5s cubic-bezier(.2,.7,.2,1),color .3s}
+  .motion .cred-grid.go li:hover{transform:translateY(-5px);transition-delay:0s}
+  .cred-grid li:hover{border-color:#E3C3BD;box-shadow:0 14px 30px rgba(59,44,42,.07)}
+  .cred-grid li:hover svg{color:var(--rose-deep);transform:scale(1.12) rotate(-6deg)}
+  .motion .offer-row .offer-art{opacity:0;transform:translateX(-46px);transition:opacity 1s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}
+  .motion .offer-row.flip .offer-art{transform:translateX(46px)}
+  .motion .offer-row .offer-copy{opacity:0;transform:translateY(18px);transition:opacity 1s ease .25s,transform 1.1s cubic-bezier(.2,.7,.2,1) .25s}
+  .motion .offer-row.go .offer-art,.motion .offer-row.go .offer-copy{opacity:1;transform:none}
+  .motion section .photo img,.motion .banner-art img,.motion .way-img img,.motion .post-card .img img{transform:scale(1.07);transition:transform 2.2s cubic-bezier(.2,.7,.2,1)}
+  .motion section .photo.go img,.motion .banner-art.go img,.motion .way-img.go img,.motion .post-card .img.go img{transform:scale(1)!important}
+  .event,.way,.quotes figure,.post-card{transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s}
+  .event:hover,.way:hover,.quotes figure:hover,.post-card:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(59,44,42,.07)}
+  .motion .events > .reveal,.motion .quotes > .reveal,.motion .ways > .reveal,.motion .posts > .reveal{transition-delay:calc(var(--k,0) * 110ms)}
+  @media (max-width:860px){ .motion .offer-row .offer-art,.motion .offer-row.flip .offer-art{transform:translateY(24px)} }
   /* grief: the painting at the top */
   .hero-art .wrap{display:block}
   .hero-art .center .lead{margin:0 auto 34px}
@@ -1077,6 +1096,36 @@ bindHover();
   document.addEventListener("click", e => { const a = e.target.closest('a[href^="#"]'); if(a) openTarget(a.getAttribute("href")); });
   openTarget(location.hash);
 })();
+</script>
+<script>
+/* ---------- gentle motion: things arrive as you scroll ---------- */
+(function(){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  document.documentElement.classList.add("motion");
+  const once = (els, cls, opts) => {
+    const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add(cls); io.unobserve(e.target); } }), opts || {threshold:.2});
+    els.forEach(el => io.observe(el));
+  };
+  // credentials: each box rises in turn and its icon draws itself
+  const grid = document.getElementById("credGrid");
+  if(grid){
+    const prep = () => grid.querySelectorAll("li").forEach((li, i) => {
+      li.style.setProperty("--k", i);
+      li.querySelectorAll("svg *").forEach(s => s.setAttribute("pathLength", "1"));
+    });
+    prep(); new MutationObserver(prep).observe(grid, {childList:true});
+    once([grid], "go", {threshold:.25});
+  }
+  // 1-1 rows: the geometry slides in from its own side, the words follow
+  once(document.querySelectorAll(".offer-row"), "go", {threshold:.25});
+  // photos settle into place as they appear
+  once(document.querySelectorAll("section .photo, .banner-art, .way-img, .post-card .img"), "go", {threshold:.2});
+  // cards in a row arrive one after another
+  document.querySelectorAll(".events, .quotes, .ways, .posts, .cred-grid").forEach(g => {
+    [...g.children].forEach((c, i) => c.style.setProperty("--k", i));
+  });
+})();
+
 </script>
 <script>
 /* ---------- blog: list of posts, or one post with ?p=<id> ---------- */
