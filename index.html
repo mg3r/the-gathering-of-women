@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>the gathering of women · charlottesville</title>
-<meta name="description" content="small, intimate women's circles in charlottesville, held by ovi. nourishment and connection, offered by donation.">
-<meta property="og:title" content="the gathering of women">
-<meta property="og:description" content="small, intimate women's circles in charlottesville. offered by donation, limited to 7 women.">
-<meta property="og:image" content="img/candle.jpg">
+<title>ovi · find home in your body</title>
+<meta name="description" content="ovi offers body-based support for trauma, nervous system regulation and connection: craniosacral therapy, intimacy coaching, birth doula support, crystal healing, women's circles and grief gatherings in charlottesville.">
+<meta property="og:title" content="ovi · find home in your body">
+<meta property="og:description" content="ovi offers body-based support for trauma, nervous system regulation and connection: craniosacral therapy, intimacy coaching, birth doula support, crystal healing, women's circles and grief gatherings in charlottesville.">
+<meta property="og:image" content="img/ovi-portrait.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg fill='none' stroke='%23B4705A' stroke-width='1.6'%3E%3Ccircle cx='20' cy='9' r='2'/%3E%3Cpath d='M20 11v25'/%3E%3Cellipse cx='12' cy='14' rx='8' ry='2.6' transform='rotate(-12 12 14)'/%3E%3Cellipse cx='28' cy='14' rx='8' ry='2.6' transform='rotate(12 28 14)'/%3E%3Cellipse cx='13' cy='19.5' rx='7' ry='2.2' transform='rotate(12 13 19.5)'/%3E%3Cellipse cx='27' cy='19.5' rx='7' ry='2.2' transform='rotate(-12 27 19.5)'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -291,6 +291,76 @@
     .hero-geo,.bg-geo,.halo::before,.banner-art .glow,.pillar:hover .geo svg,#fly .w,.flies .w,.donate .geo-bg,.hero .photo img,.fly-mark,.photo.in::after{animation:none!important}
     .split .w{opacity:1;transform:none;filter:none}
   }
+
+  /* ---- site-wide additions: menu, cards, details, testimonials, faq, forms, blog ---- */
+  nav .wrap{position:relative}
+  nav ul a.on{color:var(--cocoa)}
+  .menu-btn{display:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--cocoa);cursor:pointer;flex:0 0 auto;align-items:center;justify-content:center;padding:0}
+  .menu-btn svg{width:18px;height:18px}
+  .mobile-menu{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:rgba(248,242,236,.98);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:6px 22px 16px;z-index:5}
+  .mobile-menu a{padding:13px 2px;border-bottom:1px solid var(--line);text-decoration:none;font-size:16px;color:var(--cocoa)}
+  .mobile-menu a:last-child{border-bottom:0}
+  @media (max-width:760px){ .menu-btn{display:inline-flex} nav.open .mobile-menu{display:flex} nav ul{gap:8px} }
+  @media (max-width:400px){ nav ul li:last-child{display:none} }
+  .hero .btn.ghost{margin-left:10px}
+  @media (max-width:480px){ .hero .btn.ghost{margin:12px 0 0} }
+  .sub-lead{font-family:var(--sans)!important;font-size:17px!important;line-height:1.8!important;color:var(--muted)!important}
+  a.pillar{text-decoration:none;color:inherit;display:block}
+  .ways{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:50px}
+  .way{display:block;text-decoration:none;color:inherit;background:var(--cream);border-radius:22px;overflow:hidden;transition:transform .4s,box-shadow .4s}
+  .way:hover{transform:translateY(-4px);box-shadow:0 22px 46px -26px rgba(59,44,42,.38)}
+  .way .photo{aspect-ratio:16/10}
+  .way-b{padding:26px 28px 30px}
+  .way-b small{font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--sage-deep);font-weight:500}
+  .way-b h3{margin:8px 0 10px}
+  .way-b p{color:var(--muted);font-size:15.5px;margin-bottom:14px}
+  .way .more{color:var(--sage-deep);font-size:14px;border-bottom:1px solid currentColor}
+  @media (max-width:760px){ .ways{grid-template-columns:1fr} }
+  .offer-details{max-width:820px;margin:60px auto 0}
+  details.offer{background:var(--cream);border-radius:18px;margin-bottom:12px;overflow:hidden}
+  .faq details.offer{background:var(--paper)}
+  details.offer summary{cursor:pointer;list-style:none;padding:20px 24px;display:flex;align-items:center;gap:12px;font-family:var(--serif);font-size:24px}
+  details.offer summary::-webkit-details-marker{display:none}
+  details.offer summary::after{content:"+";margin-left:auto;font-family:var(--sans);font-size:20px;color:var(--terracotta);transition:transform .3s}
+  details.offer[open] summary::after{transform:rotate(45deg)}
+  .offer-b{padding:0 24px 22px;color:var(--muted)}
+  .offer-b p{margin-bottom:14px;white-space:pre-line}
+  .offer-b h4{font-family:var(--serif);font-weight:500;font-size:20px;color:var(--cocoa);margin:6px 0 6px}
+  .offer-b .list{white-space:normal}
+  .offer-b .list span.li{display:block;padding-left:22px;position:relative;margin-bottom:6px}
+  .offer-b .list span.li::before{content:"✦";position:absolute;left:0;color:var(--rose);font-size:11px;top:5px}
+  .certs{max-width:820px;margin:40px auto 0;text-align:center;color:var(--muted)}
+  .certs .chips{margin-top:12px;font-family:var(--serif);font-style:italic;font-size:19px;color:var(--terracotta);line-height:1.7}
+  #request{margin-top:70px}
+  .choice{display:flex;flex-wrap:wrap;gap:8px}
+  .choice label{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border:1px solid var(--line);border-radius:999px;cursor:pointer;font-size:14.5px;text-transform:none;letter-spacing:0;color:var(--cocoa);margin:0;font-weight:400}
+  .choice label:has(input:checked){border-color:var(--terracotta);background:#FEFAF7}
+  .choice input{accent-color:var(--terracotta)}
+  .signup textarea{width:100%;font:inherit;font-size:16px;color:var(--cocoa);background:transparent;border:1px solid var(--line);border-radius:12px;padding:10px 12px;outline:none;resize:vertical}
+  .signup textarea:focus{border-color:var(--terracotta)}
+  .testimonials{background:var(--paper)}
+  .quotes{columns:3 300px;column-gap:22px;margin-top:50px}
+  .quotes figure{break-inside:avoid;background:var(--cream);border-radius:20px;padding:26px 26px 22px;margin:0 0 22px}
+  .quotes blockquote{font-family:var(--serif);font-size:19px;line-height:1.55;color:var(--cocoa)}
+  .quotes figcaption{margin-top:14px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--sage-deep)}
+  .faq .narrow{max-width:760px}
+  .blog-teaser{background:var(--paper)}
+  .posts{display:grid;gap:22px;max-width:820px;margin:40px auto 0}
+  .post-card{display:grid;grid-template-columns:200px 1fr;gap:24px;background:var(--paper);border-radius:22px;overflow:hidden;text-decoration:none;color:inherit;transition:transform .4s,box-shadow .4s}
+  .post-card:hover{transform:translateY(-3px);box-shadow:0 22px 46px -26px rgba(59,44,42,.38)}
+  .post-card .photo{min-height:170px}
+  .post-card .b{padding:24px 24px 24px 0}
+  .post-card .meta,.post .meta{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--sage-deep)}
+  .post-card h3{margin:8px 0}
+  .post-card p{color:var(--muted);font-size:15px}
+  @media (max-width:620px){ .post-card{grid-template-columns:1fr} .post-card .b{padding:0 22px 24px} }
+  .post{max-width:720px;margin:0 auto}
+  .post h1{font-size:clamp(40px,6vw,64px);margin:12px 0 26px}
+  .post .photo{aspect-ratio:16/9;border-radius:22px;margin-bottom:30px}
+  .post .body p{font-size:18px;line-height:1.9;color:var(--cocoa);margin-bottom:18px;white-space:pre-line}
+  .post .back{font-size:14px;color:var(--sage-deep)}
+  [hidden]{display:none!important}
+  .expect .intro + .intro{margin-top:14px}
 </style>
 </head>
 <body>
@@ -311,14 +381,17 @@
 
 <nav id="nav">
   <div class="wrap">
-    <a href="#top" class="brand"><svg><use href="#dragonfly"/></svg><span data-edit="nav.brand">the gathering of women</span></a>
+    <a href="./" class="brand"><svg><use href="#dragonfly"/></svg><span data-edit="site-nav.brand">ovi · soma home</span></a>
     <ul>
-      <li><a href="#circle" data-edit="nav.link-circle">the circle</a></li>
-      <li><a href="#expect" data-edit="nav.link-expect">what to expect</a></li>
-      <li><a href="#gatherings" data-edit="nav.link-gatherings">gatherings</a></li>
-      <li><a href="#ovi" data-edit="nav.link-ovi">about ovi</a></li>
-      <li><a href="#signup" class="btn" data-edit="nav.button">reserve a spot</a></li>
+      <li><a href="./" data-edit="site-nav.home" class="on">home</a></li>
+      <li><a href="thegatheringofwomen/" data-edit="site-nav.circles">women's circles</a></li>
+      <li><a href="grief/" data-edit="site-nav.grief">grief gatherings</a></li>
+      <li><a href="./#support" data-edit="site-nav.support">1-1 support</a></li>
+      <li><a href="blog/" data-edit="site-nav.blog">blog</a></li>
+      <li><a href="#events" class="btn" data-edit="home-nav.button">upcoming gatherings</a></li>
+      <li><button class="menu-btn" type="button" aria-label="menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></li>
     </ul>
+    <div class="mobile-menu" id="mobileMenu"></div>
   </div>
 </nav>
 
@@ -327,76 +400,67 @@
   <div class="hero-geo" data-geo="flower"></div>
   <div class="wrap">
     <div>
-      <div class="eyebrow reveal" data-edit="hero.eyebrow">a women's circle · charlottesville</div>
-      <h1 class="split" data-edit="hero.headline">gather, nourish, <em>and come home</em> to yourself</h1>
-      <p class="lead reveal d2" data-edit="hero.intro">this winter, ovi is opening her home for small women's circles centered around nourishment and connection, both with ourselves and each other.</p>
+      <div class="eyebrow reveal" data-edit="home-hero.eyebrow">ovi · somatic healing · charlottesville</div>
+      <h1 class="split" data-edit="home-hero.headline">find home <em>in your body</em></h1>
+      <p class="lead reveal d2" data-edit="home-hero.intro">gentle, grounded support for feeling safe in your body, trusting your own wisdom, and coming home to yourself, through 1-1 sessions, women's circles, and grief gatherings.</p>
       <div class="reveal d3">
-        <a href="#gatherings" class="btn" data-edit="hero.button">see upcoming gatherings</a>
-        <div class="facts"><span data-edit="hero.fact1">by donation</span><span data-edit="hero.fact2">7 women per circle</span><span data-edit="hero.fact3">all generations welcome</span></div>
+        <a href="#events" class="btn" data-edit="home-hero.button">upcoming gatherings</a>
+        <a href="#support" class="btn ghost" data-edit="home-hero.button2">1-1 support</a>
+        <div class="facts"><span data-edit="home-hero.fact1">craniosacral therapy</span><span data-edit="home-hero.fact2">intimacy coaching</span><span data-edit="home-hero.fact3">birth doula</span><span data-edit="home-hero.fact4">crystal healing</span></div>
       </div>
     </div>
-    <div class="photo arch reveal d2"><img data-img="hero" data-img-label="top of the page" src="img/candle.jpg" alt="ovi sitting by candlelight among large green plants" fetchpriority="high"></div>
+    <div class="photo arch reveal d2"><img data-img="home-hero" data-img-label="home · top of the page" src="img/ovi-portrait.jpg" alt="ovi with her eyes closed, a hand on her heart" fetchpriority="high" style="object-position:50% 35%"></div>
   </div>
 </header>
 
-<section class="about" id="circle">
+<section class="ovi" id="about">
+  <div class="wrap">
+    <div class="photos reveal">
+      <div class="photo arch main"><img data-img="home-about" data-img-label="home · meet ovi (large)" src="img/ovi-autumn.jpg" alt="ovi sitting outside among autumn trees" loading="lazy" style="object-position:50% 30%"></div>
+      <div class="photo small"><img data-img="home-about-small" data-img-label="home · meet ovi (small circle)" src="img/ovi-beach.jpg" alt="ovi kneeling on a beach, touching the sand" loading="lazy" style="object-position:62% 55%"></div>
+    </div>
+    <div>
+      <div class="eyebrow reveal" data-edit="home-about.eyebrow">meet ovi</div>
+      <h2 class="reveal d1" data-edit="home-about.heading">hi, <em>i'm ovi</em></h2>
+      <div class="role reveal d1" data-edit="home-about.role">birth doula, intimacy coach &amp; craniosacral therapist</div>
+      <p class="reveal d2" data-edit="home-about.paragraph1">my lifelong journey to understand who i am and why i am here began in my early teens with self-inquiry, yoga, and meditation. my path led me across 35+ countries, living in ashrams and intentional communities, all in search of truth, belonging, and healing.</p>
+      <p class="reveal d2" data-edit="home-about.paragraph2">a profound realization that the answers i was seeking were within my own body transformed my path. upon returning to the u.s., i immersed myself in somatic therapies and practices, with a focus on craniosacral therapy and healing through relationships. i have also integrated crystals into my work as a way to support healing, restoring balance, coherence, and vitality to both body and spirit.</p>
+      <p class="reveal d3" data-edit="home-about.paragraph3">my philosophy is rooted in the belief that the world heals through presence, love, and nervous system repair. i offer gentle, grounded support to help you feel safe in your body, trust your own wisdom, and break cycles of trauma and disconnection. every session is an invitation to truly come home to yourself.</p>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="gatherings-intro">
   <div class="wrap">
     <div class="narrow center reveal">
       <svg class="fly-mark"><use href="#dragonfly"/></svg>
-      <p data-edit="circle.text">a space for women of all generations to gather, nourish themselves, and deepen their connection with themselves and one another. each circle explores a different theme, held in a cozy, intimate setting with tea, warmth, and meaningful connection.</p>
+      <div class="eyebrow" data-edit="home-ways.eyebrow">gather with me</div>
+      <h2 style="margin:14px 0 10px" data-edit="home-ways.heading">in <em>community</em></h2>
     </div>
-    <div class="pillars">
-      <div class="pillar reveal"><div class="geo" data-geo="seed"></div><small data-edit="circle.pillar1-label">share</small><h3 data-edit="circle.pillar1-title">conversation</h3><p data-edit="circle.pillar1-text">meaningful, unhurried sharing, and the gift of being truly heard.</p></div>
-      <div class="pillar reveal d1"><div class="geo" data-geo="flower"></div><small data-edit="circle.pillar2-label">connect</small><h3 data-edit="circle.pillar2-title">relational practices</h3><p data-edit="circle.pillar2-text">gentle ways of meeting one another with presence and care.</p></div>
-      <div class="pillar reveal d2"><div class="geo" data-geo="yantra"></div><small data-edit="circle.pillar3-label">nourish</small><h3 data-edit="circle.pillar3-title">self care rituals</h3><p data-edit="circle.pillar3-text">simple, nourishing rituals to carry home with you.</p></div>
-      <div class="pillar reveal d3"><div class="geo" data-geo="metatron"></div><small data-edit="circle.pillar4-label">reflect</small><h3 data-edit="circle.pillar4-title">guided reflection</h3><p data-edit="circle.pillar4-text">quiet time to listen inward, through each circle's theme.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="expect" id="expect">
-  <div class="wrap">
-    <div class="photo arch-down reveal"><img data-img="expect" data-img-label="what to expect" src="img/laughing.jpg" alt="ovi laughing, sitting on a rock in a garden" loading="lazy" style="object-position:48% 50%"></div>
-    <div>
-      <div class="eyebrow reveal" data-edit="expect.eyebrow">what to expect</div>
-      <h2 class="reveal d1" data-edit="expect.heading">a sunday evening <em>by the fire</em></h2>
-      <p class="intro reveal d2" data-edit="expect.intro">we gather by the fireplace in ovi's home, a small group of women sharing tea, snacks, and warmth. each circle has its own theme, and the evening unfolds gently:</p>
-      <ol class="flow">
-        <li class="reveal"><b data-edit="expect.step1-title">arrive &amp; settle in</b><span data-edit="expect.step1-text">share tea, enjoy something nourishing to eat, and take a moment to land by the fire.</span></li>
-        <li class="reveal"><b data-edit="expect.step2-title">open the circle</b><span data-edit="expect.step2-text">ground into our bodies, check in with one another, create space for anything we may be carrying, and introduce the evening's theme.</span></li>
-        <li class="reveal"><b data-edit="expect.step3-title">explore &amp; connect</b><span data-edit="expect.step3-text">explore the evening's theme together through meaningful conversation, collective reflection, deep listening, and guided relational practices.</span></li>
-        <li class="reveal"><b data-edit="expect.step4-title">turn inward &amp; nourish</b><span data-edit="expect.step4-text">deepen our connection with ourselves through personal reflection, embodied practices, creative expression, or rituals of self-care.</span></li>
-        <li class="reveal"><b data-edit="expect.step5-title">close &amp; integrate</b><span data-edit="expect.step5-text">come together for a closing practice, allowing space to integrate the evening's experience and carry what we've received into our everyday lives.</span></li>
-      </ol>
-      <dl class="details reveal">
-        <div><dt data-edit="expect.detail1-label">where</dt><dd data-edit="expect.detail1-text">ovi's home in charlottesville. she'll text you the address after you sign up.</dd></div>
-        <div><dt data-edit="expect.detail2-label">when</dt><dd data-edit="expect.detail2-text">sundays, 6:30 – 8:30 pm</dd></div>
-        <div><dt data-edit="expect.detail3-label">size</dt><dd data-edit="expect.detail3-text">limited to 7 women, so everyone has room to be heard</dd></div>
-        <div><dt data-edit="expect.detail4-label">offering</dt><dd data-edit="expect.detail4-text">by donation, $11 – 33 suggested. no one is turned away.</dd></div>
-        <div><dt data-edit="expect.detail5-label">bring</dt><dd data-edit="expect.detail5-text">cozy clothes, a journal, and a blanket</dd></div>
-      </dl>
+    <div class="ways">
+      <a class="way reveal" href="thegatheringofwomen/">
+        <div class="photo"><img data-img="home-way-circles" data-img-label="home · women's circles card" src="img/candle.jpg" alt="ovi by candlelight" loading="lazy" style="object-position:50% 40%"></div>
+        <div class="way-b"><small data-edit="home-ways.circles-label">women's circles</small><h3 data-edit="home-ways.circles-title">the gathering <em>of women</em></h3>
+          <p data-edit="home-ways.circles-text">small, intimate circles by the fire for women of all generations to gather, nourish themselves, and deepen their connection with themselves and one another.</p>
+          <span class="more" data-edit="home-ways.circles-link">about the circles →</span></div>
+      </a>
+      <a class="way reveal d1" href="grief/">
+        <div class="photo"><img data-img="home-way-grief" data-img-label="home · grief gatherings card" src="img/flower-altar.jpg" alt="an altar of flowers and petals" loading="lazy"></div>
+        <div class="way-b"><small data-edit="home-ways.grief-label">grief gatherings</small><h3 data-edit="home-ways.grief-title">tending <em>grief together</em></h3>
+          <p data-edit="home-ways.grief-text">a space for women moving through grief to be received, witnessed, and held in community, with meaningful rituals and embodied practices.</p>
+          <span class="more" data-edit="home-ways.grief-link">about grief gatherings →</span></div>
+      </a>
     </div>
   </div>
 </section>
 
-<section class="banner" aria-label="a quote from ovi">
-  <div class="banner-art">
-    <img data-img="banner" data-img-label="quote section" src="img/circle.jpg" alt="an illustration of women gathered in a circle by the fireplace, sharing tea by candlelight" loading="lazy" id="parallax">
-    <div class="tint"></div><div class="glow"></div>
-  </div>
-  <blockquote class="reveal">
-    <p class="split" data-edit="quote.text">“the world heals through presence, love, and nervous system repair.”</p>
-    <cite data-edit="quote.by">— ovi</cite>
-  </blockquote>
-</section>
-
-<section class="gatherings" id="gatherings">
+<section class="gatherings" id="events">
   <div class="bg-geo" data-geo="flower"></div>
   <div class="wrap">
     <div class="intro center reveal">
-      <div class="eyebrow" data-edit="gatherings.eyebrow">upcoming gatherings</div>
-      <h2 style="margin-top:14px" data-edit="gatherings.heading">this <em>winter</em></h2>
-      <p data-edit="gatherings.intro">each circle holds space for seven women. if a date is full, join the waitlist and ovi will reach out if a spot opens.</p>
+      <div class="eyebrow" data-edit="home-events.eyebrow">upcoming gatherings</div>
+      <h2 style="margin-top:14px" data-edit="home-events.heading">gather <em>with us</em></h2>
+      <p data-edit="home-events.intro">women's circles and grief gatherings at ovi's home in charlottesville. each holds a small group; if a date is full, join the waitlist and ovi will reach out if a spot opens.</p>
     </div>
     <div class="events" id="events"></div>
 
@@ -440,43 +504,180 @@
   </div>
 </section>
 
-<section class="ovi" id="ovi">
+<section class="about" id="support">
   <div class="wrap">
-    <div class="photos reveal">
-      <div class="photo arch main"><img data-img="ovi" data-img-label="about ovi · large" src="img/mountain.jpg" alt="ovi in a white dress sitting on a boulder below a mountain" loading="lazy" style="object-position:52% 60%"></div>
-      <div class="photo small"><img data-img="ovi-small" data-img-label="about ovi · small circle" src="img/flowers.jpg" alt="ovi lying in the grass among yellow flowers, smiling" loading="lazy" style="object-position:58% 60%"></div>
+    <div class="narrow center reveal">
+      <svg class="fly-mark"><use href="#dragonfly"/></svg>
+      <div class="eyebrow" data-edit="home-offer.eyebrow">1-1 support</div>
+      <h2 style="margin:14px 0 18px" data-edit="home-offer.heading">nurture. ground. <em>transform.</em></h2>
+      <p class="sub-lead" data-edit="home-offer.intro">my work is rooted in helping you develop a grounded sense of safety and belonging within yourself. i offer a blend of somatic practices and intimacy coaching tailored to support your unique journey of healing and self-growth.</p>
     </div>
-    <div>
-      <div class="eyebrow reveal" data-edit="ovi.eyebrow">your host</div>
-      <h2 class="reveal d1" data-edit="ovi.heading">hi, <em>i'm ovi</em></h2>
-      <div class="role reveal d1" data-edit="ovi.role">birth doula, intimacy coach &amp; craniosacral therapist</div>
-      <p class="reveal d2" data-edit="ovi.paragraph1">my lifelong journey to understand who i am and why i am here began in my early teens with self-inquiry, yoga, and meditation. it led me across 35+ countries, living in ashrams and intentional communities, in search of truth, belonging, and healing.</p>
-      <p class="reveal d2" data-edit="ovi.paragraph2">i came to realize that the answers i was seeking were within my own body. since then i've immersed myself in somatic therapies and practices, with a focus on craniosacral therapy and healing through relationships.</p>
-      <p class="reveal d3" data-edit="ovi.paragraph3">these circles are an invitation to slow down together, feel safe in our bodies, and remember that we nourish one another simply by showing up.</p>
-      <p class="reveal d3" style="margin-top:22px"><a class="more" href="https://www.somahome.space/" target="_blank" rel="noopener" data-edit="ovi.link">explore ovi's one-on-one work at soma home →</a></p>
+    <div class="pillars">
+      <a class="pillar reveal" href="#craniosacral"><div class="geo" data-geo="seed"></div><small data-edit="home-offer.p1-label">center</small><h3 data-edit="home-offer.p1-title">craniosacral therapy</h3><p data-edit="home-offer.p1-text">a gentle, hands-on practice that helps your nervous system settle and invites safety, ease, and presence back into your body.</p></a>
+      <a class="pillar reveal d1" href="#intimacy"><div class="geo" data-geo="flower"></div><small data-edit="home-offer.p2-label">connect</small><h3 data-edit="home-offer.p2-title">intimacy coaching</h3><p data-edit="home-offer.p2-text">unwind old patterns, rebuild self-trust, and connect more fully with yourself, your body, and your partner, virtually or in person.</p></a>
+      <a class="pillar reveal d2" href="#doula"><div class="geo" data-geo="yantra"></div><small data-edit="home-offer.p3-label">empower</small><h3 data-edit="home-offer.p3-title">birth doula</h3><p data-edit="home-offer.p3-text">support before, during, and after birth, fostering safety, connection, and empowerment in ways that also deepen intimacy.</p></a>
+      <a class="pillar reveal d3" href="#crystals"><div class="geo" data-geo="metatron"></div><small data-edit="home-offer.p4-label">restore</small><h3 data-edit="home-offer.p4-title">crystal healing</h3><p data-edit="home-offer.p4-text">working with the natural vibrations of crystals to clear energy, restore balance, and support vitality in body and spirit.</p></a>
+    </div>
+
+    <div class="offer-details">
+      <details class="offer reveal" id="craniosacral">
+        <summary><span data-edit="home-detail.cs-title">craniosacral therapy</span></summary>
+        <div class="offer-b">
+          <p data-edit="home-detail.cs-text">craniosacral therapy is a gentle, hands-on practice that supports nervous system regulation and healing by attuning to the body's natural rhythms. rooted in the wisdom of the body, it helps release tension, stress, and trauma, supporting the integration of physical, emotional, and neurological patterns. this subtle yet powerful work restores coherence, inviting a deeper sense of safety, presence, and ease within your body. each session creates space for your system to settle, allowing you to access the innate intelligence and resilience already within you.</p>
+          <h4 data-edit="home-detail.foryou">this support is for you if…</h4>
+          <p class="list" data-edit="home-detail.cs-list">you feel stuck in stress, depletion, tension, or overwhelm.
+you long for more safety and ease in your body.
+you want gentle support to release trauma and restore balance.</p>
+        </div>
+      </details>
+      <details class="offer reveal" id="intimacy">
+        <summary><span data-edit="home-detail.ic-title">intimacy coaching</span></summary>
+        <div class="offer-b">
+          <p data-edit="home-detail.ic-text">intimacy coaching is about transforming the way you connect, with yourself and with others. together, we explore patterns shaped by past experiences, including how trauma can live in the nervous system and affect your relationships. through somatic practices and compassionate guidance, you'll begin to unwind old dynamics, build self-trust, and create more authentic, healthy relationships. this work supports you in reclaiming your voice, setting clearer boundaries, and cultivating intimacy that feels nourishing and real.</p>
+          <h4 data-edit="home-detail.foryou2">this support is for you if…</h4>
+          <p class="list" data-edit="home-detail.ic-list">you notice repeating patterns in relationships that are no longer serving you or your relationship.
+you want to build trust, boundaries, and self-integrity.
+you're ready for relationships that feel more authentic and nourishing.</p>
+        </div>
+      </details>
+      <details class="offer reveal" id="doula">
+        <summary><span data-edit="home-detail.bd-title">birth doula</span></summary>
+        <div class="offer-b">
+          <p data-edit="home-detail.bd-text">as a doula, i walk alongside families during one of life's most powerful thresholds: the journey of birth. my role is to offer steady, compassionate support before, during, and after birth so that both parents and baby feel deeply seen, cared for, and connected. unlike medical providers, a doula's focus is not clinical. it is emotional, physical, and spiritual. i create a supportive container where families can feel safe, empowered, and resourced as they cross this threshold together.</p>
+          <p data-edit="home-detail.bd-approach">*before birth:* preparing couples for the birth portal through grounding practices, intimacy coaching, and tools for nervous system regulation.
+*during birth:* providing calm, steady presence and comfort measures for the birthing parent, while guiding and encouraging the partner to show up fully.
+*after birth:* offering aftercare guidance, helping parents tune into their baby's cues, foster secure attachment, and honor the birth story as a family.</p>
+          <h4 data-edit="home-detail.foryou3">this support is for you if…</h4>
+          <p class="list" data-edit="home-detail.bd-list">you want steady emotional, physical, and spiritual support throughout your birth journey.
+you'd like your partner to feel confident, empowered and engaged.
+you want to welcome your baby with attunement, presence, and care.</p>
+        </div>
+      </details>
+      <details class="offer reveal" id="crystals">
+        <summary><span data-edit="home-detail.ch-title">crystal healing</span></summary>
+        <div class="offer-b">
+          <p data-edit="home-detail.ch-text">crystal healing is a restorative practice that works with the natural coherence of crystals to facilitate balance, harmony, and vitality within your body and energy field. when placed on or around the body, their steady vibrations gently invite your own system back into alignment. through intention, breath, and presence, crystals can help clear stagnant energy, amplify vitality, and reconnect you with your innate wholeness.</p>
+          <p data-edit="home-detail.ch-crystals">*clear quartz:* illumination, clarity, and amplification
+*rose quartz:* compassion, heart opening, and emotional healing
+*green prehnite:* intuition, boundaries, and calming the nervous system
+*red agate:* grounding, courage, and root support
+*watermelon tourmaline:* clearing energy, divine love, balancing the field
+*lithium quartz:* grounding, reducing stress, and supporting the feet and ankles</p>
+          <h4 data-edit="home-detail.foryou4">this support is for you if…</h4>
+          <p class="list" data-edit="home-detail.ch-list">you feel scattered, depleted, heavy, or energetically out of balance.
+you want grounding, clarity, and renewed vitality throughout your body.
+you feel called to the beauty and healing of crystal medicine.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="certs reveal">
+      <p data-edit="home-certs.intro">i integrate a range of modalities that complement and inform our work together, each grounded in presence, attunement, and care.</p>
+      <div class="chips" data-edit="home-certs.list">craniosacral therapy · holographic sound healing · reiki level 1 &amp; 2 · authentic relating · trauma-informed yoga · hatha yoga · thai massage · birth doula training</div>
+    </div>
+
+    <form class="signup reveal" id="request" novalidate>
+      <div id="requestBody">
+        <h3 data-edit="home-request.heading">let's <em>connect</em></h3>
+        <p class="sub" data-edit="home-request.subtitle">the best way to begin is a free 15-minute connection call. tell me a little about what you're looking for and i'll reach out to find a time.</p>
+        <fieldset>
+          <legend data-edit="home-request.interest-label">i'm interested in</legend>
+          <div class="choice" id="rqInterest">
+            <label><input type="checkbox" value="craniosacral therapy"><span data-edit="home-request.opt1">craniosacral therapy</span></label>
+            <label><input type="checkbox" value="intimacy coaching"><span data-edit="home-request.opt2">intimacy coaching</span></label>
+            <label><input type="checkbox" value="birth doula"><span data-edit="home-request.opt3">birth doula</span></label>
+            <label><input type="checkbox" value="crystal healing"><span data-edit="home-request.opt4">crystal healing</span></label>
+            <label><input type="checkbox" value="not sure yet"><span data-edit="home-request.opt5">not sure yet</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend data-edit="home-request.prefers-label">i'd prefer</legend>
+          <div class="choice" id="rqPrefers">
+            <label><input type="radio" name="prefers" value="in person"><span data-edit="home-request.pref1">in person</span></label>
+            <label><input type="radio" name="prefers" value="virtual"><span data-edit="home-request.pref2">virtual</span></label>
+            <label><input type="radio" name="prefers" value="either"><span data-edit="home-request.pref3">either</span></label>
+          </div>
+        </fieldset>
+        <div class="row">
+          <div class="field"><label for="rqFirst" data-edit="form.first-name">first name</label><input type="text" id="rqFirst" autocomplete="given-name"></div>
+          <div class="field"><label for="rqLast" data-edit="form.last-name">last name</label><input type="text" id="rqLast" autocomplete="family-name"></div>
+        </div>
+        <div class="row">
+          <div class="field"><label for="rqEmail" data-edit="form.email">email</label><input type="email" id="rqEmail" autocomplete="email"></div>
+          <div class="field"><label for="rqPhone" data-edit="home-request.phone">phone (optional)</label><input type="tel" id="rqPhone" autocomplete="tel"></div>
+        </div>
+        <div class="field"><label for="rqMessage" data-edit="home-request.message">anything you'd like me to know</label><textarea id="rqMessage" rows="4"></textarea></div>
+        <input type="text" id="rqWebsite" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+        <button class="btn" type="submit" id="rqBtn" data-edit="home-request.button">request a connection call</button>
+        <div class="waitnote" id="rqNote" aria-live="polite"></div>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="banner" aria-label="a quote from ovi">
+  <div class="banner-art">
+    <img data-img="home-banner" data-img-label="home · quote section" src="img/ovi-forest.jpg" alt="" loading="lazy" id="parallax">
+    <div class="tint"></div>
+  </div>
+  <blockquote class="reveal">
+    <p class="split" data-edit="home-quote.text">“every session is an invitation to truly come home to yourself.”</p>
+    <cite data-edit="home-quote.by">— ovi</cite>
+  </blockquote>
+</section>
+
+<section class="testimonials">
+  <div class="wrap">
+    <div class="intro center reveal">
+      <div class="eyebrow" data-edit="home-words.eyebrow">integrated healing</div>
+      <h2 style="margin-top:14px" data-edit="home-words.heading">hear <em>from clients</em></h2>
+    </div>
+    <div class="quotes">
+      <figure class="reveal"><blockquote data-edit="home-words.q1">Ovi, highly recommended by my brother, has been instrumental in helping me process the sudden death of my husband. During a dark time, she guided me in calming my nervous system when nothing else worked. She helped create rituals to honor him and connect with his presence. Ovi’s profound perspective on life and afterlife brought warmth, insight, and emotional wisdom that I carry.</blockquote><figcaption data-edit="home-words.n1">L. Duni</figcaption></figure>
+      <figure class="reveal d1"><blockquote data-edit="home-words.q2">Ovi is one of the most special souls I’ve known. She brings light and joy to every situation, and people gravitate toward her warm, genuine nature. I’ve experienced her breathwork and somatic work, which opened my heart and mind to new perspectives. Her voice, gentle demeanor, and authentic presence made me feel secure, protected, and judgment-free. She is a true natural healer.</blockquote><figcaption data-edit="home-words.n2">G. Connick</figcaption></figure>
+      <figure class="reveal d2"><blockquote data-edit="home-words.q3">Ovi has a beautiful grounding presence that immediately puts you at ease. She listens with gentleness, holds space with deep care, and creates a safe, welcoming environment. Nothing is rushed because she meets you with compassion where you are. What stands out is how embodied she is in the work — living the alignment she helps others cultivate, making her guidance feel genuine.</blockquote><figcaption data-edit="home-words.n3">C. Medeiros</figcaption></figure>
+      <figure class="reveal"><blockquote data-edit="home-words.q4">Ovi is a truly gifted healer. Her work with my husband and me at the start of our relationship transformed our intimacy and connection. She revealed where fear and old patterns blocked us from leaning in. Her rare ability to listen with care and guide with precision left a lasting imprint. Her hands-on healing and intuitive knowing created harmony, safety, and deeper connection between us.</blockquote><figcaption data-edit="home-words.n4">R. Bates</figcaption></figure>
+      <figure class="reveal d1"><blockquote data-edit="home-words.q5">Ovi has been a transformational presence in my healing journey. Her compassion and curiosity helped me face fears, re-parent inner parts, and grow emotionally and spiritually. She invites openness without pressure and helped me access parts of myself I’d been disconnected from for years. If you’re even a little curious about her offerings, give yourself the gift of meeting her.</blockquote><figcaption data-edit="home-words.n5">P. Gatewood</figcaption></figure>
+      <figure class="reveal d2"><blockquote data-edit="home-words.q6">Working with Ovi has been a gift. She is intuitive and connected, helping me identify issues, fears, and reframe them. I’ve found peace and expanded self-love through our work together. With goals of better understanding and expressing emotions, she’s been a key player. Very grateful to have her as my coach and highly recommend her to anyone seeking self-love, improvement, and discovery.</blockquote><figcaption data-edit="home-words.n6">A. Nelson</figcaption></figure>
     </div>
   </div>
 </section>
 
-<section class="donate">
-  <div class="geo-bg" data-geo="metatron"></div>
-  <div class="wrap center reveal">
-    <svg class="fly-mark"><use href="#dragonfly"/></svg>
-    <h2 data-edit="donate.heading">offered <em>by donation</em></h2>
-    <p><span data-edit="donate.text">these circles are offered by donation so they can be open to every woman. give in person or on venmo, whatever feels right.</span><span class="amount" data-edit="donate.amount">$11 – 33 suggested · no one turned away</span></p>
-    <a class="btn" href="https://account.venmo.com/u/ovitappe" target="_blank" rel="noopener" data-edit="donate.button">venmo @ovitappe</a>
+<section class="faq">
+  <div class="wrap narrow">
+    <div class="intro center reveal">
+      <div class="eyebrow" data-edit="home-faq.eyebrow">questions</div>
+      <h2 style="margin:14px 0 30px" data-edit="home-faq.heading">frequently <em>asked</em></h2>
+    </div>
+    <details class="offer reveal"><summary><span data-edit="home-faq.q1">what do sessions look like?</span></summary><div class="offer-b"><p data-edit="home-faq.a1">each session is tailored to your individual needs and intentions. craniosacral therapy sessions are held in person. intimacy coaching sessions can be virtual or in person. i draw on a diverse toolkit to support your healing and growth.</p></div></details>
+    <details class="offer reveal"><summary><span data-edit="home-faq.q2">what is craniosacral therapy?</span></summary><div class="offer-b"><p data-edit="home-faq.a2">craniosacral therapy is a gentle, hands-on approach that supports healing and nervous system regulation by attuning to the natural rhythms of the body. this subtle yet powerful technique helps release tension, stress, and trauma, creating space to feel more at home in your body.</p></div></details>
+    <details class="offer reveal"><summary><span data-edit="home-faq.q3">what is intimacy coaching?</span></summary><div class="offer-b"><p data-edit="home-faq.a3">our sessions focus on transforming how you connect with yourself and others. we'll explore communication, secure attachment, needs, boundaries, and navigating relational challenges, to support you in building grounded, authentic, and healthy relationships.</p></div></details>
+    <details class="offer reveal"><summary><span data-edit="home-faq.q4">who do you typically work with?</span></summary><div class="offer-b"><p data-edit="home-faq.a4">i work with individuals and couples who are ready to explore their inner landscape, heal inner child wounds, and cultivate greater self-awareness and connection. if you're looking to feel more grounded, connected, and at ease within your body and relationships, this space is for you.</p></div></details>
+    <details class="offer reveal"><summary><span data-edit="home-faq.q5">how do i book a session?</span></summary><div class="offer-b"><p data-edit="home-faq.a5">the best way to begin is a free 15-minute connection call, so we can connect, talk about your needs, and see if working together feels like the right fit. use the form above and i'll reach out.</p></div></details>
+  </div>
+</section>
+
+<section class="blog-teaser" id="journal" hidden>
+  <div class="wrap narrow center reveal">
+    <div class="eyebrow" data-edit="home-blog.eyebrow">from the journal</div>
+    <h2 style="margin:14px 0 18px" id="teaserTitle"></h2>
+    <p id="teaserText" class="sub-lead"></p>
+    <a class="btn ghost" id="teaserLink" href="blog/" data-edit="home-blog.button">read more</a>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <span class="brand"><svg><use href="#dragonfly"/></svg><span data-edit="footer.brand">the gathering of women</span></span>
-    <p data-edit="footer.tagline">women's circles &amp; gatherings · charlottesville, virginia</p>
+    <span class="brand"><svg><use href="#dragonfly"/></svg><span data-edit="site-footer.brand">soma home</span></span>
+    <p data-edit="site-footer.tagline">somatic healing, women's circles &amp; grief gatherings · charlottesville, virginia</p>
     <div class="links">
+      <a href="./" data-edit="site-footer.home">home</a>
+      <a href="thegatheringofwomen/" data-edit="site-footer.circles">women's circles</a>
+      <a href="grief/" data-edit="site-footer.grief">grief gatherings</a>
+      <a href="blog/" data-edit="site-footer.blog">blog</a>
       <a href="mailto:ovitappe@gmail.com" data-edit="footer.email">email</a>
       <a href="https://www.instagram.com/neshamaovi/" target="_blank" rel="noopener" data-edit="footer.instagram">instagram</a>
       <a href="https://chat.whatsapp.com/KVHeXjIJzV0EMe85EEDFXt?mode=gi_t" target="_blank" rel="noopener" data-edit="footer.whatsapp">join the whatsapp group</a>
-      <a href="https://www.somahome.space/" target="_blank" rel="noopener" data-edit="footer.somahome">soma home</a>
     </div>
     <small data-edit="footer.small">held with love by ovi</small>
   </div>
@@ -491,6 +692,8 @@
 </g></svg></div>
 
 <script>
+window.PAGE = { events: "all", group: "https://chat.whatsapp.com/KVHeXjIJzV0EMe85EEDFXt?mode=gi_t" };
+
 /* ---------- editable text (changed from the admin page) ---------- */
 const escHTML = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const richText = v => escHTML(v).replace(/\*([^*\n]+)\*/g, "<em>$1</em>").replace(/\n/g, "<br>");
@@ -604,6 +807,7 @@ const DEMO_GATHERINGS = [
     description:"an intimate evening by the fire: tea, warmth, meaningful conversation, and a theme to explore together.", capacity:7, taken:0 },
 ];
 let GATHERINGS = [];
+const PAGE_EVENTS = g => (PAGE.events === "grief" ? /grief/i.test(g.type) : PAGE.events === "circles" ? !/grief/i.test(g.type) : true);
 
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const demoStore = () => JSON.parse(localStorage.getItem("demoSignups") || "{}");
@@ -616,7 +820,7 @@ const statusMsg = html => { eventsEl.innerHTML = `<p class="status">${html}</p>`
 async function load(){
   if(DEMO){
     const s = demoStore();
-    GATHERINGS = DEMO_GATHERINGS.map(g => ({...g, taken: g.taken + (s[g.id] || 0)}));
+    GATHERINGS = DEMO_GATHERINGS.map(g => ({...g, taken: g.taken + (s[g.id] || 0)})).filter(PAGE_EVENTS);
     return render();
   }
   if(!GATHERINGS.length) statusMsg("gathering the dates…");
@@ -624,7 +828,8 @@ async function load(){
     const r = await fetch(API_URL, {cache:"no-store"});
     const d = await r.json();
     if(!d.ok) throw new Error(d.error);
-    GATHERINGS = d.gatherings;
+    GATHERINGS = d.gatherings.filter(PAGE_EVENTS);
+    if(window.onSiteData) try { window.onSiteData(d); } catch(e) { console.error(e); }
     if(d.content){ try { localStorage.setItem("siteContent", JSON.stringify(d.content)); } catch(e) {} applyContent(d.content); }
     render();
   }catch(err){
@@ -636,7 +841,7 @@ async function load(){
 function render(){
   const op = document.getElementById("options");
   if(!GATHERINGS.length){
-    statusMsg(`new gatherings are coming soon. <a href="https://chat.whatsapp.com/KVHeXjIJzV0EMe85EEDFXt?mode=gi_t" target="_blank" rel="noopener">join the whatsapp group</a> to hear first.`);
+    statusMsg(`new gatherings are coming soon. <a href="${PAGE.group}" target="_blank" rel="noopener">join the whatsapp group</a> to hear first.`);
     formEl.hidden = true; return;
   }
   formEl.hidden = false;
@@ -894,6 +1099,62 @@ if(fine){
   })();
 }
 bindHover();
+
+
+/* ---------- site-wide: mobile menu, list text, page hooks ---------- */
+(function(){
+  const nav = document.getElementById("nav"), btn = nav.querySelector(".menu-btn"), menu = document.getElementById("mobileMenu");
+  const fill = () => { menu.innerHTML = ""; nav.querySelectorAll("ul a").forEach(a => { const c = a.cloneNode(true); c.className = ""; c.removeAttribute("data-edit"); menu.append(c); }); };
+  btn.addEventListener("click", () => { fill(); const open = nav.classList.toggle("open"); btn.setAttribute("aria-expanded", open); });
+  menu.addEventListener("click", e => { if(e.target.closest("a")) nav.classList.remove("open"); });
+  // "this support is for you if…" lists: one line per item
+  const lists = () => document.querySelectorAll(".offer-b .list").forEach(p => {
+    if(p.dataset.listed === p.dataset.shown) return;
+    const lines = p.innerHTML.split(/<br\s*\/?>|\n/).map(s => s.trim()).filter(Boolean);
+    p.innerHTML = lines.map(l => `<span class="li">${l}</span>`).join(""); p.dataset.listed = p.dataset.shown = p.innerHTML;
+  });
+  lists(); const _apply = applyContent; applyContent = c => { _apply(c); lists(); };
+  // links to a service or question open it
+  const openTarget = hash => { const el = hash && hash.length > 1 && document.getElementById(hash.slice(1)); if(el && el.tagName === "DETAILS") el.open = true; };
+  document.addEventListener("click", e => { const a = e.target.closest('a[href^="#"]'); if(a) openTarget(a.getAttribute("href")); });
+  openTarget(location.hash);
+})();
+</script>
+<script>
+/* ---------- home: 1-1 request form + latest blog post ---------- */
+(function(){
+  const form = document.getElementById("request"), note = document.getElementById("rqNote"), btn = document.getElementById("rqBtn");
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    const v = id => document.getElementById(id).value.trim();
+    const interest = [...document.querySelectorAll("#rqInterest input:checked")].map(i => i.value).join(", ");
+    const prefers = document.querySelector("#rqPrefers input:checked")?.value || "";
+    if(!v("rqFirst")){ note.textContent = "please add your first name."; return document.getElementById("rqFirst").focus(); }
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v("rqEmail"))){ note.textContent = "please add your email."; return document.getElementById("rqEmail").focus(); }
+    btn.disabled = true; btn.textContent = "sending…"; note.textContent = "";
+    try {
+      const r = await fetch(API_URL, { method:"POST", body: JSON.stringify({ action:"request", first:v("rqFirst"), last:v("rqLast"), email:v("rqEmail"),
+        phone:v("rqPhone"), interest, prefers, message: document.getElementById("rqMessage").value, website: v("rqWebsite") }) });
+      const d = await r.json();
+      if(!d.ok) throw new Error(d.error || "something went wrong.");
+      document.getElementById("requestBody").innerHTML = `<div class="thanks"><svg><use href="#dragonfly"/></svg>
+        <h3>thank you, <em>${esc(v("rqFirst").toLowerCase()) || "friend"}</em></h3>
+        <p>your note is on its way to ovi. she'll reach out soon to find a time for your connection call.</p></div>`;
+    } catch(err){
+      note.innerHTML = `${esc(err.message || "something went wrong.")} you can also <a href="mailto:ovitappe@gmail.com">email ovi</a>.`;
+      btn.disabled = false; btn.textContent = T("home-request.button");
+    }
+  });
+  // newest blog post teaser
+  window.onSiteData = d => {
+    const p = (d.posts || [])[0]; if(!p) return;
+    const sec = document.getElementById("journal"); sec.hidden = false;
+    document.getElementById("teaserTitle").innerHTML = richText(p.title);
+    const first = String(p.body).split(/\n\s*\n/)[0] || "";
+    document.getElementById("teaserText").textContent = first.length > 260 ? first.slice(0, 257).replace(/\s+\S*$/, "") + "…" : first;
+    document.getElementById("teaserLink").href = "blog/?p=" + encodeURIComponent(p.id);
+  };
+})();
 
 </script>
 </body>

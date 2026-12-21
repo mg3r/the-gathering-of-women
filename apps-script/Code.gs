@@ -16,6 +16,9 @@ const SETTINGS = {
   venmoUrl: 'https://account.venmo.com/u/ovitappe',
   venmoHandle: '@ovitappe',
   whatsappUrl: 'https://chat.whatsapp.com/KVHeXjIJzV0EMe85EEDFXt?mode=gi_t',
+  griefWhatsappUrl: 'https://chat.whatsapp.com/Eajrune25CSG8UwdN19FcL',
+  // where the website lives; used for newsletter unsubscribe links
+  siteUrl: 'https://mg3r.github.io/the-gathering-of-women/',
   defaultCapacity: 7,
   sendConfirmationEmails: true,
 };
@@ -80,7 +83,8 @@ function sendTestEmail() {
 function doGet(e) {
   const img = e && e.parameter && e.parameter.img;
   if (img) return json_(readImage_(String(img)));
-  return json_({ ok: true, gatherings: listGatherings_(), content: readContent_() });
+  try { autoTabs_(); } catch (err) { console.error('tabs', err); }
+  return json_({ ok: true, gatherings: listGatherings_(), content: readContent_(), posts: listPosts_(false) });
 }
 
 function doPost(e) {
@@ -98,6 +102,8 @@ function doPost(e) {
   }
 
   if (d.website) return json_({ ok: true, status: 'confirmed' }); // hidden field only bots fill in
+  if (d.action === 'request') return request1on1_(d);
+  if (d.action === 'unsubscribe') return unsubscribe_(d);
 
   const first = clean_(d.first, 60), last = clean_(d.last, 60);
   const email = clean_(d.email, 120).toLowerCase(), phone = clean_(d.phone, 30);
@@ -118,7 +124,7 @@ function doPost(e) {
     const rows = sh.getDataRange().getValues().slice(1);
     const already = rows.some(r => idOf_(r[1]) === g.id &&
       String(r[6]).trim().toLowerCase() === email && statusOf_(r[8]) !== 'cancelled');
-    if (already) return fail_("you're already signed up for this circle 🤍 check your email for the details.");
+    if (already) return fail_("you're already signed up for this gathering 🤍 check your email for the details.");
 
     status = g.taken < g.capacity ? 'confirmed' : 'waitlist';
     sh.appendRow([new Date(), "'" + g.id, g.date, g.title, safe_(first), safe_(last), safe_(email), safe_(phone), status, donation ? 'donation: ' + safe_(donation) : '']);
@@ -195,6 +201,11 @@ const ADMIN_ACTIONS = {
   updateSignup: updateSignup_,
   uploadImage: uploadImage_,
   syncTabs: d => { syncEventTabs_(); return json_({ ok: true }); },
+  updateRequest: updateRequest_,
+  savePost: savePost_,
+  deletePost: deletePost_,
+  newsletterInfo: d => json_({ ok: true, ...newsletterInfo_() }),
+  sendNewsletter: sendNewsletter_,
 };
 
 function adminData_() {
@@ -209,7 +220,8 @@ function adminData_() {
     email: String(r[6] || ''), phone: String(r[7] || ''),
     status: statusOf_(r[8]), notes: String(r[9] || ''),
   })).filter(x => x.eventId || x.email);
-  return json_({ ok: true, events: readEvents_(), signups: signups, sheetUrl: book_().getUrl(), today: isoToday_(), timeZone: tz });
+  return json_({ ok: true, events: readEvents_(), signups: signups, requests: readRequests_(), posts: listPosts_(true),
+    newsletter: newsletterInfo_(), sheetUrl: book_().getUrl(), today: isoToday_(), timeZone: tz });
 }
 
 function saveEvent_(d) {
@@ -340,6 +352,16 @@ function tabName_(e) {
   return (day + ' · ' + e.title).toLowerCase().replace(/[\[\]*?\/\\:]/g, ' ').slice(0, 90);
 }
 
+// called on website visits (at most every 5 minutes): adds a tab for any event that has none,
+// including events typed straight into the "gatherings" tab
+function autoTabs_() {
+  const cache = CacheService.getScriptCache();
+  if (cache.get('tabsChecked')) return;
+  cache.put('tabsChecked', '1', 300);
+  const tabs = eventTabs_();
+  if (readEvents_().some(e => e.status !== 'archived' && !tabs[e.id])) syncEventTabs_();
+}
+
 function syncEventTabs_() {
   const ss = book_(), tabs = eventTabs_();
   readEvents_().filter(e => e.status !== 'archived').forEach(e => {
@@ -360,6 +382,220 @@ function syncEventTabs_() {
     sh.getRange('B:C').setNumberFormat('yyyy-mm-dd');
     sh.getRange('A2').setFormula('=IFERROR(SORT(FILTER(' + S + '!A2:J, IF(ISNUMBER(' + S + '!B2:B), TEXT(' + S + '!B2:B, "yyyy-mm-dd"), ' + S + '!B2:B)=$L$1), 1, TRUE), "no sign-ups yet")');
   });
+}
+
+/* ------------------------------------------------------------------ */
+/* 1-1 support requests (form on the home page)                        */
+/* ------------------------------------------------------------------ */
+const REQUESTS_SHEET = '1-1 requests';
+const R_HEADERS = ['submitted', 'first name', 'last name', 'email', 'phone', 'interested in', 'prefers', 'message', 'status', 'notes'];
+const REQUEST_STATUSES = ['new', 'contacted', 'booked', 'closed'];
+
+function request1on1_(d) {
+  const first = clean_(d.first, 60), last = clean_(d.last, 60);
+  const email = clean_(d.email, 120).toLowerCase(), phone = clean_(d.phone, 30);
+  const interest = clean_(d.interest, 120), prefers = clean_(d.prefers, 60);
+  const message = String(d.message == null ? '' : d.message).replace(/\r/g, '').trim().slice(0, 3000);
+  if (!first || !email) return fail_('please add your name and email.');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail_('please check your email address.');
+  const sh = ensureSheet_(book_(), REQUESTS_SHEET, R_HEADERS);
+  sh.appendRow([new Date(), safe_(first), safe_(last), safe_(email), "'" + phone, safe_(interest), safe_(prefers), safe_(message), 'new', '']);
+  try {
+    const lines = [
+      `${first} ${last} would like to connect about 1-1 support.`,
+      `interested in: ${interest || '—'}`, `prefers: ${prefers || '—'}`,
+      `email: ${email}`, `phone: ${phone || '—'}`, '', message || '(no message)', '',
+      'reply to this email to answer her directly. all requests are in the back office → 1-1 requests.',
+    ];
+    MailApp.sendEmail({ to: SETTINGS.hostEmail, subject: `new 1-1 request · ${first} ${last}`.trim(), body: lines.join('\n'), replyTo: email, name: 'soma home website' });
+  } catch (err) { console.error('request email', err); }
+  return json_({ ok: true });
+}
+
+function readRequests_() {
+  const sh = book_().getSheetByName(REQUESTS_SHEET);
+  if (!sh || sh.getLastRow() < 2) return [];
+  const tz = Session.getScriptTimeZone();
+  return sh.getDataRange().getValues().slice(1).map((r, i) => ({
+    row: i + 2,
+    submitted: r[0] instanceof Date ? Utilities.formatDate(r[0], tz, "yyyy-MM-dd'T'HH:mm") : String(r[0] || ''),
+    first: String(r[1] || ''), last: String(r[2] || ''), email: String(r[3] || ''), phone: String(r[4] || ''),
+    interest: String(r[5] || ''), prefers: String(r[6] || ''), message: String(r[7] || ''),
+    status: REQUEST_STATUSES.indexOf(String(r[8] || '').trim()) >= 0 ? String(r[8]).trim() : 'new', notes: String(r[9] || ''),
+  })).filter(x => x.email);
+}
+
+function updateRequest_(d) {
+  const sh = book_().getSheetByName(REQUESTS_SHEET), row = Number(d.row);
+  if (!sh || !(row >= 2 && row <= sh.getLastRow())) return fail_('that request no longer exists. please refresh.');
+  if (String(sh.getRange(row, 4).getValue()).trim().toLowerCase() !== String(d.email || '').trim().toLowerCase())
+    return fail_('the sheet changed since you opened this page. please refresh and try again.');
+  if (d.status != null) {
+    if (REQUEST_STATUSES.indexOf(d.status) < 0) return fail_('unknown status.');
+    sh.getRange(row, 9).setValue(d.status);
+  }
+  if (d.notes != null) sh.getRange(row, 10).setValue(safe_(clean_(d.notes, 500)));
+  return json_({ ok: true });
+}
+
+/* ------------------------------------------------------------------ */
+/* blog                                                                */
+/* ------------------------------------------------------------------ */
+const BLOG_SHEET = 'blog';
+const B_HEADERS = ['id', 'date', 'title', 'tags', 'body', 'photo', 'published'];
+
+function listPosts_(includeDrafts) {
+  const sh = book_().getSheetByName(BLOG_SHEET);
+  if (!sh || sh.getLastRow() < 2) return [];
+  const tz = Session.getScriptTimeZone();
+  return sh.getDataRange().getValues().slice(1).map((r, i) => ({
+    row: i + 2, id: idOf_(r[0]), date: toIsoDate_(r[1], tz), title: String(r[2] || ''), tags: String(r[3] || ''),
+    body: String(r[4] || ''), photo: String(r[5] || ''), published: r[6] === true || /^(true|yes|x)$/i.test(String(r[6]).trim()),
+  })).filter(p => p.id && p.title && (includeDrafts || p.published))
+    .sort((a, b) => b.date.localeCompare(a.date));
+}
+
+function savePost_(d) {
+  const p = d.post || {};
+  const title = clean_(p.title, 160);
+  if (!title) return fail_('please give the post a title.');
+  const date = /^\d{4}-\d{2}-\d{2}$/.test(String(p.date || '')) ? p.date : isoToday_();
+  const body = String(p.body == null ? '' : p.body).replace(/\r/g, '').trim().slice(0, 40000);
+  const tags = clean_(p.tags, 200), photo = /^(sheet:[a-z0-9-]{1,40}|https:\/\/\S+)?$/.test(String(p.photo || '')) ? String(p.photo || '') : '';
+  const sh = ensureSheet_(book_(), BLOG_SHEET, B_HEADERS);
+  let id = String(p.id || '');
+  const existing = id ? listPosts_(true).find(x => x.id === id) : null;
+  if (id && !existing) return fail_('that post no longer exists. please refresh.');
+  if (!id) {
+    const base = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 50) || 'post';
+    const taken = listPosts_(true).map(x => x.id);
+    id = base; for (let n = 2; taken.indexOf(id) >= 0; n++) id = base + '-' + n;
+  }
+  const row = ["'" + id, date, safe_(title), safe_(tags), safe_(body), photo, !!p.published];
+  if (existing) sh.getRange(existing.row, 1, 1, row.length).setValues([row]);
+  else sh.appendRow(row);
+  return json_({ ok: true, id: id });
+}
+
+function deletePost_(d) {
+  const post = listPosts_(true).find(x => x.id === String(d.id));
+  if (!post) return fail_('that post no longer exists. please refresh.');
+  book_().getSheetByName(BLOG_SHEET).deleteRow(post.row);
+  return json_({ ok: true });
+}
+
+/* ------------------------------------------------------------------ */
+/* newsletter: written in the back office, sent from ovi's gmail to    */
+/* everyone who has signed up for anything, minus unsubscribes.        */
+/* gmail allows ~100 emails a day, so big sends continue the next day. */
+/* ------------------------------------------------------------------ */
+const NEWS_SHEET = 'newsletters';
+const SENDS_SHEET = 'newsletter sends';
+const UNSUB_SHEET = 'unsubscribed';
+const KEEP_FOR_CONFIRMATIONS = 15; // leave room in the daily quota for sign-up emails
+
+function newsSecret_() {
+  const props = PropertiesService.getScriptProperties();
+  let s = props.getProperty('NEWS_SECRET');
+  if (!s) { s = Utilities.getUuid() + Utilities.getUuid(); props.setProperty('NEWS_SECRET', s); }
+  return s;
+}
+function unsubToken_(email) {
+  const sig = Utilities.computeHmacSha256Signature(String(email).toLowerCase(), newsSecret_());
+  return Utilities.base64EncodeWebSafe(sig).replace(/=+$/, '').slice(0, 22);
+}
+function unsubscribed_() {
+  const sh = book_().getSheetByName(UNSUB_SHEET);
+  const out = {};
+  if (sh && sh.getLastRow() > 1) sh.getDataRange().getValues().slice(1).forEach(r => { out[String(r[0]).trim().toLowerCase()] = true; });
+  return out;
+}
+function unsubscribe_(d) {
+  const email = clean_(d.email, 120).toLowerCase();
+  if (!email || String(d.token || '') !== unsubToken_(email)) return fail_('that unsubscribe link is not valid.');
+  if (!unsubscribed_()[email]) ensureSheet_(book_(), UNSUB_SHEET, ['email', 'unsubscribed']).appendRow([email, new Date()]);
+  return json_({ ok: true });
+}
+
+// everyone who has signed up for anything, newest name wins
+function audience_() {
+  const out = {}, unsub = unsubscribed_();
+  sheet_(SIGNUPS_SHEET).getDataRange().getValues().slice(1).forEach(r => {
+    const email = String(r[6] || '').trim().toLowerCase();
+    if (email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) && !unsub[email]) out[email] = String(r[4] || '').trim();
+  });
+  return out;
+}
+
+function newsletterInfo_() {
+  const tz = Session.getScriptTimeZone(), aud = audience_();
+  const sh = book_().getSheetByName(NEWS_SHEET), sends = book_().getSheetByName(SENDS_SHEET);
+  const sentBy = {};
+  if (sends && sends.getLastRow() > 1) sends.getDataRange().getValues().slice(1).forEach(r => { (sentBy[r[0]] = sentBy[r[0]] || {})[String(r[1]).toLowerCase()] = true; });
+  const issues = (sh && sh.getLastRow() > 1 ? sh.getDataRange().getValues().slice(1) : []).map(r => {
+    const id = String(r[0]), s = sentBy[id] || {};
+    return { id: id, created: r[1] instanceof Date ? Utilities.formatDate(r[1], tz, "yyyy-MM-dd'T'HH:mm") : String(r[1] || ''),
+      subject: String(r[2] || ''), body: String(r[3] || ''), sent: Object.keys(s).length,
+      remaining: Object.keys(aud).filter(e => !s[e]).length };
+  }).reverse();
+  let quota = 0; try { quota = MailApp.getRemainingDailyQuota(); } catch (err) {}
+  const unsubCount = Object.keys(unsubscribed_()).length;
+  return { audience: Object.keys(aud).length, unsubscribed: unsubCount, quota: Math.max(0, quota - KEEP_FOR_CONFIRMATIONS), issues: issues };
+}
+
+function newsletterHtml_(subject, body, unsubUrl) {
+  const paras = String(body).replace(/\r/g, '').split(/\n\s*\n/).map(p => p.trim()).filter(Boolean);
+  const html = paras.map(p => esc_(p).replace(/\*([^*\n]+)\*/g, '<em>$1</em>')
+    .replace(/(https?:\/\/[^\s<]+[^\s<.,;:!?)])/g, '<a href="$1" style="color:#B4705A">$1</a>').replace(/\n/g, '<br>'));
+  return `<div style="background:#F8F2EC;padding:40px 20px;font-family:Helvetica,Arial,sans-serif">
+      <div style="max-width:560px;margin:0 auto;background:#FCF8F4;border-radius:18px;padding:40px 36px;color:#5E4E48;font-size:15.5px;line-height:1.75">
+        ${html.map(p => `<p style="margin:0 0 16px">${p}</p>`).join('')}
+      </div>
+      <p style="text-align:center;font-size:12px;color:#9A8A83;margin-top:18px">you're receiving this because you've gathered with ovi.
+        <a href="${esc_(unsubUrl)}" style="color:#9A8A83">unsubscribe</a></p>
+    </div>`;
+}
+
+function sendNewsletter_(d) {
+  const subject = clean_(d.subject, 200), body = String(d.body == null ? '' : d.body).replace(/\r/g, '').trim();
+  const book = book_();
+  const sh = ensureSheet_(book, NEWS_SHEET, ['id', 'created', 'subject', 'body']);
+  let id = String(d.id || ''), issue = null;
+  if (id) {
+    const rows = sh.getDataRange().getValues().slice(1);
+    issue = rows.find(r => String(r[0]) === id);
+    if (!issue) return fail_('that newsletter no longer exists. please refresh.');
+  }
+  const subj = issue ? String(issue[2]) : subject, text = issue ? String(issue[3]) : body;
+  if (!subj || !text) return fail_('please add a subject and a message.');
+  const send = (to, first) => {
+    const unsubUrl = SETTINGS.siteUrl + 'unsubscribe.html?e=' + encodeURIComponent(to) + '&t=' + unsubToken_(to);
+    const personal = t => t.replace(/\{name\}/g, (first || 'friend').toLowerCase());
+    MailApp.sendEmail({ to: to, subject: personal(subj), htmlBody: newsletterHtml_(subj, personal(text), unsubUrl),
+      body: personal(text) + '\n\n—\nunsubscribe: ' + unsubUrl, name: SETTINGS.hostName, replyTo: SETTINGS.hostEmail });
+  };
+  if (d.test) { send(SETTINGS.hostEmail, SETTINGS.hostName); return json_({ ok: true, test: true }); }
+
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(20000)) return fail_('busy, please try again.');
+  try {
+    if (!id) { id = 'n' + Date.now(); sh.appendRow([id, new Date(), safe_(subj), safe_(text)]); }
+    const sends = ensureSheet_(book, SENDS_SHEET, ['newsletter', 'email', 'sent']);
+    const done = {};
+    if (sends.getLastRow() > 1) sends.getDataRange().getValues().slice(1).forEach(r => { if (String(r[0]) === id) done[String(r[1]).toLowerCase()] = true; });
+    const aud = audience_();
+    const todo = Object.keys(aud).filter(e => !done[e]);
+    let quota = 0; try { quota = MailApp.getRemainingDailyQuota() - KEEP_FOR_CONFIRMATIONS; } catch (err) {}
+    const batch = todo.slice(0, Math.max(0, Math.min(quota, 90)));
+    const sentRows = [];
+    for (const e of batch) {
+      try { send(e, aud[e]); sentRows.push([id, e, new Date()]); } catch (err) { console.error('newsletter', e, err); }
+    }
+    if (sentRows.length) sends.getRange(sends.getLastRow() + 1, 1, sentRows.length, 3).setValues(sentRows);
+    return json_({ ok: true, id: id, sent: sentRows.length, remaining: todo.length - sentRows.length });
+  } finally {
+    lock.releaseLock();
+  }
 }
 
 /* ------------------------------------------------------------------ */
@@ -443,9 +679,20 @@ const EMAIL_DEFAULTS = {
   'email.venmo-name': SETTINGS.venmoHandle,
 };
 
+function isGrief_(g) { return /grief/i.test(String(g.type || '') + ' ' + String(g.title || '')); }
+
 function sendEmail_(g, first, email, status) {
   const c = readContent_();
-  const t = k => (typeof c[k] === 'string' && c[k].trim()) ? c[k] : EMAIL_DEFAULTS[k];
+  const grief = isGrief_(g);
+  // grief gatherings use their own wording when ovi has written it, otherwise the circle wording
+  const t = k => {
+    if (grief && /^email\.(confirmed|waitlist)-/.test(k)) {
+      const gk = k.replace('email.', 'email.grief-');
+      if (typeof c[gk] === 'string' && c[gk].trim()) return c[gk];
+    }
+    return (typeof c[k] === 'string' && c[k].trim()) ? c[k] : EMAIL_DEFAULTS[k];
+  };
+  const chatUrl = grief ? SETTINGS.griefWhatsappUrl : SETTINGS.whatsappUrl;
   const kind = status === 'confirmed' ? 'confirmed' : 'waitlist';
   const venmoUrl = /^https:\/\//.test(t('email.venmo-link')) ? t('email.venmo-link') : SETTINGS.venmoUrl;
   const venmoName = t('email.venmo-name');
@@ -456,7 +703,7 @@ function sendEmail_(g, first, email, status) {
     date: { text: prettyDate_(g.date), html: esc_(prettyDate_(g.date)) },
     time: { text: g.time, html: esc_(g.time) },
     venmo: { text: `${venmoName} (${venmoUrl})`, html: `${link(venmoUrl, venmoName)} (${link(venmoUrl, venmoUrl)})` },
-    'group chat': { text: `group chat (${SETTINGS.whatsappUrl})`, html: link(SETTINGS.whatsappUrl, 'group chat') },
+    'group chat': { text: `group chat (${chatUrl})`, html: link(chatUrl, 'group chat') },
   };
   const fill = (tpl, mode) => tpl.replace(/\{([a-z ]+)\}/g, (m, k) => (k in vars ? vars[k][mode] : m));
   const subject = fill(t(`email.${kind}-subject`), 'text').replace(/\s+/g, ' ').trim();
@@ -465,12 +712,12 @@ function sendEmail_(g, first, email, status) {
   const htmlBody =
     `<div style="background:#F8F2EC;padding:40px 20px;font-family:Helvetica,Arial,sans-serif">
       <div style="max-width:520px;margin:0 auto;background:#FCF8F4;border-radius:18px;padding:40px 36px;color:#7D6A63;font-size:15px;line-height:1.75">
-        <div style="font-family:Georgia,serif;font-style:italic;font-size:22px;color:#3B2C2A;margin-bottom:24px">${SETTINGS.siteName}</div>
+        <div style="font-family:Georgia,serif;font-style:italic;font-size:22px;color:#3B2C2A;margin-bottom:24px">${grief ? 'grief gatherings' : SETTINGS.siteName}</div>
         ${htmlParas.map(p => `<p style="margin:0 0 16px">${p}</p>`).join('')}
       </div>
     </div>`;
   const body = paras.map(p => fill(p, 'text')).join('\n\n');
-  MailApp.sendEmail({ to: email, subject: subject, htmlBody: htmlBody, body: body, name: SETTINGS.siteName, replyTo: SETTINGS.hostEmail });
+  MailApp.sendEmail({ to: email, subject: subject, htmlBody: htmlBody, body: body, name: grief ? 'grief gatherings · ovi' : SETTINGS.siteName, replyTo: SETTINGS.hostEmail });
 }
 
 /* ------------------------------------------------------------------ */

@@ -186,6 +186,15 @@
   .savebar .note{flex:1;font-size:14px;color:var(--muted)}
   .savebar .note.dirty{color:var(--terracotta)}
 
+  .rq-msg{white-space:pre-line;margin:8px 0;color:var(--cocoa);font-size:14.5px}
+  .rq-note{margin-top:8px;padding:7px 10px;font-size:13.5px}
+  .ev .acts select{width:auto;padding:7px 10px;font-size:13.5px}
+  .composer{background:var(--paper);border-radius:20px;padding:22px 22px 18px}
+  .composer textarea{min-height:240px;line-height:1.6}
+  .post-photo{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+  .post-photo .img{width:160px;height:100px;border-radius:12px;background:var(--blush) center/cover no-repeat}
+  .post-photo .state{font-size:12px;color:var(--terracotta);margin-left:8px}
+  details.group summary .page{font-family:var(--sans);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--sage-deep);margin-right:4px}
   .toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%) translateY(20px);background:var(--cocoa);color:var(--paper);padding:11px 20px;border-radius:999px;font-size:14px;opacity:0;transition:all .3s;z-index:60;pointer-events:none;max-width:90vw;text-align:center}
   .toast.on{opacity:1;transform:translateX(-50%)}
   .toast.err{background:var(--rose-deep)}
@@ -203,7 +212,7 @@
   <form id="loginForm">
     <svg><use href="#dragonfly"/></svg>
     <h1>back <em>office</em></h1>
-    <p>the gathering of women · for ovi</p>
+    <p>soma home · for ovi</p>
     <input class="field-in" type="password" id="pw" placeholder="password" autocomplete="current-password" required>
     <button class="btn" type="submit" id="loginBtn">open</button>
     <div class="msg" id="loginMsg" aria-live="polite"></div>
@@ -212,7 +221,7 @@
 
 <div id="app" class="hidden">
   <header class="top"><div class="in">
-    <div class="brand"><svg><use href="#dragonfly"/></svg><div><h1>back <em>office</em></h1><small>the gathering of women</small></div></div>
+    <div class="brand"><svg><use href="#dragonfly"/></svg><div><h1>back <em>office</em></h1><small>soma home · ovi</small></div></div>
     <div class="top-links">
       <a href="./" target="_blank" rel="noopener">view site ↗</a>
       <a id="sheetLink" href="#" target="_blank" rel="noopener">google sheet ↗</a>
@@ -221,7 +230,10 @@
     <nav class="tabs" role="tablist">
       <button data-tab="events" class="on">events <span class="n" id="nEvents"></span></button>
       <button data-tab="signups">sign-ups <span class="n" id="nSignups"></span></button>
+      <button data-tab="requests">1-1 requests <span class="n" id="nRequests"></span></button>
+      <button data-tab="newsletter">newsletter</button>
       <button data-tab="calendar">calendar</button>
+      <button data-tab="blog">blog</button>
       <button data-tab="website">website</button>
     </nav>
   </div></header>
@@ -275,6 +287,37 @@
       </div>
     </section>
 
+
+    <!-- 1-1 REQUESTS -->
+    <section data-panel="requests" class="hidden">
+      <div class="panel-head"><h2>1-1 <em>requests</em></h2>
+        <div class="seg" id="rqFilter"><button data-f="open" class="on">open</button><button data-f="all">all</button></div>
+        <p>people who asked for a connection call from the home page. you also get an email for each one; reply to it to answer them directly.</p></div>
+      <div class="events" id="rqList"></div>
+    </section>
+
+    <!-- NEWSLETTER -->
+    <section data-panel="newsletter" class="hidden">
+      <div class="panel-head"><h2>news<em>letter</em></h2>
+        <p>goes from your gmail to everyone who has signed up for a circle or gathering (minus anyone who unsubscribed). gmail allows about 100 emails a day, so a big list is sent over a couple of days: come back and press “send the rest”.</p></div>
+      <div class="chips" id="nlChips"></div>
+      <div class="composer">
+        <div class="f"><label class="lbl" for="nlSubject">subject</label><input class="field-in" id="nlSubject" placeholder="e.g. new gatherings this winter"></div>
+        <div class="f"><label class="lbl" for="nlBody">message</label><textarea class="field-in" id="nlBody" rows="12" placeholder="dear {name},&#10;&#10;write your newsletter here…&#10;&#10;🤍 ovi"></textarea>
+          <small>leave a blank line between paragraphs. {name} becomes each person's first name. links (https://…) become clickable, *asterisks* make italics. an unsubscribe link is added at the bottom.</small></div>
+        <div class="dlg-foot"><button class="btn ghost" id="nlTest" type="button">send me a test</button><span class="sp"></span><button class="btn" id="nlSend" type="button">send to everyone</button></div>
+      </div>
+      <h3 class="sec" style="margin-top:34px">sent</h3>
+      <div class="events" id="nlList"></div>
+    </section>
+
+    <!-- BLOG -->
+    <section data-panel="blog" class="hidden">
+      <div class="panel-head"><h2>the <em>blog</em></h2><button class="btn" id="newPost" type="button">+ new post</button>
+        <p>posts marked “published” appear on the blog page, and the newest one is shown on the home page.</p></div>
+      <div class="events" id="postList"></div>
+    </section>
+
     <!-- WEBSITE -->
     <section data-panel="website" class="hidden">
       <div class="panel-head"><h2>the <em>website</em></h2></div>
@@ -326,6 +369,32 @@
       <span class="sp"></span>
       <button class="btn ghost" id="evCancel" type="button">cancel</button>
       <button class="btn" id="evSave" type="submit">save event</button>
+    </div>
+  </form>
+</dialog>
+
+
+<dialog id="postDialog">
+  <form class="dlg" id="postForm" method="dialog" style="width:min(760px,94vw)">
+    <h2 id="postDlgTitle">new <em>post</em></h2>
+    <div class="grid2">
+      <div class="f"><label class="lbl" for="pTitle">title</label><input class="field-in" id="pTitle" required></div>
+      <div class="f"><label class="lbl" for="pDate">date</label><input class="field-in" id="pDate" type="date"></div>
+    </div>
+    <div class="f"><label class="lbl" for="pTags">tags (optional)</label><input class="field-in" id="pTags" placeholder="e.g. grief · reflections"></div>
+    <div class="f"><label class="lbl" for="pBody">post</label><textarea class="field-in" id="pBody" rows="14" placeholder="leave a blank line between paragraphs"></textarea>
+      <small>leave a blank line between paragraphs. *asterisks* make italics.</small></div>
+    <div class="f"><label class="lbl">photo (optional)</label>
+      <div class="post-photo"><div class="img" id="pPhotoPrev"></div>
+        <div><label class="btn small ghost" style="cursor:pointer">choose photo<input type="file" id="pPhotoFile" accept="image/jpeg,image/png,image/webp" hidden></label>
+          <button class="link" type="button" id="pPhotoRemove">remove</button><span class="state" id="pPhotoState"></span></div></div></div>
+    <div class="f"><label class="toggle"><input type="checkbox" id="pPublished" checked> published (visible on the website)</label></div>
+    <div class="err" id="pErr"></div>
+    <div class="dlg-foot">
+      <button class="btn danger small hidden" id="pDelete" type="button">delete</button>
+      <span class="sp"></span>
+      <button class="btn ghost" id="pCancel" type="button">cancel</button>
+      <button class="btn" id="pSave" type="submit">save post</button>
     </div>
   </form>
 </dialog>
@@ -421,7 +490,7 @@ async function load(){
   $("#sheetLink").href = d.sheetUrl;
   $("#nEvents").textContent = d.events.filter(e => eventPhase(e) === "upcoming").length || "";
   $("#nSignups").textContent = d.signups.filter(s => s.status !== "cancelled").length || "";
-  renderEvents(); renderSignupFilters(); renderSignups(); renderCalendar();
+  renderEvents(); renderSignupFilters(); renderSignups(); renderCalendar(); renderRequests(); renderNewsletter(); renderPosts();
 }
 async function openApp(){
   $("#login").classList.add("hidden"); $("#app").classList.remove("hidden");
@@ -525,7 +594,7 @@ function openEditor(e, isCopy){
   $("#evErr").textContent = "";
   const canDelete = editing && !(editing.taken + editing.waitlist + editing.cancelled);
   $("#evDelete").classList.toggle("hidden", !canDelete);
-  $("#typeList").innerHTML = [...new Set(["women's circle","workshop","seasonal gathering","retreat","ceremony", ...DATA.events.map(x => x.type)])].map(t => `<option value="${esc(t)}">`).join("");
+  $("#typeList").innerHTML = [...new Set(["women's circle","grief gathering","workshop","seasonal gathering","retreat","ceremony", ...DATA.events.map(x => x.type)])].map(t => `<option value="${esc(t)}">`).join("");
   dlg.showModal();
   setTimeout(() => (editing ? $("#evTitle") : $("#evDate")).focus(), 50);
 }
@@ -674,15 +743,154 @@ $("#icsAll").addEventListener("click", () => {
   toast(`downloaded ${up.length} event${up.length > 1 ? "s" : ""}. open the file to add them.`);
 });
 
+
+/* ---------- 1-1 requests ---------- */
+let rqFilter = "open";
+$$("#rqFilter button").forEach(b => b.addEventListener("click", () => { rqFilter = b.dataset.f; $$("#rqFilter button").forEach(x => x.classList.toggle("on", x === b)); renderRequests(); }));
+function renderRequests(){
+  const all = (DATA.requests || []).slice().reverse();
+  const rows = all.filter(r => rqFilter === "all" || r.status === "new" || r.status === "contacted");
+  $("#nRequests").textContent = all.filter(r => r.status === "new").length || "";
+  $("#rqList").innerHTML = rows.length ? rows.map(r => `<article class="ev rq" data-row="${r.row}">
+      <div class="datebadge"><div class="m">${esc(r.submitted ? fmt(r.submitted.slice(0,10), { month:"short" }) : "")}</div><div class="d">${esc(r.submitted ? String(Number(r.submitted.slice(8,10))) : "")}</div><div class="w">${esc(r.submitted ? r.submitted.slice(11,16) : "")}</div></div>
+      <div>
+        <div class="tags">${(r.interest || "").split(",").filter(Boolean).map(t => `<span class="tag type">${esc(t.trim())}</span>`).join("")}${r.prefers ? `<span class="tag">${esc(r.prefers)}</span>` : ""}</div>
+        <h3>${esc((r.first + " " + r.last).trim())}</h3>
+        <div class="meta"><a href="mailto:${esc(r.email)}">${esc(r.email)}</a>${r.phone ? ` · <a href="sms:${esc(r.phone.replace(/[^\d+]/g, ""))}">${esc(r.phone)}</a>` : ""}</div>
+        ${r.message ? `<p class="rq-msg">${esc(r.message)}</p>` : ""}
+        <input class="field-in rq-note" data-f="notes" value="${esc(r.notes)}" placeholder="add a note…">
+      </div>
+      <div class="acts"><select class="field-in" data-f="status">${["new","contacted","booked","closed"].map(s => `<option ${s === r.status ? "selected" : ""}>${s}</option>`).join("")}</select>
+        <a class="btn small" href="mailto:${esc(r.email)}?subject=${encodeURIComponent("our connection call")}">reply</a></div>
+    </article>`).join("") : `<div class="empty">${rqFilter === "open" ? "no open requests right now." : "no requests yet."}</div>`;
+}
+$("#rqList").addEventListener("change", async ev => {
+  const el = ev.target, f = el.dataset.f; if(!f) return;
+  const r = DATA.requests.find(x => x.row === Number(el.closest(".rq").dataset.row)); if(!r) return;
+  const prev = r[f]; el.disabled = true;
+  try { await call("updateRequest", { row: r.row, email: r.email, [f]: el.value }); r[f] = el.value; toast(f === "status" ? "marked " + el.value : "note saved"); renderRequests(); }
+  catch(err){ el.value = prev; toast(err.message, true); } finally { el.disabled = false; }
+});
+
+/* ---------- newsletter ---------- */
+function renderNewsletter(){
+  const n = DATA.newsletter || { audience:0, quota:0, unsubscribed:0, issues:[] };
+  $("#nlChips").innerHTML = `<span class="chip"><b>${n.audience}</b> people on the list</span><span class="chip"><b>${n.quota}</b> emails left today</span>${n.unsubscribed ? `<span class="chip"><b>${n.unsubscribed}</b> unsubscribed</span>` : ""}`;
+  $("#nlList").innerHTML = n.issues.length ? n.issues.map(i => `<article class="ev nl" data-id="${esc(i.id)}">
+      <div class="datebadge"><div class="m">${esc(i.created ? fmt(i.created.slice(0,10), { month:"short" }) : "")}</div><div class="d">${esc(i.created ? String(Number(i.created.slice(8,10))) : "")}</div><div class="w">${esc(i.created ? i.created.slice(0,4) : "")}</div></div>
+      <div><h3>${esc(i.subject)}</h3><div class="meta">sent to ${i.sent}${i.remaining ? ` · <b style="color:var(--terracotta)">${i.remaining} still to send</b>` : " · everyone"}</div></div>
+      <div class="acts">${i.remaining ? `<button class="btn small" data-act="rest">send the rest</button>` : ""}<button class="link" data-act="reuse">use as a starting point</button></div>
+    </article>`).join("") : `<div class="empty">nothing sent yet.</div>`;
+}
+async function refreshNewsletter(){ try { const d = await call("newsletterInfo"); DATA.newsletter = d; renderNewsletter(); } catch(e) {} }
+$("#nlTest").addEventListener("click", async () => {
+  const subject = $("#nlSubject").value.trim(), body = $("#nlBody").value;
+  if(!subject || !body.trim()) return toast("add a subject and a message first.", true);
+  const b = $("#nlTest"); b.disabled = true;
+  try { await call("sendNewsletter", { subject, body, test: true }); toast("test sent to your inbox"); } catch(e){ toast(e.message, true); } finally { b.disabled = false; }
+});
+$("#nlSend").addEventListener("click", async () => {
+  const subject = $("#nlSubject").value.trim(), body = $("#nlBody").value, n = DATA.newsletter || {};
+  if(!subject || !body.trim()) return toast("add a subject and a message first.", true);
+  if(!confirm(`send “${subject}” to ${n.audience} people?${n.audience > n.quota ? `\n\ngmail allows ${n.quota} more today, so the rest can be sent tomorrow with “send the rest”.` : ""}`)) return;
+  const b = $("#nlSend"); b.disabled = true; b.textContent = "sending…";
+  try {
+    const d = await call("sendNewsletter", { subject, body });
+    toast(d.remaining ? `sent to ${d.sent}. ${d.remaining} left: press “send the rest” tomorrow.` : `sent to ${d.sent} 🤍`);
+    $("#nlSubject").value = ""; $("#nlBody").value = ""; await refreshNewsletter();
+  } catch(e){ toast(e.message, true); } finally { b.disabled = false; b.textContent = "send to everyone"; }
+});
+$("#nlList").addEventListener("click", async ev => {
+  const b = ev.target.closest("[data-act]"); if(!b) return;
+  const i = (DATA.newsletter.issues || []).find(x => x.id === b.closest(".nl").dataset.id); if(!i) return;
+  if(b.dataset.act === "reuse"){ $("#nlSubject").value = i.subject; $("#nlBody").value = i.body; scrollTo(0, 0); return; }
+  b.disabled = true; b.textContent = "sending…";
+  try { const d = await call("sendNewsletter", { id: i.id }); toast(d.remaining ? `sent ${d.sent} more. ${d.remaining} left for tomorrow.` : `sent ${d.sent} more: everyone has it now 🤍`); await refreshNewsletter(); }
+  catch(e){ toast(e.message, true); b.disabled = false; b.textContent = "send the rest"; }
+});
+
+/* ---------- blog ---------- */
+function renderPosts(){
+  const posts = DATA.posts || [];
+  $("#postList").innerHTML = posts.length ? posts.map(p => `<article class="ev ${p.published ? "" : "muted"}" data-id="${esc(p.id)}">
+      <div class="datebadge"><div class="m">${esc(p.date ? fmt(p.date, { month:"short" }) : "")}</div><div class="d">${esc(p.date ? String(Number(p.date.slice(8,10))) : "")}</div><div class="w">${esc(p.date ? p.date.slice(0,4) : "")}</div></div>
+      <div><div class="tags">${p.published ? `<span class="tag ok">published</span>` : `<span class="tag warn">draft</span>`}${p.tags ? `<span class="tag">${esc(p.tags)}</span>` : ""}</div>
+        <h3>${esc(p.title)}</h3><div class="meta">${esc(String(p.body).split(/\n\s*\n/)[0].slice(0, 140))}</div></div>
+      <div class="acts"><button class="btn small" data-act="edit">edit</button><a class="link" href="blog/?p=${encodeURIComponent(p.id)}" target="_blank" rel="noopener">view ↗</a></div>
+    </article>`).join("") : `<div class="empty">no posts yet. press “+ new post” to write one.</div>`;
+}
+const pdlg = $("#postDialog"); let editingPost = null, postPhoto = "";
+function showPostPhoto(){
+  const box = $("#pPhotoPrev"); box.style.backgroundImage = ""; box.classList.toggle("empty", !postPhoto);
+  if(!postPhoto) return;
+  if(/^https:\/\//.test(postPhoto)){ box.style.backgroundImage = `url('${postPhoto}')`; return; }
+  const key = postPhoto.replace(/^sheet:/, "");
+  try { const c = JSON.parse(localStorage.getItem("photo:" + key) || "null"); if(c){ box.style.backgroundImage = `url('${c.data}')`; return; } } catch(e) {}
+  api().then(() => fetch(API_URL + "?img=" + encodeURIComponent(key))).then(r => r.json()).then(d => { if(d.ok) box.style.backgroundImage = `url('${d.data}')`; }).catch(() => {});
+}
+function openPost(p){
+  editingPost = p || null; postPhoto = p ? p.photo : "";
+  $("#postDlgTitle").innerHTML = p ? "edit <em>post</em>" : "new <em>post</em>";
+  $("#pTitle").value = p ? p.title : ""; $("#pDate").value = p ? p.date : DATA.today; $("#pTags").value = p ? p.tags : "";
+  $("#pBody").value = p ? p.body : ""; $("#pPublished").checked = p ? p.published : true; $("#pErr").textContent = ""; $("#pPhotoState").textContent = "";
+  $("#pDelete").classList.toggle("hidden", !p); showPostPhoto(); pdlg.showModal();
+}
+$("#newPost").addEventListener("click", () => openPost(null));
+$("#pCancel").addEventListener("click", () => pdlg.close());
+$("#postList").addEventListener("click", ev => { const b = ev.target.closest('[data-act="edit"]'); if(!b) return; openPost(DATA.posts.find(p => p.id === b.closest(".ev").dataset.id)); });
+$("#pPhotoRemove").addEventListener("click", () => { postPhoto = ""; showPostPhoto(); });
+$("#pPhotoFile").addEventListener("change", async ev => {
+  const file = ev.target.files[0]; if(!file) return;
+  $("#pPhotoState").textContent = "uploading…";
+  try {
+    const data = await shrink(file), key = "post-" + Date.now();
+    await call("uploadImage", { key, mime:"image/jpeg", data });
+    try { localStorage.setItem("photo:" + key, JSON.stringify({ ref: "sheet:" + key, data: "data:image/jpeg;base64," + data })); } catch(e) {}
+    postPhoto = "sheet:" + key; showPostPhoto(); $("#pPhotoState").textContent = "";
+  } catch(e){ $("#pPhotoState").textContent = ""; toast(e.message, true); }
+  ev.target.value = "";
+});
+$("#postForm").addEventListener("submit", async ev => {
+  ev.preventDefault();
+  if(!$("#pTitle").value.trim()){ $("#pErr").textContent = "please give the post a title."; return; }
+  const b = $("#pSave"); b.disabled = true; b.textContent = "saving…";
+  try {
+    await call("savePost", { post: { id: editingPost ? editingPost.id : "", title: $("#pTitle").value, date: $("#pDate").value, tags: $("#pTags").value,
+      body: $("#pBody").value, photo: postPhoto, published: $("#pPublished").checked } });
+    pdlg.close(); await load(); toast(editingPost ? "post updated" : "post saved 🤍");
+  } catch(e){ $("#pErr").textContent = e.message; } finally { b.disabled = false; b.textContent = "save post"; }
+});
+$("#pDelete").addEventListener("click", async () => {
+  if(!editingPost || !confirm(`delete “${editingPost.title}”? this can't be undone.`)) return;
+  try { await call("deletePost", { id: editingPost.id }); pdlg.close(); await load(); toast("post deleted"); } catch(e){ $("#pErr").textContent = e.message; }
+});
+
 /* ---------- website: photos + text ---------- */
-const GROUPS = { nav:"menu", hero:"welcome (top of the page)", circle:"the circle", expect:"what to expect", quote:"quote",
-  gatherings:"upcoming gatherings", form:"sign-up form", popup:"donation pop-up", ovi:"about ovi", donate:"offered by donation", footer:"footer", email:"confirmation emails" };
+const GROUPS = { nav:"menu name & button", hero:"welcome (top of the page)", circle:"the circle", expect:"what to expect", quote:"quote",
+  gatherings:"upcoming gatherings", form:"sign-up form", popup:"donation pop-up", ovi:"about ovi", donate:"offered by donation", footer:"footer", email:"confirmation emails",
+  about:"meet ovi / about", ways:"circles & grief cards", events:"upcoming gatherings", offer:"1-1 support", detail:"service details", certs:"certifications",
+  request:"1-1 request form", words:"client testimonials", faq:"questions", blog:"blog preview", page:"blog page", for:"who it's for" };
+// pages of the website, in the order shown; keys on several pages are edited once
+const PAGES = [{ path:"./", name:"home", prefix:"home-" }, { path:"thegatheringofwomen/", name:"women's circles", prefix:"" },
+  { path:"grief/", name:"grief gatherings", prefix:"grief-" }, { path:"blog/", name:"blog page", prefix:"blog-" }];
+const SHARED = { "site-nav":"menu (all pages)", "site-footer":"footer (all pages)", footer:"footer contact links (all pages)", form:"sign-up form (all pages)", popup:"donation pop-up (all pages)", email:"confirmation emails" };
+function groupOf(key){
+  const g = key.split(".")[0];
+  if(SHARED[g]) return { id: g, label: SHARED[g] };
+  const page = PAGES.find(p => p.prefix && g.startsWith(p.prefix)) || PAGES[1];
+  const part = page.prefix ? g.slice(page.prefix.length) : g;
+  return { id: g, page: page.name, label: GROUPS[part] || part.replace(/-/g, " ") };
+}
 // keep these defaults identical to EMAIL_DEFAULTS in apps-script/Code.gs
 const EMAIL_FIELDS = [
   { key:"email.confirmed-subject", label:"“you're in” email · subject", def:"you're in 🤍 {title}, {date}" },
   { key:"email.confirmed-body", label:"“you're in” email · message", def:["dear {name},","thank you for signing up. i'm so glad you're coming.","{title}\n{date}, {time}\nmy home in charlottesville","i'll text you the address before we gather. bring cozy clothes, a journal, and a blanket. tea and snacks will be waiting for you.","the circle is offered by donation, $11 – 33 suggested, and no one is turned away. you can give in person or via venmo at {venmo}.","if your plans change, reply to this email or message me in the {group chat} so someone on the waitlist can take your spot.","🤍 ovi"].join("\n\n") },
   { key:"email.waitlist-subject", label:"waitlist email · subject", def:"you're on the waitlist · {date}" },
   { key:"email.waitlist-body", label:"waitlist email · message", def:["dear {name},","thank you for reaching out. the circle on {date} is full right now, so i've added you to the waitlist.","if a spot opens, i'll reach out right away. you're also welcome to sign up for another date, or join our {group chat} to hear about new gatherings first.","🤍 ovi"].join("\n\n") },
+  { key:"email.grief-confirmed-subject", label:"grief gatherings · “you're in” subject (blank = same as circles)", def:"" },
+  { key:"email.grief-confirmed-body", label:"grief gatherings · “you're in” message (blank = same as circles)", def:"" },
+  { key:"email.grief-waitlist-subject", label:"grief gatherings · waitlist subject (blank = same as circles)", def:"" },
+  { key:"email.grief-waitlist-body", label:"grief gatherings · waitlist message (blank = same as circles)", def:"" },
   { key:"email.venmo-link", label:"venmo link (used for {venmo})", def:"https://account.venmo.com/u/ovitappe" },
   { key:"email.venmo-name", label:"venmo name (used for {venmo})", def:"@ovitappe" },
 ];
@@ -690,16 +898,25 @@ let FIELDS = [], PHOTOS = [], savedText = {}, savedImgs = {}, siteReady = false;
 async function initWebsite(){
   if(siteReady) return;
   try {
-    const [html, live] = await Promise.all([fetch("./?t=" + Date.now(), { cache:"no-store" }).then(r => r.text()), api()]);
-    const doc = new DOMParser().parseFromString(html, "text/html");
-    FIELDS = [...doc.querySelectorAll("[data-edit]")].map(el => {
-      const c = el.cloneNode(true);
-      c.querySelectorAll("em").forEach(e => e.replaceWith("*" + e.textContent + "*"));
-      c.querySelectorAll("br").forEach(b => b.replaceWith("\n"));
-      return { key: el.dataset.edit, def: c.textContent.replace(/[ \t]+/g, " ").trim() };
+    const [docs, live] = await Promise.all([Promise.all(PAGES.map(p => fetch(p.path + "?t=" + Date.now(), { cache:"no-store" })
+      .then(r => r.text()).then(h => ({ page: p, doc: new DOMParser().parseFromString(h, "text/html"), base: new URL(p.path, location.href).href })))), api()]);
+    const seen = {}, seenImg = {};
+    FIELDS = []; PHOTOS = [];
+    docs.forEach(({ page, doc, base }) => {
+      doc.querySelectorAll("[data-edit]").forEach(el => {
+        const key = el.dataset.edit; if(seen[key]) return; seen[key] = 1;
+        const c = el.cloneNode(true);
+        c.querySelectorAll("em").forEach(e => e.replaceWith("*" + e.textContent + "*"));
+        c.querySelectorAll("br").forEach(b => b.replaceWith("\n"));
+        FIELDS.push({ key, def: c.textContent.replace(/[ \t]+/g, " ").replace(/ *\n */g, "\n").trim() });
+      });
+      doc.querySelectorAll("img[data-img]").forEach(img => {
+        const key = img.dataset.img; if(seenImg[key]) return; seenImg[key] = 1;
+        const label = img.dataset.imgLabel || key;
+        PHOTOS.push({ key, label: page.prefix || /·/.test(label) ? label : "women's circles · " + label, def: new URL(img.getAttribute("src"), base).href });
+      });
     });
     FIELDS = FIELDS.concat(EMAIL_FIELDS.map(f => ({ ...f })));
-    PHOTOS = [...doc.querySelectorAll("img[data-img]")].map(img => ({ key: img.dataset.img, label: img.dataset.imgLabel || img.dataset.img, def: new URL(img.getAttribute("src"), location.href).href }));
     const content = (live && live.content) || {};
     savedText = {}; savedImgs = {};
     Object.keys(content).forEach(k => { if(k.startsWith("img.")) savedImgs[k] = content[k]; });
@@ -761,10 +978,11 @@ function label(key){ return key.split(".").slice(1).join(" ").replace(/-/g, " ")
 function autosize(t){ t.style.height = "auto"; t.style.height = (t.scrollHeight + 2) + "px"; }
 function buildText(){
   const wrap = $("#groups"); wrap.innerHTML = "";
-  const by = {}; FIELDS.forEach(f => (by[f.key.split(".")[0]] ||= []).push(f));
+  const by = {}, info = {};
+  FIELDS.forEach(f => { const g = groupOf(f.key); info[g.id] = g; (by[g.id] ||= []).push(f); });
   Object.keys(by).forEach(g => {
     const d = document.createElement("details"); d.className = "group";
-    d.innerHTML = `<summary>${GROUPS[g] || g}<span class="count"></span></summary><div class="fields"></div>`;
+    d.innerHTML = `<summary>${info[g].page ? `<span class="page">${esc(info[g].page)} ·</span>` : ""}${esc(info[g].label)}<span class="count"></span></summary><div class="fields"></div>`;
     if(g === "email") d.querySelector(".fields").insertAdjacentHTML("beforeend", `<p style="color:var(--muted);font-size:14px;padding:4px 0 12px">these are sent automatically when someone signs up. leave a blank line between paragraphs. these words fill themselves in: <b>{name}</b> (her first name), <b>{title}</b>, <b>{date}</b>, <b>{time}</b>, <b>{venmo}</b> (your venmo link) and <b>{group chat}</b> (the whatsapp link).</p>`);
     by[g].forEach(f => {
       const row = document.createElement("div"); row.className = "tf"; row.dataset.key = f.key;
@@ -818,7 +1036,7 @@ if(password){
   api({ action:"login", password }).then(d => {
     if(!d.ok) return logout();
     openApp();
-    const t = location.hash.slice(1); if(["events","signups","calendar","website"].includes(t)) showTab(t);
+    const t = location.hash.slice(1); if(["events","signups","requests","newsletter","calendar","blog","website"].includes(t)) showTab(t);
   }).catch(() => {});
 }
 </script>
