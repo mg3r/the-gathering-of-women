@@ -663,6 +663,10 @@
   .banner.on-image:has(+ .news-sec) .banner-art{aspect-ratio:16/10;max-height:760px}
   .banner.on-image:has(+ .news-sec) .banner-art img{object-position:50% 80%}
   .banner.on-image:has(+ .news-sec) > blockquote{align-self:end;margin:0 0 clamp(34px,4.5vw,70px);padding:24px 44px}
+  /* the quote sits on light sand that fades into cream: dark letters with a soft light glow, no dark shade */
+  .banner.on-image:has(+ .news-sec) > blockquote::before{display:none}
+  .banner.on-image:has(+ .news-sec) blockquote p{color:var(--cocoa);text-shadow:0 0 18px rgba(252,248,244,.85),0 0 40px rgba(252,248,244,.6)}
+  .banner.on-image:has(+ .news-sec) cite{color:var(--rose-deep);text-shadow:0 0 12px rgba(252,248,244,.9)}
   @media (max-width:700px){ .banner.on-image:has(+ .news-sec) .banner-art{height:600px;aspect-ratio:auto;max-height:none}
     .banner.on-image:has(+ .news-sec) .banner-art img{object-position:50% 70%}
     .banner.on-image:has(+ .news-sec) > blockquote{margin-bottom:26px;padding:18px 16px} }
