@@ -438,6 +438,40 @@
   .creds + .request-sec{padding-top:100px}
   /* everything a little smaller on computers (feels like the browser at 88%); the dragonfly cursor stays true to the mouse */
   @media (min-width:1024px){ body > *:not(#fly):not(script):not(style){zoom:.88} }
+  /* 1-1 support: staggered rows, sacred geometry on one side and the words on the other, swapping sides */
+  .offer-rows{max-width:1060px;margin:80px auto 0;display:grid;gap:100px}
+  .offer-row{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+  .offer-row.flip .offer-art{order:2}
+  .offer-art{aspect-ratio:1/1;border-radius:28px;border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;
+    background:radial-gradient(circle at 50% 50%,rgba(238,206,203,.55),rgba(248,242,236,.2) 72%),var(--cream)}
+  .offer-row.flip .offer-art{background:radial-gradient(circle at 50% 50%,rgba(184,194,170,.45),rgba(248,242,236,.2) 72%),var(--cream)}
+  .offer-art .geo{width:62%;height:62%;color:var(--rose-deep);opacity:.75;animation:spin 120s linear infinite}
+  .offer-row.flip .offer-art .geo{color:var(--sage-deep);animation-direction:reverse}
+  .offer-art .geo svg{width:100%;height:100%}
+  .offer-copy h3{font-size:clamp(32px,3.4vw,42px);margin-bottom:16px}
+  .offer-copy > p{color:var(--muted);font-size:17.5px;line-height:1.8;margin-bottom:26px}
+  .offer-copy details.offer{background:none;border-radius:0;margin:0;overflow:visible}
+  .offer-copy details.offer summary{display:inline-flex;padding:10px 20px;border:1px solid var(--sage-deep);border-radius:999px;font-family:var(--sans);font-size:14px;letter-spacing:.04em;color:var(--sage-deep);gap:10px;transition:background .2s,color .2s}
+  .offer-copy details.offer summary:hover{background:var(--sage-deep);color:var(--paper)}
+  .offer-copy details.offer summary::after{margin-left:0;color:inherit;font-size:16px}
+  .offer-copy details.offer .offer-b{padding:26px 0 0}
+  @media (max-width:860px){ .offer-rows{gap:70px;margin-top:56px} .offer-row{grid-template-columns:1fr;gap:28px} .offer-row.flip .offer-art{order:0} .offer-art{max-width:340px;width:100%;margin:0 auto} }
+  @media (prefers-reduced-motion:reduce){ .offer-art .geo{animation:none} }
+  /* breathing room */
+  .blog-teaser .sub-lead{margin:0 auto 36px;max-width:34em}
+  .blog-teaser h2{margin-bottom:22px!important}
+  p + .btn,.lead + div > .btn{margin-top:8px}
+  .ovi h2{margin-bottom:12px}
+  .ovi .role{margin-bottom:28px}
+  .offer-b h4{margin:22px 0 12px}
+  .signup .sub{margin-top:14px}
+  .way-b h3{margin:4px 0 14px}
+  .way-b p{margin-bottom:24px}
+  .event .date{margin-bottom:8px}
+  .event h3{margin-bottom:14px}
+  .expect h2{margin-bottom:26px}
+  .post-card h3{margin:14px 0 12px}
+  .pillar h3{margin-bottom:14px}
   /* grief: the painting at the top */
   .hero-art .wrap{display:block}
   .hero-art .center .lead{margin:0 auto 34px}
@@ -589,16 +623,14 @@
       <h2 style="margin:14px 0 18px" data-edit="home-offer.heading">nurture. ground. <em>transform.</em></h2>
       <p class="sub-lead" data-edit="home-offer.intro">my work is rooted in helping you develop a grounded sense of safety and belonging within yourself. i offer a blend of somatic practices and intimacy coaching tailored to support your unique journey of healing and self-growth.</p>
     </div>
-    <div class="pillars">
-      <a class="pillar reveal" href="#craniosacral"><div class="geo" data-geo="seed"></div><h3 data-edit="home-offer.p1-title">craniosacral therapy</h3><p data-edit="home-offer.p1-text">a gentle, hands-on practice that helps your nervous system settle and invites safety, ease, and presence back into your body.</p></a>
-      <a class="pillar reveal d1" href="#intimacy"><div class="geo" data-geo="flower"></div><h3 data-edit="home-offer.p2-title">intimacy coaching</h3><p data-edit="home-offer.p2-text">unwind old patterns, rebuild self-trust, and connect more fully with yourself, your body, and your partner, virtually or in person.</p></a>
-      <a class="pillar reveal d2" href="#doula"><div class="geo" data-geo="yantra"></div><h3 data-edit="home-offer.p3-title">birth doula</h3><p data-edit="home-offer.p3-text">support before, during, and after birth, fostering safety, connection, and empowerment in ways that also deepen intimacy.</p></a>
-      <a class="pillar reveal d3" href="#crystals"><div class="geo" data-geo="metatron"></div><h3 data-edit="home-offer.p4-title">crystal healing</h3><p data-edit="home-offer.p4-text">working with the natural vibrations of crystals to clear energy, restore balance, and support vitality in body and spirit.</p></a>
-    </div>
-
-    <div class="offer-details">
-      <details class="offer reveal" id="craniosacral">
-        <summary><span data-edit="home-detail.cs-title">craniosacral therapy</span></summary>
+    <div class="offer-rows">
+      <div class="offer-row reveal">
+        <div class="offer-art"><div class="geo" data-geo="seed"></div></div>
+        <div class="offer-copy">
+          <h3 data-edit="home-offer.p1-title">craniosacral therapy</h3>
+          <p data-edit="home-offer.p1-text">a gentle, hands-on practice that helps your nervous system settle and invites safety, ease, and presence back into your body.</p>
+      <details class="offer" id="craniosacral">
+        <summary><span class="more-label">learn more</span></summary>
         <div class="offer-b">
           <p data-edit="home-detail.cs-text">craniosacral therapy is a gentle, hands-on practice that supports nervous system regulation and healing by attuning to the body's natural rhythms. rooted in the wisdom of the body, it helps release tension, stress, and trauma, supporting the integration of physical, emotional, and neurological patterns. this subtle yet powerful work restores coherence, inviting a deeper sense of safety, presence, and ease within your body. each session creates space for your system to settle, allowing you to access the innate intelligence and resilience already within you.</p>
           <h4 data-edit="home-detail.foryou">this support is for you if…</h4>
@@ -607,8 +639,15 @@ you long for more safety and ease in your body.
 you want gentle support to release trauma and restore balance.</p>
         </div>
       </details>
-      <details class="offer reveal" id="intimacy">
-        <summary><span data-edit="home-detail.ic-title">intimacy coaching</span></summary>
+        </div>
+      </div>
+      <div class="offer-row reveal flip">
+        <div class="offer-art"><div class="geo" data-geo="flower"></div></div>
+        <div class="offer-copy">
+          <h3 data-edit="home-offer.p2-title">intimacy coaching</h3>
+          <p data-edit="home-offer.p2-text">unwind old patterns, rebuild self-trust, and connect more fully with yourself, your body, and your partner, virtually or in person.</p>
+      <details class="offer" id="intimacy">
+        <summary><span class="more-label">learn more</span></summary>
         <div class="offer-b">
           <p data-edit="home-detail.ic-text">intimacy coaching is about transforming the way you connect, with yourself and with others. together, we explore patterns shaped by past experiences, including how trauma can live in the nervous system and affect your relationships. through somatic practices and compassionate guidance, you'll begin to unwind old dynamics, build self-trust, and create more authentic, healthy relationships. this work supports you in reclaiming your voice, setting clearer boundaries, and cultivating intimacy that feels nourishing and real.</p>
           <h4 data-edit="home-detail.foryou2">this support is for you if…</h4>
@@ -617,8 +656,15 @@ you want to build trust, boundaries, and self-integrity.
 you're ready for relationships that feel more authentic and nourishing.</p>
         </div>
       </details>
-      <details class="offer reveal" id="doula">
-        <summary><span data-edit="home-detail.bd-title">birth doula</span></summary>
+        </div>
+      </div>
+      <div class="offer-row reveal">
+        <div class="offer-art"><div class="geo" data-geo="yantra"></div></div>
+        <div class="offer-copy">
+          <h3 data-edit="home-offer.p3-title">birth doula</h3>
+          <p data-edit="home-offer.p3-text">support before, during, and after birth, fostering safety, connection, and empowerment in ways that also deepen intimacy.</p>
+      <details class="offer" id="doula">
+        <summary><span class="more-label">learn more</span></summary>
         <div class="offer-b">
           <p data-edit="home-detail.bd-text">as a doula, i walk alongside families during one of life's most powerful thresholds: the journey of birth. my role is to offer steady, compassionate support before, during, and after birth so that both parents and baby feel deeply seen, cared for, and connected. unlike medical providers, a doula's focus is not clinical. it is emotional, physical, and spiritual. i create a supportive container where families can feel safe, empowered, and resourced as they cross this threshold together.</p>
           <p data-edit="home-detail.bd-approach">*before birth:* preparing couples for the birth portal through grounding practices, intimacy coaching, and tools for nervous system regulation.
@@ -630,8 +676,15 @@ you'd like your partner to feel confident, empowered and engaged.
 you want to welcome your baby with attunement, presence, and care.</p>
         </div>
       </details>
-      <details class="offer reveal" id="crystals">
-        <summary><span data-edit="home-detail.ch-title">crystal healing</span></summary>
+        </div>
+      </div>
+      <div class="offer-row reveal flip">
+        <div class="offer-art"><div class="geo" data-geo="metatron"></div></div>
+        <div class="offer-copy">
+          <h3 data-edit="home-offer.p4-title">crystal healing</h3>
+          <p data-edit="home-offer.p4-text">working with the natural vibrations of crystals to clear energy, restore balance, and support vitality in body and spirit.</p>
+      <details class="offer" id="crystals">
+        <summary><span class="more-label">learn more</span></summary>
         <div class="offer-b">
           <p data-edit="home-detail.ch-text">crystal healing is a restorative practice that works with the natural coherence of crystals to facilitate balance, harmony, and vitality within your body and energy field. when placed on or around the body, their steady vibrations gently invite your own system back into alignment. through intention, breath, and presence, crystals can help clear stagnant energy, amplify vitality, and reconnect you with your innate wholeness.</p>
           <p data-edit="home-detail.ch-crystals">*clear quartz:* illumination, clarity, and amplification
@@ -646,6 +699,8 @@ you want grounding, clarity, and renewed vitality throughout your body.
 you feel called to the beauty and healing of crystal medicine.</p>
         </div>
       </details>
+        </div>
+      </div>
     </div>
 
 
