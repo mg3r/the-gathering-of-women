@@ -986,13 +986,6 @@ you feel called to the beauty and healing of crystal medicine.</p>
   </div>
 </section>
 
-<section class="blog-teaser" id="journal" hidden>
-  <div class="wrap narrow center reveal">
-    <h2 style="margin:14px 0 18px" id="teaserTitle"></h2>
-    <p id="teaserText" class="sub-lead"></p>
-    <a class="btn ghost" id="teaserLink" href="blog/" data-edit="home-blog.button">read more</a>
-  </div>
-</section>
 
 <footer>
   <div class="wrap">
@@ -1532,7 +1525,7 @@ document.querySelectorAll(".banner-art").forEach(art => {
   // newest blog post teaser
   window.onSiteData = d => {
     const p = (d.posts || [])[0]; if(!p) return;
-    const sec = document.getElementById("journal"); sec.hidden = false;
+    const sec = document.getElementById("journal"); if(!sec) return; sec.hidden = false;
     document.getElementById("teaserTitle").innerHTML = richText(p.title);
     const first = String(p.body).split(/\n\s*\n/)[0] || "";
     document.getElementById("teaserText").textContent = first.length > 260 ? first.slice(0, 257).replace(/\s+\S*$/, "") + "…" : first;
