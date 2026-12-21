@@ -535,6 +535,21 @@
   html.fly-on .offer-modal,html.fly-on .offer-modal *{cursor:auto}
   html.fly-on .offer-modal a,html.fly-on .offer-modal button{cursor:pointer}
   html.fly-on .offer-modal::backdrop{cursor:pointer}
+  /* circles & grief boxes: a small geometry tile on each, same pairing as the 1-1 panels */
+  .pillar,.pillar:nth-child(even){text-align:center}
+  .pillar .geo,.pillar:nth-child(even) .geo{position:relative;width:132px;height:132px;padding:16px;margin:0 auto 24px;border-radius:30px;opacity:1;
+    color:var(--rose-deep);background:radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--sage) 18%,var(--cream)),var(--sage-soft) 78%);
+    transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+  .pillar:nth-child(even) .geo{color:var(--sage-deep);background:radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--rose) 10%,var(--cream)),var(--rose-soft) 78%)}
+  .pillar .geo::before{content:"";position:absolute;left:50%;top:50%;width:86%;aspect-ratio:1/1;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;
+    background:radial-gradient(circle,rgba(255,252,246,.95) 0%,rgba(255,250,242,.55) 30%,rgba(255,248,240,0) 70%);animation:glow 7s ease-in-out infinite}
+  .pillar:nth-child(2) .geo::before{animation-delay:-1.8s}.pillar:nth-child(3) .geo::before{animation-delay:-3.5s}.pillar:nth-child(4) .geo::before{animation-delay:-5.2s}
+  .pillar .geo svg{position:relative;z-index:1;animation:spin 90s linear infinite}
+  .pillar:nth-child(even) .geo svg{animation-direction:reverse}
+  .pillar:hover .geo{transform:scale(1.06) rotate(-3deg)}
+  .pillar:hover .geo svg{animation:spin 90s linear infinite}
+  .pillar:nth-child(even):hover .geo svg{animation-direction:reverse}
+  @media (prefers-reduced-motion:reduce){ .pillar .geo svg,.pillar .geo::before{animation:none} }
   /* grief: the painting at the top */
   .hero-art .wrap{display:block}
   .hero-art .center .lead{margin:0 auto 34px}
@@ -597,10 +612,10 @@
       <p data-edit="circle.text">a space for women of all generations to gather, nourish themselves, and deepen their connection with themselves and one another. each circle explores a different theme, held in a cozy, intimate setting with tea, warmth, and meaningful connection.</p>
     </div>
     <div class="pillars">
-      <div class="pillar reveal"><h3 data-edit="circle.pillar1-title">conversation</h3><p data-edit="circle.pillar1-text">meaningful, unhurried sharing, and the gift of being truly heard.</p></div>
-      <div class="pillar reveal d1"><h3 data-edit="circle.pillar2-title">relational practices</h3><p data-edit="circle.pillar2-text">gentle ways of meeting one another with presence and care.</p></div>
-      <div class="pillar reveal d2"><h3 data-edit="circle.pillar3-title">self care rituals</h3><p data-edit="circle.pillar3-text">simple, nourishing rituals to carry home with you.</p></div>
-      <div class="pillar reveal d3"><h3 data-edit="circle.pillar4-title">guided reflection</h3><p data-edit="circle.pillar4-text">quiet time to listen inward, through each circle's theme.</p></div>
+      <div class="pillar reveal"><div class="geo" data-geo="seed"></div><h3 data-edit="circle.pillar1-title">conversation</h3><p data-edit="circle.pillar1-text">meaningful, unhurried sharing, and the gift of being truly heard.</p></div>
+      <div class="pillar reveal d1"><div class="geo" data-geo="flower"></div><h3 data-edit="circle.pillar2-title">relational practices</h3><p data-edit="circle.pillar2-text">gentle ways of meeting one another with presence and care.</p></div>
+      <div class="pillar reveal d2"><div class="geo" data-geo="yantra"></div><h3 data-edit="circle.pillar3-title">self care rituals</h3><p data-edit="circle.pillar3-text">simple, nourishing rituals to carry home with you.</p></div>
+      <div class="pillar reveal d3"><div class="geo" data-geo="metatron"></div><h3 data-edit="circle.pillar4-title">guided reflection</h3><p data-edit="circle.pillar4-text">quiet time to listen inward, through each circle's theme.</p></div>
     </div>
   </div>
 </section>
