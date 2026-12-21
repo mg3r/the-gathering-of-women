@@ -582,6 +582,29 @@
   @media (max-width:1000px){ .offer-rows{grid-template-columns:1fr 1fr;gap:40px 24px} }
   @media (max-width:860px){ .offer-art{max-width:none} }
   @media (max-width:520px){ .offer-rows{grid-template-columns:1fr 1fr;gap:40px 16px;margin-top:44px} .offer-row,.offer-row.flip{gap:14px} .offer-art{max-width:none;width:100%;margin:0;border-radius:20px} .offer-copy h3{font-size:21px;margin-bottom:6px} .offer-copy > p{font-size:13.5px;line-height:1.6;margin-bottom:14px} .more-btn{font-size:12.5px;padding:8px 16px} }
+  /* home: the title alone, centred on a soft pink glow (like the old site) */
+  .hero.centered{padding:190px 0 170px;text-align:center}
+  .hero.centered::before{content:"";position:absolute;left:50%;top:52%;width:min(1100px,120vw);height:620px;transform:translate(-50%,-50%);border-radius:50%;
+    background:radial-gradient(closest-side,color-mix(in srgb,var(--rose) 26%,var(--cream)),color-mix(in srgb,var(--rose) 10%,var(--cream)) 55%,rgba(248,242,236,0));pointer-events:none;z-index:0}
+  .hero.centered .wrap{grid-template-columns:1fr;max-width:860px}
+  .hero.centered .lead{margin-left:auto;margin-right:auto;max-width:36em}
+  .hero.centered h1{margin:20px 0 26px}
+  .hero.centered .hero-geo{left:50%;right:auto;margin-left:-360px;width:720px;height:720px;margin-top:-360px;opacity:.13}
+  .hero.centered h1{font-family:var(--sans);font-weight:300;letter-spacing:-.015em;font-size:clamp(40px,5.2vw,68px);line-height:1.15}
+  .hero.centered h1 em,.hero.centered h1 em *{font-family:var(--sans);font-style:normal;font-weight:300;color:var(--muted)}
+  @media (max-width:880px){ .hero.centered{padding:140px 0 110px} .hero.centered .hero-geo{width:520px;height:520px;margin-left:-260px;margin-top:-260px;opacity:.1} }
+  /* meet ovi: three photos overlapping, collage style */
+  .ovi .photos.collage{position:relative;aspect-ratio:1/1.12;width:100%}
+  .collage .photo{position:absolute;overflow:hidden;border-radius:22px;border:6px solid var(--cream);box-shadow:0 22px 48px -26px rgba(59,44,42,.35);aspect-ratio:auto}
+  .collage .photo img{width:100%;height:100%;object-fit:cover}
+  .collage .c1{left:0;top:0;width:64%;height:56%;z-index:1}
+  .collage .c2{right:0;top:20%;width:50%;height:62%;z-index:2}
+  .collage .c3{left:12%;bottom:0;width:44%;height:38%;z-index:3}
+  .motion .collage .photo{transition:transform 1.4s cubic-bezier(.2,.7,.2,1),opacity 1s ease;opacity:0}
+  .motion .collage .c1{transform:translate(-18px,-14px)} .motion .collage .c2{transform:translate(20px,8px)} .motion .collage .c3{transform:translate(-8px,22px)}
+  .motion .collage.in .photo{opacity:1;transform:none}
+  .motion .collage.in .c2{transition-delay:.15s} .motion .collage.in .c3{transition-delay:.3s}
+  @media (max-width:880px){ .ovi .photos.collage{max-width:440px;margin:0 auto} }
   /* grief: the painting at the top */
   .hero-art .wrap{display:block}
   .hero-art .center .lead{margin:0 auto 34px}
