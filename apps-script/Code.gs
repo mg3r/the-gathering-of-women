@@ -100,7 +100,7 @@ function doPost(e) {
   const out = handlePost_(e);
   try {
     const action = JSON.parse(e.postData.contents).action;
-    if (action !== 'login' && action !== 'request' && action !== 'unsubscribe') CacheService.getScriptCache().remove(SITE_CACHE_KEY);
+    if (action !== 'login' && action !== 'request' && action !== 'unsubscribe' && action !== 'subscribe') CacheService.getScriptCache().remove(SITE_CACHE_KEY);
   } catch (err) {}
   return out;
 }
@@ -122,6 +122,7 @@ function handlePost_(e) {
   if (d.website) return json_({ ok: true, status: 'confirmed' }); // hidden field only bots fill in
   if (d.action === 'request') return request1on1_(d);
   if (d.action === 'unsubscribe') return unsubscribe_(d);
+  if (d.action === 'subscribe') return subscribe_(d);
 
   const first = clean_(d.first, 60), last = clean_(d.last, 60);
   const email = clean_(d.email, 120).toLowerCase(), phone = clean_(d.phone, 30);
@@ -423,7 +424,7 @@ function request1on1_(d) {
       `${first} ${last} would like to connect about 1-1 support.`,
       `interested in: ${interest || '—'}`, `prefers: ${prefers || '—'}`,
       `email: ${email}`, `phone: ${phone || '—'}`, '', message || '(no message)', '',
-      'reply to this email to answer her directly. all requests are in the back office → 1-1 requests.',
+      'reply to this email to answer them directly. all requests are in the back office → 1-1 requests.',
     ];
     MailApp.sendEmail({ to: SETTINGS.hostEmail, subject: `new 1-1 request · ${first} ${last}`.trim(), body: lines.join('\n'), replyTo: email, name: 'soma home website' });
   } catch (err) { console.error('request email', err); }
@@ -535,9 +536,34 @@ function unsubscribe_(d) {
   return json_({ ok: true });
 }
 
+// newsletter only: people who just want to hear from ovi
+const LIST_SHEET = 'newsletter list';
+function subscribe_(d) {
+  const name = clean_(d.first, 60), email = clean_(d.email, 120).toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail_('please check your email address.');
+  const lock = LockService.getScriptLock(); lock.tryLock(10000);
+  try {
+    const sh = ensureSheet_(book_(), LIST_SHEET, ['name', 'email', 'joined']);
+    const have = sh.getLastRow() > 1 && sh.getRange(2, 2, sh.getLastRow() - 1, 1).getValues().some(r => String(r[0]).trim().toLowerCase() === email);
+    if (!have) sh.appendRow([name, email, new Date()]);
+    // signing up again undoes an earlier unsubscribe
+    const un = book_().getSheetByName(UNSUB_SHEET);
+    if (un && un.getLastRow() > 1) {
+      const vals = un.getRange(2, 1, un.getLastRow() - 1, 1).getValues();
+      for (let i = vals.length - 1; i >= 0; i--) if (String(vals[i][0]).trim().toLowerCase() === email) un.deleteRow(i + 2);
+    }
+  } finally { lock.releaseLock(); }
+  return json_({ ok: true });
+}
+
 // everyone who has signed up for anything, newest name wins
 function audience_() {
   const out = {}, unsub = unsubscribed_();
+  const list = book_().getSheetByName(LIST_SHEET);
+  if (list && list.getLastRow() > 1) list.getDataRange().getValues().slice(1).forEach(r => {
+    const email = String(r[1] || '').trim().toLowerCase();
+    if (email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) && !unsub[email]) out[email] = String(r[0] || '').trim();
+  });
   sheet_(SIGNUPS_SHEET).getDataRange().getValues().slice(1).forEach(r => {
     const email = String(r[6] || '').trim().toLowerCase();
     if (email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) && !unsub[email]) out[email] = String(r[4] || '').trim();

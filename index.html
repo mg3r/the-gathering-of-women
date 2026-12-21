@@ -618,6 +618,25 @@
   section:has(.offer-rows){padding-bottom:40px} section:has(.offer-rows) + .creds{padding-top:56px}
   /* tighter gap under the page title (circles + grief) */
   @media (min-width:881px){ header.hero:not(.centered){padding-bottom:56px} header.hero:not(.centered) + section{padding-top:48px} }
+  /* newsletter sign-up (home) */
+  .news-sec{padding:90px 0}
+  .news-card{position:relative;overflow:hidden;max-width:820px;margin:0 auto;text-align:center;border-radius:30px;padding:64px 56px 52px;
+    background:radial-gradient(circle at 50% 0%,color-mix(in srgb,var(--sage) 14%,var(--paper)),var(--paper) 70%);border:1px solid var(--line)}
+  .news-card > div:not(.news-geo){position:relative;z-index:1}
+  .news-geo{position:absolute;width:460px;height:460px;left:50%;top:50%;margin:-230px 0 0 -230px;opacity:.09;color:var(--sage-deep);pointer-events:none}
+  .news-geo svg{width:100%;height:100%;animation:spin 140s linear infinite}
+  .news-card h2{margin:0 0 16px}
+  .news-card .sub{max-width:34em;margin:0 auto 30px}
+  .news-row{display:grid;grid-template-columns:1fr 1.4fr auto;gap:12px;max-width:640px;margin:0 auto}
+  .news-row input{width:100%;padding:15px 20px;border-radius:999px;border:1px solid var(--line);background:var(--cream);font:inherit;color:var(--ink)}
+  .news-row input:focus{outline:none;border-color:var(--sage);box-shadow:0 0 0 3px color-mix(in srgb,var(--sage) 22%,transparent)}
+  .news-row .btn{white-space:nowrap}
+  .news-fine{margin:18px 0 0;font-size:13px;color:var(--muted);opacity:.85}
+  .news-card .waitnote:empty{display:none}
+  .news-card .waitnote{margin-top:14px}
+  .news-card .thanks{padding:10px 0}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  @media (max-width:700px){ .news-card{padding:52px 22px 40px} .news-row{grid-template-columns:1fr} .news-sec{padding:64px 0} }
   /* grief: the painting at the top */
   .hero-art .wrap{display:block}
   .hero-art .center .lead{margin:0 auto 34px}
@@ -896,15 +915,24 @@ you feel called to the beauty and healing of crystal medicine.</p>
   </div>
 </section>
 
-<section class="banner" aria-label="a quote from ovi">
-  <div class="banner-art">
-    <img data-img="home-banner" data-img-label="home · quote section" src="img/ovi-forest.jpg" alt="" loading="lazy">
-    <div class="tint"></div>
+<section class="news-sec" id="newsletter">
+  <div class="wrap">
+    <form class="news-card reveal" id="news" novalidate>
+      <div class="news-geo" data-geo="seed" aria-hidden="true"></div>
+      <div id="newsBody">
+        <h2 data-edit="home-news.heading">stay <em>in touch</em></h2>
+        <p class="sub" data-edit="home-news.text">not ready for a gathering? you can still hear from me. every so often i send a letter with reflections, gentle practices, and news of upcoming circles.</p>
+        <div class="news-row">
+          <label class="sr" for="nwFirst">first name</label><input type="text" id="nwFirst" placeholder="first name" autocomplete="given-name">
+          <label class="sr" for="nwEmail">email</label><input type="email" id="nwEmail" placeholder="email" autocomplete="email">
+          <button class="btn" type="submit" id="nwBtn" data-edit="home-news.button">sign me up</button>
+        </div>
+        <input type="text" id="nwWebsite" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+        <div class="waitnote" id="nwNote" aria-live="polite"></div>
+        <p class="news-fine" data-edit="home-news.fine">no spam, just ovi. unsubscribe anytime.</p>
+      </div>
+    </form>
   </div>
-  <blockquote class="reveal">
-    <p class="split" data-edit="home-quote.text">“every session is an invitation to come home to yourself.”</p>
-    <cite data-edit="home-quote.by">— ovi</cite>
-  </blockquote>
 </section>
 
 <section class="testimonials">
@@ -1555,6 +1583,29 @@ if(location.hash === "#events") location.replace("#gatherings");
     if(e.target === dlg || e.target.closest(".om-close,[data-close]")) close();
   });
   dlg.addEventListener("cancel", e => { e.preventDefault(); close(); });
+})();
+
+/* ---------- home: newsletter sign-up ---------- */
+(function(){
+  const form = document.getElementById("news"); if(!form) return;
+  const note = document.getElementById("nwNote"), btn = document.getElementById("nwBtn");
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    const v = id => document.getElementById(id).value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v("nwEmail"))){ note.textContent = "please add your email."; return document.getElementById("nwEmail").focus(); }
+    btn.disabled = true; btn.textContent = "signing up…"; note.textContent = "";
+    try {
+      const r = await fetch(API_URL, { method:"POST", body: JSON.stringify({ action:"subscribe", first:v("nwFirst"), email:v("nwEmail"), website:v("nwWebsite") }) });
+      const d = await r.json();
+      if(!d.ok) throw new Error(d.error || "something went wrong.");
+      document.getElementById("newsBody").innerHTML = `<div class="thanks"><svg><use href="#dragonfly"/></svg>
+        <h3>thank you${v("nwFirst") ? ", <em>" + esc(v("nwFirst").toLowerCase()) + "</em>" : ""}</h3>
+        <p>you're on the list. ovi's next letter will find its way to your inbox.</p></div>`;
+    } catch(err){
+      note.textContent = err.message || "something went wrong. please try again.";
+      btn.disabled = false; btn.textContent = T("home-news.button");
+    }
+  });
 })();
 
 </script>
