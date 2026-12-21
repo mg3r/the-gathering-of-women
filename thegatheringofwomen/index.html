@@ -659,6 +659,9 @@
   .banner.on-image .banner-art::after{background:linear-gradient(to bottom,var(--fade-top,var(--cream)) 0%,transparent 12%,transparent 62%,
     color-mix(in srgb,var(--fade-bot,var(--cream)) 35%,transparent) 78%,color-mix(in srgb,var(--fade-bot,var(--cream)) 80%,transparent) 89%,var(--fade-bot,var(--cream)) 97%);z-index:1;bottom:-2px}
   .banner.on-image:has(+ .news-sec){padding-bottom:0}
+  /* home: ovi sits in the lower middle of the forest photo, so the quote goes up into the trees above her */
+  .banner.on-image:has(+ .news-sec) > blockquote{align-self:start;margin-top:clamp(28px,6vw,90px)}
+  .banner.on-image:has(+ .news-sec) .banner-art img{object-position:50% 72%}
   /* fade the bottom edge into the pink section that follows */
   .banner:has(+ .gatherings),.banner:has(+ .gatherings) .banner-art{background:var(--blush)}
   .banner:has(+ .gatherings) .banner-art{--fade-bot:var(--blush)}
