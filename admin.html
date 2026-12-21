@@ -461,7 +461,7 @@ function gcalLink(e){
   let dates;
   if(tm) dates = `${d}T${tm.start.replace(":", "")}00/${d}T${tm.end.replace(":", "")}00`;
   else { const n = dateOf(e.date); n.setDate(n.getDate() + 1); dates = `${d}/${isoOf(n).replace(/-/g, "")}`; }
-  const q = new URLSearchParams({ action:"TEMPLATE", text: e.title, dates, ctz: TZ, details: `${e.type}${e.description ? "\n\n" + e.description : ""}\n\n${e.taken} of ${e.capacity} spots taken`, location: "charlottesville, va" });
+  const q = new URLSearchParams({ action:"TEMPLATE", text: e.title, dates, ctz: TZ, details: `${e.type}${e.description ? "\n\n" + e.description : ""}\n\n${e.taken} of ${e.capacity} spots taken`, location: "ovi's home" });
   return "https://calendar.google.com/calendar/render?" + q.toString();
 }
 function icsFor(events){
@@ -473,7 +473,7 @@ function icsFor(events){
     lines.push("BEGIN:VEVENT", `UID:${e.id}@thegatheringofwomen`, `DTSTAMP:${stamp}`);
     if(tm){ lines.push(`DTSTART;TZID=${TZ}:${d}T${tm.start.replace(":", "")}00`, `DTEND;TZID=${TZ}:${d}T${tm.end.replace(":", "")}00`); }
     else { const n = dateOf(e.date); n.setDate(n.getDate() + 1); lines.push(`DTSTART;VALUE=DATE:${d}`, `DTEND;VALUE=DATE:${isoOf(n).replace(/-/g, "")}`); }
-    lines.push(`SUMMARY:${icsEsc(e.title)}`, `DESCRIPTION:${icsEsc(e.type + (e.description ? "\n\n" + e.description : ""))}`, "LOCATION:charlottesville\\, va", "END:VEVENT");
+    lines.push(`SUMMARY:${icsEsc(e.title)}`, `DESCRIPTION:${icsEsc(e.type + (e.description ? "\n\n" + e.description : ""))}`, "LOCATION:ovi's home", "END:VEVENT");
   });
   lines.push("END:VCALENDAR");
   return lines.join("\r\n");
@@ -884,7 +884,7 @@ function groupOf(key){
 // keep these defaults identical to EMAIL_DEFAULTS in apps-script/Code.gs
 const EMAIL_FIELDS = [
   { key:"email.confirmed-subject", label:"“you're in” email · subject", def:"you're in 🤍 {title}, {date}" },
-  { key:"email.confirmed-body", label:"“you're in” email · message", def:["dear {name},","thank you for signing up. i'm so glad you're coming.","{title}\n{date}, {time}\nmy home in charlottesville","i'll text you the address before we gather. bring cozy clothes, a journal, and a blanket. tea and snacks will be waiting for you.","the circle is offered by donation, $11 – 33 suggested, and no one is turned away. you can give in person or via venmo at {venmo}.","if your plans change, reply to this email or message me in the {whatsapp group} so someone on the waitlist can take your spot.","🤍 ovi"].join("\n\n") },
+  { key:"email.confirmed-body", label:"“you're in” email · message", def:["dear {name},","thank you for signing up. i'm so glad you're coming.","{title}\n{date}, {time}\nmy home","i'll text you the address before we gather. bring cozy clothes, a journal, and a blanket. tea and snacks will be waiting for you.","the circle is offered by donation, $11 – 33 suggested, and no one is turned away. you can give in person or via venmo at {venmo}.","if your plans change, reply to this email or message me in the {whatsapp group} so someone on the waitlist can take your spot.","🤍 ovi"].join("\n\n") },
   { key:"email.waitlist-subject", label:"waitlist email · subject", def:"you're on the waitlist · {date}" },
   { key:"email.waitlist-body", label:"waitlist email · message", def:["dear {name},","thank you for reaching out. the circle on {date} is full right now, so i've added you to the waitlist.","if a spot opens, i'll reach out right away. you're also welcome to sign up for another date, or join our {whatsapp group} to hear about new gatherings first.","🤍 ovi"].join("\n\n") },
   { key:"email.grief-confirmed-subject", label:"grief gatherings · “you're in” subject (blank = same as circles)", def:"" },

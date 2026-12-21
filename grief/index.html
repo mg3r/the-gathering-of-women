@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>grief gatherings · charlottesville</title>
-<meta name="description" content="grief gatherings in charlottesville: a space for women moving through grief to be received and witnessed in community. offered by donation.">
-<meta property="og:title" content="grief gatherings · charlottesville">
-<meta property="og:description" content="grief gatherings in charlottesville: a space for women moving through grief to be received and witnessed in community. offered by donation.">
+<title>grief gatherings · ovi</title>
+<meta name="description" content="grief gatherings: a space for women moving through grief to be received and witnessed in community. offered by donation.">
+<meta property="og:title" content="grief gatherings · ovi">
+<meta property="og:description" content="grief gatherings: a space for women moving through grief to be received and witnessed in community. offered by donation.">
 <meta property="og:image" content="https://somahome.space/img/og/flower-altar.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -605,6 +605,15 @@
   .motion .collage.in .photo{opacity:1;transform:none}
   .motion .collage.in .c2{transition-delay:.15s} .motion .collage.in .c3{transition-delay:.3s}
   @media (max-width:880px){ .ovi .photos.collage{max-width:440px;margin:0 auto} }
+  /* home hero fills the first screen on computers, so the next section starts below the fold */
+  @media (min-width:1024px){ .hero.centered{min-height:calc(100vh / .88);display:flex;align-items:center;padding:110px 0 70px} .hero.centered .wrap{width:100%} }
+  /* bigger collage */
+  .ovi .wrap:has(.collage){grid-template-columns:1.15fr .85fr;gap:72px;max-width:1240px}
+  .ovi .photos.collage{aspect-ratio:1/1.08}
+  .collage .c1{width:62%;height:58%}
+  .collage .c2{width:52%;height:64%;top:18%}
+  .collage .c3{width:44%;height:38%;left:8%}
+  @media (max-width:880px){ .ovi .wrap:has(.collage){grid-template-columns:1fr;gap:64px} .ovi .photos.collage{max-width:520px} }
   /* grief: the painting at the top */
   .hero-art .wrap{display:block}
   .hero-art .center .lead{margin:0 auto 34px}
@@ -649,7 +658,7 @@
   <div class="halo"></div>
   <div class="wrap">
     <div>
-      <div class="eyebrow reveal" data-edit="grief-hero.eyebrow">grief gatherings · charlottesville</div>
+      <div class="eyebrow reveal" data-edit="grief-hero.eyebrow">grief gatherings</div>
       <h1 class="split" data-edit="grief-hero.headline">to be met <em>in our grief</em></h1>
       <p class="lead reveal d2" data-edit="grief-hero.intro">a space for women who are moving through grief and long to be in community with others who are also grieving.</p>
       <div class="reveal d3"><a href="#gatherings" class="btn" data-edit="grief-hero.button">see upcoming gatherings</a></div>
@@ -681,7 +690,7 @@
       <p class="intro reveal d2" data-edit="grief-for.intro">together we will explore meaningful rituals and embodied practices that support tending to and moving through grief.</p>
       <p class="intro reveal d2" data-edit="grief-for.intro2">it is not a requirement that you are actively grieving a loss to participate. if you're wanting to hold space for other women who are grieving, or if you'd like to cultivate a grief practice of your own, this space is also for you.</p>
       <dl class="details reveal">
-        <div><dt data-edit="grief-for.detail1-label">where</dt><dd data-edit="grief-for.detail1-text">ovi's home in charlottesville. she'll text you the address after you sign up.</dd></div>
+        <div><dt data-edit="grief-for.detail1-label">where</dt><dd data-edit="grief-for.detail1-text">ovi's home. she'll text you the address after you sign up.</dd></div>
         <div><dt data-edit="grief-for.detail2-label">size</dt><dd data-edit="grief-for.detail2-text">small and intimate, so everyone has room to be heard</dd></div>
         <div><dt data-edit="grief-for.detail3-label">offering</dt><dd data-edit="grief-for.detail3-text">by donation, $18 – 36 suggested. no one is turned away.</dd></div>
         <div><dt data-edit="grief-for.detail4-label">whatsapp group</dt><dd><a href="https://chat.whatsapp.com/Eajrune25CSG8UwdN19FcL" target="_blank" rel="noopener" data-edit="grief-for.detail4-text">join the grief gatherings whatsapp group</a></dd></div>
@@ -773,7 +782,7 @@
 <footer>
   <div class="wrap">
     <span class="brand"><svg><use href="#dragonfly"/></svg><span data-edit="site-footer.brand">soma home</span></span>
-    <p data-edit="grief-footer.tagline">grief gatherings · charlottesville, virginia</p>
+    <p data-edit="grief-footer.tagline">grief gatherings</p>
     <div class="links">
       <a href="../" data-edit="site-footer.home">home</a>
       <a href="../thegatheringofwomen/" data-edit="site-footer.circles">women's circles</a>

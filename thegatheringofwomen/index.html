@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>the gathering of women · women's circles in charlottesville</title>
-<meta name="description" content="small, intimate women's circles in charlottesville, held by ovi. nourishment and connection, offered by donation.">
-<meta property="og:title" content="the gathering of women · women's circles in charlottesville">
-<meta property="og:description" content="small, intimate women's circles in charlottesville, held by ovi. nourishment and connection, offered by donation.">
+<title>the gathering of women · women's circles</title>
+<meta name="description" content="small, intimate women's circles held by ovi. nourishment and connection, offered by donation.">
+<meta property="og:title" content="the gathering of women · women's circles">
+<meta property="og:description" content="small, intimate women's circles held by ovi. nourishment and connection, offered by donation.">
 <meta property="og:image" content="https://somahome.space/img/og/candle.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -605,6 +605,15 @@
   .motion .collage.in .photo{opacity:1;transform:none}
   .motion .collage.in .c2{transition-delay:.15s} .motion .collage.in .c3{transition-delay:.3s}
   @media (max-width:880px){ .ovi .photos.collage{max-width:440px;margin:0 auto} }
+  /* home hero fills the first screen on computers, so the next section starts below the fold */
+  @media (min-width:1024px){ .hero.centered{min-height:calc(100vh / .88);display:flex;align-items:center;padding:110px 0 70px} .hero.centered .wrap{width:100%} }
+  /* bigger collage */
+  .ovi .wrap:has(.collage){grid-template-columns:1.15fr .85fr;gap:72px;max-width:1240px}
+  .ovi .photos.collage{aspect-ratio:1/1.08}
+  .collage .c1{width:62%;height:58%}
+  .collage .c2{width:52%;height:64%;top:18%}
+  .collage .c3{width:44%;height:38%;left:8%}
+  @media (max-width:880px){ .ovi .wrap:has(.collage){grid-template-columns:1fr;gap:64px} .ovi .photos.collage{max-width:520px} }
   /* grief: the painting at the top */
   .hero-art .wrap{display:block}
   .hero-art .center .lead{margin:0 auto 34px}
@@ -649,7 +658,7 @@
   <div class="halo"></div>
   <div class="wrap">
     <div>
-      <div class="eyebrow reveal" data-edit="hero.eyebrow">a women's circle · charlottesville</div>
+      <div class="eyebrow reveal" data-edit="hero.eyebrow">a women's circle</div>
       <h1 class="split" data-edit="hero.headline">gather, nourish, <em>and come home</em> to yourself</h1>
       <p class="lead reveal d2" data-edit="hero.intro">this winter, ovi is opening her home for small women's circles centered around nourishment and connection, both with ourselves and each other.</p>
       <div class="reveal d3">
@@ -689,7 +698,7 @@
         <li class="reveal"><b data-edit="expect.step5-title">close &amp; integrate</b><span data-edit="expect.step5-text">come together for a closing practice, allowing space to integrate the evening's experience and carry what we've received into our everyday lives.</span></li>
       </ol>
       <dl class="details reveal">
-        <div><dt data-edit="expect.detail1-label">where</dt><dd data-edit="expect.detail1-text">ovi's home in charlottesville. she'll text you the address after you sign up.</dd></div>
+        <div><dt data-edit="expect.detail1-label">where</dt><dd data-edit="expect.detail1-text">ovi's home. she'll text you the address after you sign up.</dd></div>
         <div><dt data-edit="expect.detail2-label">when</dt><dd data-edit="expect.detail2-text">sundays, 6:30 – 8:30 pm</dd></div>
         <div><dt data-edit="expect.detail3-label">size</dt><dd data-edit="expect.detail3-text">limited to 7 women, so everyone has room to be heard</dd></div>
         <div><dt data-edit="expect.detail4-label">offering</dt><dd data-edit="expect.detail4-text">by donation, $11 – 33 suggested. no one is turned away.</dd></div>
@@ -787,7 +796,7 @@
 <footer>
   <div class="wrap">
     <span class="brand"><svg><use href="#dragonfly"/></svg><span data-edit="site-footer.brand">soma home</span></span>
-    <p data-edit="footer.tagline">women's circles &amp; gatherings · charlottesville, virginia</p>
+    <p data-edit="footer.tagline">women's circles &amp; gatherings</p>
     <div class="links">
       <a href="../" data-edit="site-footer.home">home</a>
       <a href="../thegatheringofwomen/" data-edit="site-footer.circles">women's circles</a>
