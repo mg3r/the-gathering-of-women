@@ -655,6 +655,9 @@
   .banner.on-image blockquote p{color:#fff;font-weight:500;text-shadow:0 1px 3px rgba(20,12,10,.7),0 0 26px rgba(20,12,10,.55)}
   .banner.on-image cite{color:#fff;opacity:1;font-size:13px;font-weight:600;text-shadow:0 1px 3px rgba(20,12,10,.8),0 0 14px rgba(20,12,10,.6)}
   .banner.on-image .banner-art img{object-position:50% 55%}
+  /* fade the bottom edge into the pink section that follows */
+  .banner:has(+ .gatherings),.banner:has(+ .gatherings) .banner-art{background:var(--blush)}
+  .banner:has(+ .gatherings) .banner-art{--fade-bot:var(--blush)}
   @media (max-width:700px){ .banner.on-image .banner-art{aspect-ratio:auto;height:440px} .banner.on-image > blockquote{width:94%;padding:28px 18px} .banner.on-image blockquote p{font-size:25px} }
   /* grief: the painting at the top */
   .hero-art .wrap{display:block}
