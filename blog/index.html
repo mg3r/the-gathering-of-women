@@ -448,6 +448,14 @@
   .offer-art .geo{width:62%;height:62%;color:var(--rose-deep);opacity:.9;animation:spin 120s linear infinite}
   .offer-row.flip .offer-art .geo{color:var(--sage-deep);animation-direction:reverse}
   .offer-art .geo svg{width:100%;height:100%}
+  /* soft light glowing out from the centre of each geometry panel */
+  .offer-art,.om-art{position:relative}
+  .offer-art::before,.om-art::before{content:"";position:absolute;left:50%;top:50%;width:82%;aspect-ratio:1/1;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;
+    background:radial-gradient(circle,rgba(255,252,246,.95) 0%,rgba(255,250,242,.6) 28%,rgba(255,248,240,.18) 55%,rgba(255,248,240,0) 72%);
+    animation:glow 7s ease-in-out infinite}
+  .offer-art .geo,.om-art .geo{position:relative;z-index:1}
+  @keyframes glow{0%,100%{opacity:.75;transform:translate(-50%,-50%) scale(.94)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.06)}}
+  @media (prefers-reduced-motion:reduce){ .offer-art::before,.om-art::before{animation:none} }
   .offer-copy h3{font-size:clamp(32px,3.4vw,42px);margin-bottom:16px}
   .offer-copy > p{color:var(--muted);font-size:17.5px;line-height:1.8;margin-bottom:28px}
   .more-btn{font-size:14px;padding:11px 24px}
