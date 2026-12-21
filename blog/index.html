@@ -417,7 +417,7 @@
   .banner{background:var(--cream)}
   .banner-art{height:auto;min-height:0;aspect-ratio:16/8;max-height:620px;width:100%}
   .banner-art img{top:0;height:100%;object-position:50% 75%;filter:none;transform:none!important}
-  .banner-art::after{background:linear-gradient(to bottom,var(--cream) 0%,rgba(248,242,236,0) 12%,rgba(248,242,236,0) 82%,var(--cream) 100%)}
+  .banner-art::after{background:linear-gradient(to bottom,var(--fade-top,var(--cream)) 0%,transparent 12%,transparent 76%,var(--fade-bot,var(--cream)) 100%)}
   .banner blockquote{margin:44px auto 0;padding:0 28px 30px}
   .banner + .gatherings{padding-top:90px}
   @media (max-width:700px){ .banner-art{aspect-ratio:4/3;height:auto;min-height:0} .banner blockquote{margin-top:30px} }
@@ -1103,6 +1103,14 @@ bindHover();
 </script>
 <script>
 /* ---------- gentle motion: things arrive as you scroll ---------- */
+// banner photos fade into whatever colour sits above and below them
+document.querySelectorAll(".banner-art").forEach(art => {
+  const sec = art.closest("section"), bg = el => el && getComputedStyle(el).backgroundColor;
+  let prev = sec && sec.previousElementSibling; while(prev && (prev.hidden || !prev.offsetHeight)) prev = prev.previousElementSibling;
+  const top = bg(prev), bot = bg(sec);
+  if(top && top !== "rgba(0, 0, 0, 0)") art.style.setProperty("--fade-top", top);
+  if(bot && bot !== "rgba(0, 0, 0, 0)") art.style.setProperty("--fade-bot", bot);
+});
 (function(){
   if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   document.documentElement.classList.add("motion");
