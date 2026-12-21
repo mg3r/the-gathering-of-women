@@ -366,7 +366,7 @@
 
   /* calm: no glows, spinning geometry, sheens, blur-in words or hover lifts */
   section{padding:100px 0}
-  .halo::before,.hero-geo,.bg-geo,.give-geo,.donate .geo-bg,.pillar .geo,.banner-art .tint,.banner-art .glow,.photo::after,.event::after{display:none!important}
+  .halo::before,.bg-geo,.give-geo,.donate .geo-bg,.banner-art .tint,.banner-art .glow,.photo::after,.event::after{display:none!important}
   .hero .photo img{animation:none}
   .photo:hover img{transform:none}
   .split .w{opacity:1!important;transform:none!important;filter:none!important;animation:none!important}
@@ -379,7 +379,18 @@
   /* the menu: same on every page, always on its own background */
   nav,nav.scrolled{background:rgba(248,242,236,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
   nav .wrap{max-width:1240px}
-  nav ul{gap:26px}
+  nav ul{gap:6px}
+  /* menu links: bigger click area and a clear colour change on hover, so it's easy to see what the dragonfly is pointing at */
+  nav ul li.nl a{display:inline-block;padding:9px 14px;border-radius:999px;transition:background .2s,color .2s}
+  nav ul li.nl a:hover,nav ul li.nl a:focus-visible{background:#ECD3CE;color:var(--rose-deep)}
+  nav ul li.nl a.on{color:var(--cocoa);background:rgba(243,226,220,.55)}
+  nav ul li.nb{margin-left:10px}
+  nav .btn{padding:11px 22px}
+  nav .btn:hover{background:var(--terracotta);border-color:var(--terracotta)}
+  .brand{padding:6px 0}
+  .brand:hover span{color:var(--terracotta)}
+  .menu-btn:hover{background:var(--blush);color:var(--terracotta)}
+  .mobile-menu a:hover{color:var(--terracotta)}
   @media (max-width:1180px){ nav ul li.nl{display:none} }
   @media (max-width:760px){ nav ul li:not(:last-child){display:list-item} nav ul li.nl{display:none} }
   @media (max-width:400px){ nav ul li:last-child{display:list-item} nav ul li.nb{display:none} }
@@ -388,6 +399,9 @@
   .about .pillar{background:var(--cream)}
   .pillar:hover,.way:hover,.event:hover,.post-card:hover{transform:none;box-shadow:none}
   .pillar h3{font-size:23px}
+  .pillar{text-align:center}
+  .pillar .geo{width:92px;height:92px;margin:0 auto 18px;color:var(--rose);opacity:.9}
+  .pillar:nth-child(even) .geo{color:var(--sage)}
   .pillar p{opacity:1;color:var(--muted)}
   .way{border:1px solid var(--line)}
   .way-b small{display:none}
@@ -420,8 +434,8 @@
   .request-sec{padding-top:20px}
   .request-sec .signup{margin-top:0}
   .creds + .request-sec{padding-top:100px}
-  /* everything a little smaller on computers (feels like the browser at 80%); the dragonfly cursor stays true to the mouse */
-  @media (min-width:1024px){ body > *:not(#fly):not(script):not(style){zoom:.8} }
+  /* everything a little smaller on computers (feels like the browser at 88%); the dragonfly cursor stays true to the mouse */
+  @media (min-width:1024px){ body > *:not(#fly):not(script):not(style){zoom:.88} }
   /* grief: the painting at the top */
   .hero-art .wrap{display:block}
   .hero-art .center .lead{margin:0 auto 34px}

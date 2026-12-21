@@ -366,7 +366,7 @@
 
   /* calm: no glows, spinning geometry, sheens, blur-in words or hover lifts */
   section{padding:100px 0}
-  .halo::before,.hero-geo,.bg-geo,.give-geo,.donate .geo-bg,.pillar .geo,.banner-art .tint,.banner-art .glow,.photo::after,.event::after{display:none!important}
+  .halo::before,.bg-geo,.give-geo,.donate .geo-bg,.banner-art .tint,.banner-art .glow,.photo::after,.event::after{display:none!important}
   .hero .photo img{animation:none}
   .photo:hover img{transform:none}
   .split .w{opacity:1!important;transform:none!important;filter:none!important;animation:none!important}
@@ -379,7 +379,18 @@
   /* the menu: same on every page, always on its own background */
   nav,nav.scrolled{background:rgba(248,242,236,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
   nav .wrap{max-width:1240px}
-  nav ul{gap:26px}
+  nav ul{gap:6px}
+  /* menu links: bigger click area and a clear colour change on hover, so it's easy to see what the dragonfly is pointing at */
+  nav ul li.nl a{display:inline-block;padding:9px 14px;border-radius:999px;transition:background .2s,color .2s}
+  nav ul li.nl a:hover,nav ul li.nl a:focus-visible{background:#ECD3CE;color:var(--rose-deep)}
+  nav ul li.nl a.on{color:var(--cocoa);background:rgba(243,226,220,.55)}
+  nav ul li.nb{margin-left:10px}
+  nav .btn{padding:11px 22px}
+  nav .btn:hover{background:var(--terracotta);border-color:var(--terracotta)}
+  .brand{padding:6px 0}
+  .brand:hover span{color:var(--terracotta)}
+  .menu-btn:hover{background:var(--blush);color:var(--terracotta)}
+  .mobile-menu a:hover{color:var(--terracotta)}
   @media (max-width:1180px){ nav ul li.nl{display:none} }
   @media (max-width:760px){ nav ul li:not(:last-child){display:list-item} nav ul li.nl{display:none} }
   @media (max-width:400px){ nav ul li:last-child{display:list-item} nav ul li.nb{display:none} }
@@ -388,6 +399,9 @@
   .about .pillar{background:var(--cream)}
   .pillar:hover,.way:hover,.event:hover,.post-card:hover{transform:none;box-shadow:none}
   .pillar h3{font-size:23px}
+  .pillar{text-align:center}
+  .pillar .geo{width:92px;height:92px;margin:0 auto 18px;color:var(--rose);opacity:.9}
+  .pillar:nth-child(even) .geo{color:var(--sage)}
   .pillar p{opacity:1;color:var(--muted)}
   .way{border:1px solid var(--line)}
   .way-b small{display:none}
@@ -420,8 +434,8 @@
   .request-sec{padding-top:20px}
   .request-sec .signup{margin-top:0}
   .creds + .request-sec{padding-top:100px}
-  /* everything a little smaller on computers (feels like the browser at 80%); the dragonfly cursor stays true to the mouse */
-  @media (min-width:1024px){ body > *:not(#fly):not(script):not(style){zoom:.8} }
+  /* everything a little smaller on computers (feels like the browser at 88%); the dragonfly cursor stays true to the mouse */
+  @media (min-width:1024px){ body > *:not(#fly):not(script):not(style){zoom:.88} }
   /* grief: the painting at the top */
   .hero-art .wrap{display:block}
   .hero-art .center .lead{margin:0 auto 34px}
@@ -464,6 +478,7 @@
 
 <header class="hero" id="top">
   <div class="halo"></div>
+  <div class="hero-geo" data-geo="flower"></div>
   <div class="wrap">
     <div>
       <div class="eyebrow reveal" data-edit="home-hero.eyebrow">ovi · somatic healing · charlottesville</div>
@@ -486,9 +501,9 @@
     </div>
     <div>
       <h2 class="reveal d1" data-edit="home-about.heading">hi, <em>i'm ovi</em></h2>
-      <div class="role reveal d1" data-edit="home-about.role">birth doula, intimacy coach &amp; craniosacral therapist</div>
-      <p class="reveal d2" data-edit="home-about.paragraph1">my lifelong journey to understand who i am and why i am here began in my early teens with self-inquiry, yoga, and meditation. my path led me across 35+ countries, living in ashrams and intentional communities, all in search of truth, belonging, and healing.</p>
-      <p class="reveal d2" data-edit="home-about.paragraph2">a profound realization that the answers i was seeking were within my own body transformed my path. upon returning to the u.s., i immersed myself in somatic therapies and practices, with a focus on craniosacral therapy and healing through relationships. i have also integrated crystals into my work as a way to support healing, restoring balance, coherence, and vitality to both body and spirit.</p>
+      <div class="role reveal d1" data-edit="home-about.role">artist, intimacy coach &amp; craniosacral therapist</div>
+      <p class="reveal d2" data-edit="home-about.paragraph1">my lifelong journey to understand who i am and why i'm here began in my early teens through self-inquiry, yoga, and meditation. this journey took me across more than 35 countries, where i spent time living in ashrams and intentional communities. i was in search of truth, belonging, and healing.</p>
+      <p class="reveal d2" data-edit="home-about.paragraph2">i came to realize that the answers i had been seeking were within my own body and relationships. since then, i’ve immersed myself in somatic therapies and embodiment practices, with a particular focus on craniosacral therapy and healing within the relational field.</p>
       <p class="reveal d3" data-edit="home-about.paragraph3">my philosophy is rooted in the belief that the world heals through presence, love, and nervous system repair. i offer gentle, grounded support to help you feel safe in your body, trust your own wisdom, and break cycles of trauma and disconnection. every session is an invitation to truly come home to yourself.</p>
     </div>
   </div>
@@ -573,10 +588,10 @@
       <p class="sub-lead" data-edit="home-offer.intro">my work is rooted in helping you develop a grounded sense of safety and belonging within yourself. i offer a blend of somatic practices and intimacy coaching tailored to support your unique journey of healing and self-growth.</p>
     </div>
     <div class="pillars">
-      <a class="pillar reveal" href="#craniosacral"><h3 data-edit="home-offer.p1-title">craniosacral therapy</h3><p data-edit="home-offer.p1-text">a gentle, hands-on practice that helps your nervous system settle and invites safety, ease, and presence back into your body.</p></a>
-      <a class="pillar reveal d1" href="#intimacy"><h3 data-edit="home-offer.p2-title">intimacy coaching</h3><p data-edit="home-offer.p2-text">unwind old patterns, rebuild self-trust, and connect more fully with yourself, your body, and your partner, virtually or in person.</p></a>
-      <a class="pillar reveal d2" href="#doula"><h3 data-edit="home-offer.p3-title">birth doula</h3><p data-edit="home-offer.p3-text">support before, during, and after birth, fostering safety, connection, and empowerment in ways that also deepen intimacy.</p></a>
-      <a class="pillar reveal d3" href="#crystals"><h3 data-edit="home-offer.p4-title">crystal healing</h3><p data-edit="home-offer.p4-text">working with the natural vibrations of crystals to clear energy, restore balance, and support vitality in body and spirit.</p></a>
+      <a class="pillar reveal" href="#craniosacral"><div class="geo" data-geo="seed"></div><h3 data-edit="home-offer.p1-title">craniosacral therapy</h3><p data-edit="home-offer.p1-text">a gentle, hands-on practice that helps your nervous system settle and invites safety, ease, and presence back into your body.</p></a>
+      <a class="pillar reveal d1" href="#intimacy"><div class="geo" data-geo="flower"></div><h3 data-edit="home-offer.p2-title">intimacy coaching</h3><p data-edit="home-offer.p2-text">unwind old patterns, rebuild self-trust, and connect more fully with yourself, your body, and your partner, virtually or in person.</p></a>
+      <a class="pillar reveal d2" href="#doula"><div class="geo" data-geo="yantra"></div><h3 data-edit="home-offer.p3-title">birth doula</h3><p data-edit="home-offer.p3-text">support before, during, and after birth, fostering safety, connection, and empowerment in ways that also deepen intimacy.</p></a>
+      <a class="pillar reveal d3" href="#crystals"><div class="geo" data-geo="metatron"></div><h3 data-edit="home-offer.p4-title">crystal healing</h3><p data-edit="home-offer.p4-text">working with the natural vibrations of crystals to clear energy, restore balance, and support vitality in body and spirit.</p></a>
     </div>
 
     <div class="offer-details">
