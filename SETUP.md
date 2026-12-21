@@ -1,14 +1,16 @@
-# the gathering of women · how it's set up
+# soma home (ovi's site) · how it's set up
 
 Everything is live:
 
-- **Website:** https://mg3r.github.io/the-gathering-of-women/ (GitHub Pages, from the `mg3r/the-gathering-of-women` repo)
+- **Website:** https://mg3r.github.io/the-gathering-of-women/ (GitHub Pages, from the `mg3r/the-gathering-of-women` repo). Pages: home (`index.html`: about, all gatherings, 1-1 support + request form, testimonials, FAQ), `/thegatheringofwomen/` (women's circles), `/grief/` (grief gatherings), `/blog/` (posts, or one post with `?p=<id>`) and `unsubscribe.html`. Circles page shows events whose type doesn't contain "grief"; grief page shows only those that do; home shows all.
 - **Sheet:** "the gathering of women" in ovitappe@gmail.com's Google Drive, with the tabs **gatherings** and **signups**
 - **Script:** Apps Script project "gathering sign-ups" in the same account (script.google.com). It's linked to the sheet by its ID and deployed as a web app (execute as Ovi, access: anyone). The website's `API_URL` in `index.html` points to that web app.
 - **Emails:** confirmations are sent from ovitappe@gmail.com when someone signs up.
 
 - **Back office:** `/admin.html` on the site, signed in with the admin password. Tabs: **events** (add, edit, duplicate, complete, archive, delete), **sign-ups** (filter, sort, change status and notes, export CSV, copy phones/emails), **calendar** (month view, add to Google Calendar, download all as .ics) and **website** (all page text and the five photos). The password is in the script's Project Settings → Script properties (`ADMIN_PASSWORD`); page text is stored there too (keys starting with `c:`). Uploaded photos are stored in the sheet's hidden **website photos** tab.
-- **Per-event tabs:** every event has its own tab in the sheet, filled automatically from **signups**. Edit sign-ups in the main **signups** tab (or the back office), not in the per-event tabs.
+- **More back office tabs:** **1-1 requests** (from the home page form; each one also emails Ovi, sheet tab **1-1 requests**), **newsletter** (sent from Ovi's Gmail to every unique sign-up email minus **unsubscribed**; batches of up to 90 a day, keeping 15 for sign-up confirmations; "send the rest" continues; tabs **newsletters** and **newsletter sends**), **blog** (posts live in the **blog** tab; photos go in **website photos**).
+- **Grief gatherings:** any event with "grief" in its type or title. Its emails use the grief WhatsApp group and, if set in the back office, separate grief wording (`email.grief-*`).
+- **Per-event tabs:** every event has its own tab in the sheet, filled automatically from **signups**. Events typed straight into **gatherings** get their tab automatically too (checked at most every 5 minutes when the site loads). Edit sign-ups in the main **signups** tab (or the back office), not in the per-event tabs.
 
 To update the website, edit the files and push to the repo's `main` branch. GitHub Pages republishes within a minute.
 
