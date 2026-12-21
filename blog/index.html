@@ -616,6 +616,8 @@
   @media (max-width:880px){ .ovi .wrap:has(.collage){grid-template-columns:1fr;gap:64px} .ovi .photos.collage{max-width:520px} }
   /* tighter gap between the 1-1 tiles and credentials */
   section:has(.offer-rows){padding-bottom:40px} section:has(.offer-rows) + .creds{padding-top:56px}
+  /* tighter gap under the page title (circles + grief) */
+  @media (min-width:881px){ header.hero:not(.centered){padding-bottom:56px} header.hero:not(.centered) + section{padding-top:48px} }
   /* grief: the painting at the top */
   .hero-art .wrap{display:block}
   .hero-art .center .lead{margin:0 auto 34px}
