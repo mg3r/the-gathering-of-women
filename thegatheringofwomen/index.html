@@ -417,7 +417,7 @@
   .banner{background:var(--cream)}
   .banner-art{height:auto;min-height:0;aspect-ratio:16/8;max-height:620px;width:100%}
   .banner-art img{top:0;height:100%;object-position:50% 75%;filter:none;transform:none!important}
-  .banner-art::after{background:linear-gradient(to bottom,var(--cream) 0%,rgba(248,242,236,0) 10%)}
+  .banner-art::after{background:linear-gradient(to bottom,var(--cream) 0%,rgba(248,242,236,0) 12%,rgba(248,242,236,0) 82%,var(--cream) 100%)}
   .banner blockquote{margin:44px auto 0;padding:0 28px 30px}
   .banner + .gatherings{padding-top:90px}
   @media (max-width:700px){ .banner-art{aspect-ratio:4/3;height:auto;min-height:0} .banner blockquote{margin-top:30px} }
@@ -442,21 +442,47 @@
   .offer-rows{max-width:1060px;margin:80px auto 0;display:grid;gap:100px}
   .offer-row{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
   .offer-row.flip .offer-art{order:2}
-  .offer-art{aspect-ratio:1/1;border-radius:28px;border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;
-    background:radial-gradient(circle at 50% 50%,rgba(238,206,203,.55),rgba(248,242,236,.2) 72%),var(--cream)}
-  .offer-row.flip .offer-art{background:radial-gradient(circle at 50% 50%,rgba(184,194,170,.45),rgba(248,242,236,.2) 72%),var(--cream)}
-  .offer-art .geo{width:62%;height:62%;color:var(--rose-deep);opacity:.75;animation:spin 120s linear infinite}
+  .offer-art{aspect-ratio:1/1;border-radius:28px;display:grid;place-items:center;overflow:hidden;
+    background:radial-gradient(circle at 50% 50%,#E6EADF,#D3DAC8 78%)}
+  .offer-row.flip .offer-art{background:radial-gradient(circle at 50% 50%,#F7E7E3,#EDCFC9 78%)}
+  .offer-art .geo{width:62%;height:62%;color:var(--rose-deep);opacity:.9;animation:spin 120s linear infinite}
   .offer-row.flip .offer-art .geo{color:var(--sage-deep);animation-direction:reverse}
   .offer-art .geo svg{width:100%;height:100%}
   .offer-copy h3{font-size:clamp(32px,3.4vw,42px);margin-bottom:16px}
-  .offer-copy > p{color:var(--muted);font-size:17.5px;line-height:1.8;margin-bottom:26px}
-  .offer-copy details.offer{background:none;border-radius:0;margin:0;overflow:visible}
-  .offer-copy details.offer summary{display:inline-flex;padding:10px 20px;border:1px solid var(--sage-deep);border-radius:999px;font-family:var(--sans);font-size:14px;letter-spacing:.04em;color:var(--sage-deep);gap:10px;transition:background .2s,color .2s}
-  .offer-copy details.offer summary:hover{background:var(--sage-deep);color:var(--paper)}
-  .offer-copy details.offer summary::after{margin-left:0;color:inherit;font-size:16px}
-  .offer-copy details.offer .offer-b{padding:26px 0 0}
+  .offer-copy > p{color:var(--muted);font-size:17.5px;line-height:1.8;margin-bottom:28px}
+  .more-btn{font-size:14px;padding:11px 24px}
+  strong{font-weight:600;color:var(--ink)}
+  /* the pop-up card */
+  .offer-modal{border:0;padding:0;margin:auto;width:min(980px,calc(100vw - 40px));max-height:calc(100vh - 48px);border-radius:28px;background:var(--paper);color:var(--ink);
+    display:none;grid-template-columns:38% 1fr;overflow:hidden;box-shadow:0 30px 80px rgba(60,40,35,.18);opacity:0;transform:translateY(14px) scale(.985);transition:opacity .26s ease,transform .26s ease}
+  .offer-modal[open]{display:grid}
+  .offer-modal.show{opacity:1;transform:none}
+  .offer-modal::backdrop{background:rgba(52,40,36,0);transition:background .26s ease}
+  .offer-modal.show::backdrop{background:rgba(52,40,36,.42)}
+  .om-art{display:grid;place-items:center;background:radial-gradient(circle at 50% 50%,#E6EADF,#D3DAC8 78%)}
+  .offer-modal.flip .om-art{background:radial-gradient(circle at 50% 50%,#F7E7E3,#EDCFC9 78%)}
+  .om-art .geo{width:70%;aspect-ratio:1/1;color:var(--rose-deep);opacity:.9;animation:spin 120s linear infinite}
+  .offer-modal.flip .om-art .geo{color:var(--sage-deep);animation-direction:reverse}
+  .om-art .geo svg{width:100%;height:100%}
+  .om-body{padding:56px 52px 48px;overflow-y:auto;max-height:calc(100vh - 48px);overscroll-behavior:contain}
+  .om-body h3{font-size:clamp(30px,3vw,40px);margin:0 0 22px}
+  .om-text p{color:var(--muted);font-size:16.5px;line-height:1.85;margin:0 0 20px}
+  .om-text h4{font-family:var(--serif);font-size:21px;font-weight:500;margin:30px 0 14px;color:var(--ink)}
+  .om-text .list{margin-bottom:8px}
+  .om-text .list span.li{display:block;position:relative;padding-left:22px;margin-bottom:10px}
+  .om-text .list span.li::before{content:"";position:absolute;left:2px;top:12px;width:5px;height:5px;border-radius:50%;background:var(--sage)}
+  .om-body .btn{margin-top:22px}
+  .om-close{position:absolute;top:16px;right:18px;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--paper);font-size:24px;line-height:1;color:var(--ink);cursor:pointer;z-index:2;transition:background .2s}
+  .om-close:hover{background:#ECD3CE}
+  @media (max-width:760px){
+    .offer-modal{grid-template-columns:1fr;width:calc(100vw - 24px);max-height:calc(100vh - 24px);overflow-y:auto;border-radius:22px}
+    .om-art{height:190px}.om-art .geo{width:150px}
+    .om-body{padding:30px 24px 32px;max-height:none;overflow:visible}
+  }
+  @media (prefers-reduced-motion:reduce){ .offer-modal,.offer-modal::backdrop{transition:none} .om-art .geo{animation:none} }
   @media (max-width:860px){ .offer-rows{gap:70px;margin-top:56px} .offer-row{grid-template-columns:1fr;gap:28px} .offer-row.flip .offer-art{order:0} .offer-art{max-width:340px;width:100%;margin:0 auto} }
   @media (prefers-reduced-motion:reduce){ .offer-art .geo{animation:none} }
+  html:has(.offer-modal[open]){overflow:hidden}
   /* breathing room */
   .blog-teaser .sub-lead{margin:0 auto 36px;max-width:34em}
   .blog-teaser h2{margin-bottom:22px!important}
@@ -508,7 +534,7 @@
       <li class="nl"><a href="../" data-edit="site-nav.home">home</a></li>
       <li class="nl"><a href="../thegatheringofwomen/" data-edit="site-nav.circles" class="on">women's circles</a></li>
       <li class="nl"><a href="../grief/" data-edit="site-nav.grief">grief gatherings</a></li>
-      <li class="nl"><a href="../#support" data-edit="site-nav.support">1-1 support</a></li>
+      <li class="nl"><a href="../#connect" data-edit="site-nav.support">1-1 support</a></li>
       <li class="nl"><a href="../blog/" data-edit="site-nav.blog">blog</a></li>
       <li class="nb"><a href="#gatherings" class="btn" data-edit="site-nav.button">upcoming gatherings</a></li>
       <li><button class="menu-btn" type="button" aria-label="menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></li>
@@ -686,11 +712,13 @@ window.PAGE = { events: "circles", group: "https://chat.whatsapp.com/KVHeXjIJzV0
 
 /* ---------- editable text (changed from the admin page) ---------- */
 const escHTML = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const richText = v => escHTML(v).replace(/\*([^*\n]+)\*/g, "<em>$1</em>").replace(/\n/g, "<br>");
+const richText = (v, bold) => escHTML(v).replace(/\*([^*\n]+)\*/g, bold ? "<strong>$1</strong>" : "<em>$1</em>").replace(/\n/g, "<br>");
+const isBody = el => !el.closest("h1,h2,h3,h4,h5,summary");
 const DEFAULT_TEXT = {};
 let CONTENT = {}, wordsSplit = false;
 document.querySelectorAll("[data-edit]").forEach(el => {
   DEFAULT_TEXT[el.dataset.edit] = el.textContent.trim();
+  if(!el.children.length && /\*[^*\n]+\*/.test(el.textContent)) el.innerHTML = richText(el.textContent.trim(), isBody(el));
   el.dataset.defaultHtml = el.innerHTML; el.dataset.shown = el.innerHTML;
 });
 const T = key => (key in CONTENT ? CONTENT[key] : DEFAULT_TEXT[key]);
@@ -735,7 +763,7 @@ function applyContent(c){
   });
   document.querySelectorAll("[data-edit]").forEach(el => {
     const k = el.dataset.edit;
-    const html = k in CONTENT ? richText(CONTENT[k]) : el.dataset.defaultHtml;
+    const html = k in CONTENT ? richText(CONTENT[k], isBody(el)) : el.dataset.defaultHtml;
     if(html === el.dataset.shown) return;
     el.innerHTML = html; el.dataset.shown = html;
     if(wordsSplit && el.classList.contains("split")) splitWords(el);

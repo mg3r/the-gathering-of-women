@@ -417,7 +417,7 @@
   .banner{background:var(--cream)}
   .banner-art{height:auto;min-height:0;aspect-ratio:16/8;max-height:620px;width:100%}
   .banner-art img{top:0;height:100%;object-position:50% 75%;filter:none;transform:none!important}
-  .banner-art::after{background:linear-gradient(to bottom,var(--cream) 0%,rgba(248,242,236,0) 10%)}
+  .banner-art::after{background:linear-gradient(to bottom,var(--cream) 0%,rgba(248,242,236,0) 12%,rgba(248,242,236,0) 82%,var(--cream) 100%)}
   .banner blockquote{margin:44px auto 0;padding:0 28px 30px}
   .banner + .gatherings{padding-top:90px}
   @media (max-width:700px){ .banner-art{aspect-ratio:4/3;height:auto;min-height:0} .banner blockquote{margin-top:30px} }
@@ -442,21 +442,47 @@
   .offer-rows{max-width:1060px;margin:80px auto 0;display:grid;gap:100px}
   .offer-row{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
   .offer-row.flip .offer-art{order:2}
-  .offer-art{aspect-ratio:1/1;border-radius:28px;border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;
-    background:radial-gradient(circle at 50% 50%,rgba(238,206,203,.55),rgba(248,242,236,.2) 72%),var(--cream)}
-  .offer-row.flip .offer-art{background:radial-gradient(circle at 50% 50%,rgba(184,194,170,.45),rgba(248,242,236,.2) 72%),var(--cream)}
-  .offer-art .geo{width:62%;height:62%;color:var(--rose-deep);opacity:.75;animation:spin 120s linear infinite}
+  .offer-art{aspect-ratio:1/1;border-radius:28px;display:grid;place-items:center;overflow:hidden;
+    background:radial-gradient(circle at 50% 50%,#E6EADF,#D3DAC8 78%)}
+  .offer-row.flip .offer-art{background:radial-gradient(circle at 50% 50%,#F7E7E3,#EDCFC9 78%)}
+  .offer-art .geo{width:62%;height:62%;color:var(--rose-deep);opacity:.9;animation:spin 120s linear infinite}
   .offer-row.flip .offer-art .geo{color:var(--sage-deep);animation-direction:reverse}
   .offer-art .geo svg{width:100%;height:100%}
   .offer-copy h3{font-size:clamp(32px,3.4vw,42px);margin-bottom:16px}
-  .offer-copy > p{color:var(--muted);font-size:17.5px;line-height:1.8;margin-bottom:26px}
-  .offer-copy details.offer{background:none;border-radius:0;margin:0;overflow:visible}
-  .offer-copy details.offer summary{display:inline-flex;padding:10px 20px;border:1px solid var(--sage-deep);border-radius:999px;font-family:var(--sans);font-size:14px;letter-spacing:.04em;color:var(--sage-deep);gap:10px;transition:background .2s,color .2s}
-  .offer-copy details.offer summary:hover{background:var(--sage-deep);color:var(--paper)}
-  .offer-copy details.offer summary::after{margin-left:0;color:inherit;font-size:16px}
-  .offer-copy details.offer .offer-b{padding:26px 0 0}
+  .offer-copy > p{color:var(--muted);font-size:17.5px;line-height:1.8;margin-bottom:28px}
+  .more-btn{font-size:14px;padding:11px 24px}
+  strong{font-weight:600;color:var(--ink)}
+  /* the pop-up card */
+  .offer-modal{border:0;padding:0;margin:auto;width:min(980px,calc(100vw - 40px));max-height:calc(100vh - 48px);border-radius:28px;background:var(--paper);color:var(--ink);
+    display:none;grid-template-columns:38% 1fr;overflow:hidden;box-shadow:0 30px 80px rgba(60,40,35,.18);opacity:0;transform:translateY(14px) scale(.985);transition:opacity .26s ease,transform .26s ease}
+  .offer-modal[open]{display:grid}
+  .offer-modal.show{opacity:1;transform:none}
+  .offer-modal::backdrop{background:rgba(52,40,36,0);transition:background .26s ease}
+  .offer-modal.show::backdrop{background:rgba(52,40,36,.42)}
+  .om-art{display:grid;place-items:center;background:radial-gradient(circle at 50% 50%,#E6EADF,#D3DAC8 78%)}
+  .offer-modal.flip .om-art{background:radial-gradient(circle at 50% 50%,#F7E7E3,#EDCFC9 78%)}
+  .om-art .geo{width:70%;aspect-ratio:1/1;color:var(--rose-deep);opacity:.9;animation:spin 120s linear infinite}
+  .offer-modal.flip .om-art .geo{color:var(--sage-deep);animation-direction:reverse}
+  .om-art .geo svg{width:100%;height:100%}
+  .om-body{padding:56px 52px 48px;overflow-y:auto;max-height:calc(100vh - 48px);overscroll-behavior:contain}
+  .om-body h3{font-size:clamp(30px,3vw,40px);margin:0 0 22px}
+  .om-text p{color:var(--muted);font-size:16.5px;line-height:1.85;margin:0 0 20px}
+  .om-text h4{font-family:var(--serif);font-size:21px;font-weight:500;margin:30px 0 14px;color:var(--ink)}
+  .om-text .list{margin-bottom:8px}
+  .om-text .list span.li{display:block;position:relative;padding-left:22px;margin-bottom:10px}
+  .om-text .list span.li::before{content:"";position:absolute;left:2px;top:12px;width:5px;height:5px;border-radius:50%;background:var(--sage)}
+  .om-body .btn{margin-top:22px}
+  .om-close{position:absolute;top:16px;right:18px;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--paper);font-size:24px;line-height:1;color:var(--ink);cursor:pointer;z-index:2;transition:background .2s}
+  .om-close:hover{background:#ECD3CE}
+  @media (max-width:760px){
+    .offer-modal{grid-template-columns:1fr;width:calc(100vw - 24px);max-height:calc(100vh - 24px);overflow-y:auto;border-radius:22px}
+    .om-art{height:190px}.om-art .geo{width:150px}
+    .om-body{padding:30px 24px 32px;max-height:none;overflow:visible}
+  }
+  @media (prefers-reduced-motion:reduce){ .offer-modal,.offer-modal::backdrop{transition:none} .om-art .geo{animation:none} }
   @media (max-width:860px){ .offer-rows{gap:70px;margin-top:56px} .offer-row{grid-template-columns:1fr;gap:28px} .offer-row.flip .offer-art{order:0} .offer-art{max-width:340px;width:100%;margin:0 auto} }
   @media (prefers-reduced-motion:reduce){ .offer-art .geo{animation:none} }
+  html:has(.offer-modal[open]){overflow:hidden}
   /* breathing room */
   .blog-teaser .sub-lead{margin:0 auto 36px;max-width:34em}
   .blog-teaser h2{margin-bottom:22px!important}
@@ -508,7 +534,7 @@
       <li class="nl"><a href="./" data-edit="site-nav.home" class="on">home</a></li>
       <li class="nl"><a href="thegatheringofwomen/" data-edit="site-nav.circles">women's circles</a></li>
       <li class="nl"><a href="grief/" data-edit="site-nav.grief">grief gatherings</a></li>
-      <li class="nl"><a href="./#support" data-edit="site-nav.support">1-1 support</a></li>
+      <li class="nl"><a href="./#connect" data-edit="site-nav.support">1-1 support</a></li>
       <li class="nl"><a href="blog/" data-edit="site-nav.blog">blog</a></li>
       <li class="nb"><a href="#gatherings" class="btn" data-edit="site-nav.button">upcoming gatherings</a></li>
       <li><button class="menu-btn" type="button" aria-label="menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></li>
@@ -527,7 +553,7 @@
       <p class="lead reveal d2" data-edit="home-hero.intro">gentle, grounded support for feeling safe in your body, trusting your own wisdom, and coming home to yourself, through 1-1 sessions, women's circles, and grief gatherings.</p>
       <div class="reveal d3">
         <a href="#gatherings" class="btn" data-edit="home-hero.button">upcoming gatherings</a>
-        <a href="#support" class="btn ghost" data-edit="home-hero.button2">1-1 support</a>
+        <a href="#connect" class="btn ghost" data-edit="home-hero.button2">1-1 support</a>
       </div>
     </div>
     <div class="photo arch reveal d2"><img data-img="home-hero" data-img-label="home · top of the page" src="img/ovi-portrait.jpg" alt="ovi with her eyes closed, a hand on her heart" fetchpriority="high" style="object-position:50% 35%"></div>
@@ -629,48 +655,43 @@
       <p class="sub-lead" data-edit="home-offer.intro">my work is rooted in helping you develop a grounded sense of safety and belonging within yourself. i offer a blend of somatic practices and intimacy coaching tailored to support your unique journey of healing and self-growth.</p>
     </div>
     <div class="offer-rows">
-      <div class="offer-row reveal">
+      <div class="offer-row reveal" id="craniosacral">
         <div class="offer-art"><div class="geo" data-geo="seed"></div></div>
         <div class="offer-copy">
           <h3 data-edit="home-offer.p1-title">craniosacral therapy</h3>
           <p data-edit="home-offer.p1-text">a gentle, hands-on practice that helps your nervous system settle and invites safety, ease, and presence back into your body.</p>
-      <details class="offer" id="craniosacral">
-        <summary><span class="more-label">learn more</span></summary>
-        <div class="offer-b">
+      <button class="btn ghost more-btn" type="button" data-more="craniosacral">learn more</button>
+        <div class="offer-b" hidden>
           <p data-edit="home-detail.cs-text">craniosacral therapy is a gentle, hands-on practice that supports nervous system regulation and healing by attuning to the body's natural rhythms. rooted in the wisdom of the body, it helps release tension, stress, and trauma, supporting the integration of physical, emotional, and neurological patterns. this subtle yet powerful work restores coherence, inviting a deeper sense of safety, presence, and ease within your body. each session creates space for your system to settle, allowing you to access the innate intelligence and resilience already within you.</p>
           <h4 data-edit="home-detail.foryou">this support is for you if…</h4>
           <p class="list" data-edit="home-detail.cs-list">you feel stuck in stress, depletion, tension, or overwhelm.
 you long for more safety and ease in your body.
 you want gentle support to release trauma and restore balance.</p>
         </div>
-      </details>
         </div>
       </div>
-      <div class="offer-row reveal flip">
+      <div class="offer-row reveal flip" id="intimacy">
         <div class="offer-art"><div class="geo" data-geo="flower"></div></div>
         <div class="offer-copy">
           <h3 data-edit="home-offer.p2-title">intimacy coaching</h3>
           <p data-edit="home-offer.p2-text">unwind old patterns, rebuild self-trust, and connect more fully with yourself, your body, and your partner, virtually or in person.</p>
-      <details class="offer" id="intimacy">
-        <summary><span class="more-label">learn more</span></summary>
-        <div class="offer-b">
+      <button class="btn ghost more-btn" type="button" data-more="intimacy">learn more</button>
+        <div class="offer-b" hidden>
           <p data-edit="home-detail.ic-text">intimacy coaching is about transforming the way you connect, with yourself and with others. together, we explore patterns shaped by past experiences, including how trauma can live in the nervous system and affect your relationships. through somatic practices and compassionate guidance, you'll begin to unwind old dynamics, build self-trust, and create more authentic, healthy relationships. this work supports you in reclaiming your voice, setting clearer boundaries, and cultivating intimacy that feels nourishing and real.</p>
           <h4 data-edit="home-detail.foryou2">this support is for you if…</h4>
           <p class="list" data-edit="home-detail.ic-list">you notice repeating patterns in relationships that are no longer serving you or your relationship.
 you want to build trust, boundaries, and self-integrity.
 you're ready for relationships that feel more authentic and nourishing.</p>
         </div>
-      </details>
         </div>
       </div>
-      <div class="offer-row reveal">
+      <div class="offer-row reveal" id="doula">
         <div class="offer-art"><div class="geo" data-geo="yantra"></div></div>
         <div class="offer-copy">
           <h3 data-edit="home-offer.p3-title">birth doula</h3>
           <p data-edit="home-offer.p3-text">support before, during, and after birth, fostering safety, connection, and empowerment in ways that also deepen intimacy.</p>
-      <details class="offer" id="doula">
-        <summary><span class="more-label">learn more</span></summary>
-        <div class="offer-b">
+      <button class="btn ghost more-btn" type="button" data-more="doula">learn more</button>
+        <div class="offer-b" hidden>
           <p data-edit="home-detail.bd-text">as a doula, i walk alongside families during one of life's most powerful thresholds: the journey of birth. my role is to offer steady, compassionate support before, during, and after birth so that both parents and baby feel deeply seen, cared for, and connected. unlike medical providers, a doula's focus is not clinical. it is emotional, physical, and spiritual. i create a supportive container where families can feel safe, empowered, and resourced as they cross this threshold together.</p>
           <p data-edit="home-detail.bd-approach">*before birth:* preparing couples for the birth portal through grounding practices, intimacy coaching, and tools for nervous system regulation.
 *during birth:* providing calm, steady presence and comfort measures for the birthing parent, while guiding and encouraging the partner to show up fully.
@@ -680,17 +701,15 @@ you're ready for relationships that feel more authentic and nourishing.</p>
 you'd like your partner to feel confident, empowered and engaged.
 you want to welcome your baby with attunement, presence, and care.</p>
         </div>
-      </details>
         </div>
       </div>
-      <div class="offer-row reveal flip">
+      <div class="offer-row reveal flip" id="crystals">
         <div class="offer-art"><div class="geo" data-geo="metatron"></div></div>
         <div class="offer-copy">
           <h3 data-edit="home-offer.p4-title">crystal healing</h3>
           <p data-edit="home-offer.p4-text">working with the natural vibrations of crystals to clear energy, restore balance, and support vitality in body and spirit.</p>
-      <details class="offer" id="crystals">
-        <summary><span class="more-label">learn more</span></summary>
-        <div class="offer-b">
+      <button class="btn ghost more-btn" type="button" data-more="crystals">learn more</button>
+        <div class="offer-b" hidden>
           <p data-edit="home-detail.ch-text">crystal healing is a restorative practice that works with the natural coherence of crystals to facilitate balance, harmony, and vitality within your body and energy field. when placed on or around the body, their steady vibrations gently invite your own system back into alignment. through intention, breath, and presence, crystals can help clear stagnant energy, amplify vitality, and reconnect you with your innate wholeness.</p>
           <p data-edit="home-detail.ch-crystals">*clear quartz:* illumination, clarity, and amplification
 *rose quartz:* compassion, heart opening, and emotional healing
@@ -703,7 +722,6 @@ you want to welcome your baby with attunement, presence, and care.</p>
 you want grounding, clarity, and renewed vitality throughout your body.
 you feel called to the beauty and healing of crystal medicine.</p>
         </div>
-      </details>
         </div>
       </div>
     </div>
@@ -724,7 +742,7 @@ you feel called to the beauty and healing of crystal medicine.</p>
   </div>
 </section>
 
-<section class="about request-sec">
+<section class="about request-sec" id="connect">
   <div class="wrap">
     <form class="signup reveal" id="request" novalidate>
       <div id="requestBody">
@@ -843,11 +861,13 @@ window.PAGE = { events: "all", group: "https://chat.whatsapp.com/KVHeXjIJzV0EMe8
 
 /* ---------- editable text (changed from the admin page) ---------- */
 const escHTML = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const richText = v => escHTML(v).replace(/\*([^*\n]+)\*/g, "<em>$1</em>").replace(/\n/g, "<br>");
+const richText = (v, bold) => escHTML(v).replace(/\*([^*\n]+)\*/g, bold ? "<strong>$1</strong>" : "<em>$1</em>").replace(/\n/g, "<br>");
+const isBody = el => !el.closest("h1,h2,h3,h4,h5,summary");
 const DEFAULT_TEXT = {};
 let CONTENT = {}, wordsSplit = false;
 document.querySelectorAll("[data-edit]").forEach(el => {
   DEFAULT_TEXT[el.dataset.edit] = el.textContent.trim();
+  if(!el.children.length && /\*[^*\n]+\*/.test(el.textContent)) el.innerHTML = richText(el.textContent.trim(), isBody(el));
   el.dataset.defaultHtml = el.innerHTML; el.dataset.shown = el.innerHTML;
 });
 const T = key => (key in CONTENT ? CONTENT[key] : DEFAULT_TEXT[key]);
@@ -892,7 +912,7 @@ function applyContent(c){
   });
   document.querySelectorAll("[data-edit]").forEach(el => {
     const k = el.dataset.edit;
-    const html = k in CONTENT ? richText(CONTENT[k]) : el.dataset.defaultHtml;
+    const html = k in CONTENT ? richText(CONTENT[k], isBody(el)) : el.dataset.defaultHtml;
     if(html === el.dataset.shown) return;
     el.innerHTML = html; el.dataset.shown = html;
     if(wordsSplit && el.classList.contains("split")) splitWords(el);
@@ -1342,6 +1362,42 @@ bindHover();
 
 /* old links to #events still land on the gatherings */
 if(location.hash === "#events") location.replace("#gatherings");
+
+/* ---------- 1-1 support: "learn more" opens a calm pop-up card ---------- */
+(function(){
+  const dlg = document.createElement("dialog");
+  dlg.className = "offer-modal"; dlg.setAttribute("aria-labelledby", "offerModalTitle");
+  dlg.innerHTML = `<button class="om-close" type="button" aria-label="close">&times;</button>
+    <div class="om-art"></div>
+    <div class="om-body"><h3 id="offerModalTitle"></h3><div class="om-text"></div>
+    <a class="btn" href="#connect" data-close>request a connection call</a></div>`;
+  document.body.append(dlg);
+  let closing = 0;
+  const close = () => {
+    if(!dlg.open || closing) return;
+    dlg.classList.remove("show");
+    closing = setTimeout(() => { dlg.close(); closing = 0; }, 260);
+  };
+  const open = row => {
+    clearTimeout(closing); closing = 0;
+    dlg.classList.toggle("flip", row.classList.contains("flip"));
+    const g = row.querySelector("[data-geo]").dataset.geo;
+    dlg.querySelector(".om-art").innerHTML = `<div class="geo">${typeof Geo !== "undefined" && Geo[g] ? Geo[g]() : ""}</div>`;
+    dlg.querySelector("h3").innerHTML = row.querySelector(".offer-copy h3").innerHTML;
+    dlg.querySelector(".om-text").innerHTML = row.querySelector(".offer-b").innerHTML;
+    dlg.querySelector(".om-text").querySelectorAll("[id]").forEach(e => e.removeAttribute("id"));
+    if(!dlg.open) dlg.showModal();
+    dlg.scrollTop = 0; dlg.querySelector(".om-body").scrollTop = 0;
+    requestAnimationFrame(() => dlg.classList.add("show"));
+  };
+  document.addEventListener("click", e => {
+    const b = e.target.closest(".more-btn"); if(b) return open(b.closest(".offer-row"));
+  });
+  dlg.addEventListener("click", e => {
+    if(e.target === dlg || e.target.closest(".om-close,[data-close]")) close();
+  });
+  dlg.addEventListener("cancel", e => { e.preventDefault(); close(); });
+})();
 
 </script>
 </body>
