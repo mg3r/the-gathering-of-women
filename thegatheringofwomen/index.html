@@ -367,6 +367,16 @@
   footer .brand{font-size:28px}
   @media (max-width:880px){ nav .brand{font-size:17px} }
   @media (max-width:400px){ nav .brand{font-size:15px} }
+  /* circles + grief: the quote sits on the picture, with a soft shade behind it so it reads clearly */
+  .banner.on-image{display:grid}
+  .banner.on-image > .banner-art,.banner.on-image > blockquote{grid-area:1/1}
+  .banner.on-image > blockquote{align-self:center;justify-self:center;margin:0;width:min(860px,88%);padding:40px 44px;color:#fff;position:relative;z-index:2}
+  .banner.on-image > blockquote::before{content:"";position:absolute;inset:-30% -16%;z-index:-1;pointer-events:none;
+    background:radial-gradient(ellipse at center,rgba(34,23,21,.78) 0%,rgba(34,23,21,.62) 38%,rgba(34,23,21,.28) 60%,rgba(34,23,21,0) 76%)}
+  .banner.on-image blockquote p{color:#fff;font-weight:500;text-shadow:0 1px 3px rgba(20,12,10,.7),0 0 26px rgba(20,12,10,.55)}
+  .banner.on-image cite{color:#fff;opacity:1;font-size:13px;font-weight:600;text-shadow:0 1px 3px rgba(20,12,10,.8),0 0 14px rgba(20,12,10,.6)}
+  .banner.on-image .banner-art img{object-position:50% 55%}
+  @media (max-width:700px){ .banner.on-image .banner-art{aspect-ratio:auto;height:440px} .banner.on-image > blockquote{width:94%;padding:28px 18px} .banner.on-image blockquote p{font-size:25px} }
   /* grief: the painting at the top */
   .hero-art .wrap{display:block}
   .hero-art .center .lead{margin:0 auto 34px}
@@ -742,7 +752,7 @@
   </div>
 </section>
 
-<section class="banner" aria-label="a quote from ovi">
+<section class="banner on-image" aria-label="a quote from ovi">
   <div class="banner-art">
     <img data-img="banner" data-img-label="quote section" src="../img/circle.jpg" alt="an illustration of women gathered in a circle by the fireplace, sharing tea by candlelight" loading="lazy">
     <div class="tint"></div><div class="glow"></div>
