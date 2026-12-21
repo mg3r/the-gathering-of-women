@@ -577,7 +577,8 @@
   .motion .offer-row:nth-child(3) .offer-art,.motion .offer-row:nth-child(3) .offer-copy{transition-delay:.24s}
   .motion .offer-row:nth-child(4) .offer-art,.motion .offer-row:nth-child(4) .offer-copy{transition-delay:.36s}
   .offer-art{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
-  .offer-row:hover .offer-art{transform:translateY(-4px)}
+  .motion .offer-row.go .offer-art,.motion .offer-row.flip.go .offer-art,.offer-row .offer-art{transform:none}
+  .motion .offer-row.go:hover .offer-art,.motion .offer-row.flip.go:hover .offer-art,.offer-row:hover .offer-art{transform:translateY(-4px)}
   @media (max-width:1000px){ .offer-rows{grid-template-columns:1fr 1fr;gap:40px 24px} }
   @media (max-width:860px){ .offer-art{max-width:none} }
   @media (max-width:520px){ .offer-rows{grid-template-columns:1fr 1fr;gap:40px 16px;margin-top:44px} .offer-row,.offer-row.flip{gap:14px} .offer-art{max-width:none;width:100%;margin:0;border-radius:20px} .offer-copy h3{font-size:21px;margin-bottom:6px} .offer-copy > p{font-size:13.5px;line-height:1.6;margin-bottom:14px} .more-btn{font-size:12.5px;padding:8px 16px} }
