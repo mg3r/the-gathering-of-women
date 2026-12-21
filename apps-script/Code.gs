@@ -84,10 +84,28 @@ function doGet(e) {
   const img = e && e.parameter && e.parameter.img;
   if (img) return json_(readImage_(String(img)));
   try { autoTabs_(); } catch (err) { console.error('tabs', err); }
-  return json_({ ok: true, gatherings: listGatherings_(), content: readContent_(), posts: listPosts_(false) });
+  // the public page data is kept ready for a minute so visitors don't wait for the sheet to be read each time;
+  // any sign-up or back-office change clears it (see doPost)
+  const cache = CacheService.getScriptCache();
+  const hit = cache.get(SITE_CACHE_KEY);
+  if (hit) return ContentService.createTextOutput(hit).setMimeType(ContentService.MimeType.JSON);
+  const out = JSON.stringify({ ok: true, gatherings: listGatherings_(), content: readContent_(), posts: listPosts_(false) });
+  if (out.length < 90000) try { cache.put(SITE_CACHE_KEY, out, 60); } catch (err) { console.error('cache', err); }
+  return ContentService.createTextOutput(out).setMimeType(ContentService.MimeType.JSON);
 }
 
+const SITE_CACHE_KEY = 'site:v1';
+
 function doPost(e) {
+  const out = handlePost_(e);
+  try {
+    const action = JSON.parse(e.postData.contents).action;
+    if (action !== 'login' && action !== 'request' && action !== 'unsubscribe') CacheService.getScriptCache().remove(SITE_CACHE_KEY);
+  } catch (err) {}
+  return out;
+}
+
+function handlePost_(e) {
   let d;
   try { d = JSON.parse(e.postData.contents); }
   catch (err) { return fail_('something went wrong. please try again.'); }
