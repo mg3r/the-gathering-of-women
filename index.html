@@ -614,6 +614,8 @@
   .collage .c2{width:52%;height:64%;top:18%}
   .collage .c3{width:44%;height:38%;left:8%}
   @media (max-width:880px){ .ovi .wrap:has(.collage){grid-template-columns:1fr;gap:64px} .ovi .photos.collage{max-width:520px} }
+  /* tighter gap between the 1-1 tiles and credentials */
+  section:has(.offer-rows){padding-bottom:40px} section:has(.offer-rows) + .creds{padding-top:56px}
   /* grief: the painting at the top */
   .hero-art .wrap{display:block}
   .hero-art .center .lead{margin:0 auto 34px}
