@@ -18,7 +18,7 @@ const SETTINGS = {
   whatsappUrl: 'https://chat.whatsapp.com/KVHeXjIJzV0EMe85EEDFXt?mode=gi_t',
   griefWhatsappUrl: 'https://chat.whatsapp.com/Eajrune25CSG8UwdN19FcL',
   // where the website lives; used for newsletter unsubscribe links
-  siteUrl: 'https://mg3r.github.io/the-gathering-of-women/',
+  siteUrl: 'https://somahome.space/',
   defaultCapacity: 7,
   sendConfirmationEmails: true,
 };
@@ -225,6 +225,8 @@ const ADMIN_ACTIONS = {
   deletePost: deletePost_,
   newsletterInfo: d => json_({ ok: true, ...newsletterInfo_() }),
   sendNewsletter: sendNewsletter_,
+  previewInfo: previewInfo_,
+  savePreviewImage: savePreviewImage_,
 };
 
 function adminData_() {
@@ -319,6 +321,47 @@ function photosSheet_() {
   let sh = ss.getSheetByName(PHOTOS_SHEET);
   if (!sh) { sh = ss.insertSheet(PHOTOS_SHEET); sh.hideSheet(); }
   return sh;
+}
+
+/* ------------------------------------------------------------------ */
+/* link previews: the picture shown when someone shares a link to the  */
+/* site. each page points at one public file in ovi's google drive;    */
+/* uploading in the back office replaces that file's picture in place. */
+/* ------------------------------------------------------------------ */
+const OG_PAGES = { home: 'ovi-portrait.jpg', circles: 'candle.jpg', grief: 'flower-altar.jpg', blog: 'ovi-shore-prayer.jpg' };
+function ogFiles_() { return JSON.parse(PropertiesService.getScriptProperties().getProperty('og:files') || '{}'); }
+function ogUrl_(id) { return 'https://lh3.googleusercontent.com/d/' + id; }
+
+// run once from the editor: makes the four public preview files from the site's current pictures
+function setupPreviewImages() {
+  const files = ogFiles_();
+  Object.keys(OG_PAGES).forEach(p => {
+    if (files[p]) return;
+    const blob = UrlFetchApp.fetch('https://somahome.space/img/og/' + OG_PAGES[p]).getBlob().setName('link preview - ' + p + '.jpg');
+    const f = DriveApp.createFile(blob);
+    f.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+    files[p] = f.getId();
+  });
+  PropertiesService.getScriptProperties().setProperty('og:files', JSON.stringify(files));
+  Logger.log(JSON.stringify(files));
+}
+
+function previewInfo_() {
+  const f = ogFiles_();
+  return json_({ ok: true, pages: Object.keys(OG_PAGES).map(p => ({ page: p, url: f[p] ? ogUrl_(f[p]) : '' })) });
+}
+
+function savePreviewImage_(d) {
+  const page = String(d.page || '');
+  if (!OG_PAGES[page]) return fail_('unexpected page.');
+  const data = String(d.data || '').replace(/[^A-Za-z0-9+/=]/g, '');
+  if (!data) return fail_('that photo could not be read.');
+  if (data.length > 2400000) return fail_('that photo is too large. please try a smaller one.');
+  const id = ogFiles_()[page];
+  if (!id) return fail_('link previews are not set up yet.');
+  const blob = Utilities.newBlob(Utilities.base64Decode(data), 'image/jpeg', 'link preview - ' + page + '.jpg');
+  Drive.Files.update({}, id, blob);
+  return json_({ ok: true, url: ogUrl_(id) });
 }
 
 function uploadImage_(d) {
@@ -426,7 +469,7 @@ function request1on1_(d) {
       `email: ${email}`, `phone: ${phone || '—'}`, '', message || '(no message)', '',
       'reply to this email to answer them directly. all requests are in the back office → 1-1 requests.',
     ];
-    MailApp.sendEmail({ to: SETTINGS.hostEmail, subject: `new 1-1 request · ${first} ${last}`.trim(), body: lines.join('\n'), replyTo: email, name: 'soma home website' });
+    MailApp.sendEmail({ to: SETTINGS.hostEmail, subject: `new 1-1 request · ${first} ${last}`.trim(), body: lines.join('\n'), replyTo: email, name: 'somahome website' });
   } catch (err) { console.error('request email', err); }
   return json_({ ok: true });
 }
@@ -589,8 +632,8 @@ function newsletterInfo_() {
 
 function newsletterHtml_(subject, body, unsubUrl) {
   const paras = String(body).replace(/\r/g, '').split(/\n\s*\n/).map(p => p.trim()).filter(Boolean);
-  const html = paras.map(p => esc_(p).replace(/\*([^*\n]+)\*/g, '<em>$1</em>')
-    .replace(/(https?:\/\/[^\s<]+[^\s<.,;:!?)])/g, '<a href="$1" style="color:#B4705A">$1</a>').replace(/\n/g, '<br>'));
+  const html = paras.map(p => esc_(p).replace(/\*([^*\n]+)\*/g, '<strong>$1</strong>')
+    .replace(/(https?:\/\/[^\s<]+[^\s<.,;:!?)])/g, '<a href="$1" style="color:#9A6B70">$1</a>').replace(/\n/g, '<br>'));
   return `<div style="background:#F8F2EC;padding:40px 20px;font-family:Helvetica,Arial,sans-serif">
       <div style="max-width:560px;margin:0 auto;background:#FCF8F4;border-radius:18px;padding:40px 36px;color:#5E4E48;font-size:15.5px;line-height:1.75">
         ${html.map(p => `<p style="margin:0 0 16px">${p}</p>`).join('')}
@@ -740,7 +783,7 @@ function sendEmail_(g, first, email, status) {
   const kind = status === 'confirmed' ? 'confirmed' : 'waitlist';
   const venmoUrl = /^https:\/\//.test(t('email.venmo-link')) ? t('email.venmo-link') : SETTINGS.venmoUrl;
   const venmoName = t('email.venmo-name');
-  const link = (href, label) => `<a href="${esc_(href)}" style="color:#B4705A">${esc_(label)}</a>`;
+  const link = (href, label) => `<a href="${esc_(href)}" style="color:#9A6B70">${esc_(label)}</a>`;
   const vars = {
     name: { text: first.toLowerCase(), html: esc_(first.toLowerCase()) },
     title: { text: g.title, html: `<span style="font-family:Georgia,serif;font-size:20px;color:#3B2C2A">${esc_(g.title)}</span>` },
@@ -757,7 +800,7 @@ function sendEmail_(g, first, email, status) {
   const htmlBody =
     `<div style="background:#F8F2EC;padding:40px 20px;font-family:Helvetica,Arial,sans-serif">
       <div style="max-width:520px;margin:0 auto;background:#FCF8F4;border-radius:18px;padding:40px 36px;color:#7D6A63;font-size:15px;line-height:1.75">
-        <div style="font-family:Georgia,serif;font-style:italic;font-size:22px;color:#3B2C2A;margin-bottom:24px">${grief ? 'grief gatherings' : SETTINGS.siteName}</div>
+        <div style="font-family:Georgia,serif;font-size:22px;color:#3B2C2A;margin-bottom:24px">${grief ? 'grief gatherings' : SETTINGS.siteName}</div>
         ${htmlParas.map(p => `<p style="margin:0 0 16px">${p}</p>`).join('')}
       </div>
     </div>`;

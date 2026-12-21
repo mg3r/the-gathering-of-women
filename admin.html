@@ -168,6 +168,8 @@
   .ph{background:var(--paper);border-radius:18px;overflow:hidden}
   .ph .img{aspect-ratio:4/3;background:var(--blush) center/cover no-repeat}
   .ph .b{padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+  .photos.og{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+  .photos.og .ph .img{aspect-ratio:1200/630}
   .ph .b strong{font-weight:600;font-size:13.5px}
   .ph .b .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
   .ph .b .state{font-size:12px;color:var(--rose-deep)}
@@ -339,6 +341,9 @@
       </div>
       <h3 class="sec">photos</h3>
       <div class="photos" id="photos"></div>
+      <h3 class="sec">link previews</h3>
+      <p class="intro">the picture that shows when someone shares a link to the site in whatsapp, messages, email or social media. wide photos work best; it's cropped to a 1200 × 630 rectangle. apps remember old previews, so a new one can take a few days to show up everywhere.</p>
+      <div class="photos og" id="ogPhotos"><div class="empty" style="grid-column:1/-1">loading…</div></div>
       <h3 class="sec">text</h3>
       <input class="field-in search" id="txtSearch" type="search" placeholder="search for a word or phrase…">
       <div id="groups"><div class="loading">loading the page text…</div></div>
@@ -930,7 +935,7 @@ async function initWebsite(){
     savedText = {}; savedImgs = {};
     Object.keys(content).forEach(k => { if(k.startsWith("img.")) savedImgs[k] = content[k]; });
     FIELDS.forEach(f => { if(f.key in content && content[f.key] !== f.def) savedText[f.key] = content[f.key]; });
-    buildPhotos(); buildText(); siteReady = true;
+    buildPhotos(); buildText(); buildPreviews(); siteReady = true;
   } catch(e){ console.error(e); $("#groups").innerHTML = `<div class="empty">couldn't load the page text. please refresh.</div>`; }
 }
 function buildPhotos(){
@@ -982,6 +987,45 @@ $("#photos").addEventListener("click", async ev => {
   if(!ev.target.matches("[data-reset]")) return;
   const key = ev.target.closest(".ph").dataset.key, next = { ...savedImgs }; delete next["img." + key];
   try { await saveAllContent(savedText, next); savedImgs = next; buildPhotos(); toast("original photo restored"); } catch(e){ toast(e.message, true); }
+});
+/* link previews: one wide picture per page, stored as a public file in ovi's drive */
+const OG_LABELS = { home:"home page", circles:"women's circles", grief:"grief gatherings", blog:"blog" };
+async function buildPreviews(){
+  const box = $("#ogPhotos");
+  try {
+    const { pages } = await call("previewInfo");
+    if(!pages.some(p => p.url)){ box.innerHTML = `<div class="empty" style="grid-column:1/-1">link previews aren't switched on yet.</div>`; return; }
+    box.innerHTML = pages.map(p => `<div class="ph" data-page="${esc(p.page)}"><div class="img" style="background-image:url('${esc(p.url)}=w800?t=${Date.now()}')"></div>
+      <div class="b"><strong>${esc(OG_LABELS[p.page] || p.page)}</strong>
+        <div class="row"><label class="btn small" style="cursor:pointer">replace<input type="file" accept="image/jpeg,image/png,image/webp" hidden></label><span class="state"></span></div></div></div>`).join("");
+  } catch(e){ box.innerHTML = `<div class="empty" style="grid-column:1/-1">couldn't load the link previews. please refresh.</div>`; }
+}
+// crop to 1200 × 630 from the middle of the photo
+function cropWide(file){
+  return new Promise((res, rej) => {
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => {
+      const W = 1200, H = 630, s = Math.max(W / img.width, H / img.height);
+      const c = document.createElement("canvas"); c.width = W; c.height = H;
+      const w = img.width * s, h = img.height * s;
+      c.getContext("2d").drawImage(img, (W - w) / 2, (H - h) / 2, w, h); URL.revokeObjectURL(url);
+      res(c.toDataURL("image/jpeg", .86).split(",")[1]);
+    };
+    img.onerror = () => rej(new Error("couldn't read that photo."));
+    img.src = url;
+  });
+}
+$("#ogPhotos").addEventListener("change", async ev => {
+  const input = ev.target; if(input.type !== "file" || !input.files[0]) return;
+  const card = input.closest(".ph"), state = card.querySelector(".state");
+  state.textContent = "uploading…";
+  try {
+    const data = await cropWide(input.files[0]);
+    await call("savePreviewImage", { page: card.dataset.page, data });
+    card.querySelector(".img").style.backgroundImage = `url('data:image/jpeg;base64,${data}')`;
+    state.textContent = ""; toast("link preview updated 🤍");
+  } catch(e){ state.textContent = ""; toast(e.message, true); }
+  input.value = "";
 });
 function label(key){ return key.split(".").slice(1).join(" ").replace(/-/g, " ").replace(/(\D)(\d)/g, "$1 $2"); }
 function autosize(t){ t.style.height = "auto"; t.style.height = (t.scrollHeight + 2) + "px"; }
