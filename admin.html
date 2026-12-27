@@ -949,7 +949,7 @@ function groupOf(key){
 // keep these defaults identical to EMAIL_DEFAULTS in apps-script/Code.gs
 const EMAIL_FIELDS = [
   { key:"email.confirmed-subject", label:"“you're in” email · subject", def:"you're in 🤍 {title}, {date}" },
-  { key:"email.confirmed-body", label:"“you're in” email · message", def:["dear {name},","thank you for signing up. i'm so glad you're coming.","{title}\n{date}, {time}\nmy home","i'll text you the address before we gather. bring cozy clothes, a journal, and a blanket. tea and snacks will be waiting for you.","the circle is offered by donation, $11 – 33 suggested, and no one is turned away. you can give in person or via venmo at {venmo}.","if your plans change, reply to this email or message me in the {whatsapp group} so someone on the waitlist can take your spot.","🤍 ovi"].join("\n\n") },
+  { key:"email.confirmed-body", label:"“you're in” email · message", def:["dear {name},","thank you for signing up. i'm so glad you're coming.","{title}\n{date}, {time}\nmy home","i'll text you the address before we gather. bring cozy clothes, a journal, and a blanket. tea and snacks will be waiting for you.","the circle is offered by donation, $18 – 36 suggested, and no one is turned away. you can give in person or via venmo at {venmo}.","if your plans change, reply to this email or message me in the {whatsapp group} so someone on the waitlist can take your spot.","🤍 ovi"].join("\n\n") },
   { key:"email.waitlist-subject", label:"waitlist email · subject", def:"you're on the waitlist · {date}" },
   { key:"email.waitlist-body", label:"waitlist email · message", def:["dear {name},","thank you for reaching out. the circle on {date} is full right now, so i've added you to the waitlist.","if a spot opens, i'll reach out right away. you're also welcome to sign up for another date, or join our {whatsapp group} to hear about new gatherings first.","🤍 ovi"].join("\n\n") },
   { key:"email.grief-confirmed-subject", label:"grief gatherings · “you're in” subject (blank = same as circles)", def:"" },
@@ -1021,7 +1021,12 @@ function shrink(file){
     img.src = url;
   });
 }
-async function saveAllContent(text, imgs){ await call("saveContent", { content: { ...text, ...imgs } }); }
+// sends only what changed, so a page left open can't put old text back
+async function saveChanges(prev, next){
+  const content = {}, remove = Object.keys(prev).filter(k => !(k in next));
+  Object.keys(next).forEach(k => { if(next[k] !== prev[k]) content[k] = next[k]; });
+  await call("saveContent", { patch: true, content, remove });
+}
 $("#photos").addEventListener("change", async ev => {
   const input = ev.target; if(input.type !== "file" || !input.files[0]) return;
   const card = input.closest(".ph"), key = card.dataset.key, state = card.querySelector(".state");
@@ -1031,13 +1036,13 @@ $("#photos").addEventListener("change", async ev => {
     const { ref } = await call("uploadImage", { key, mime:"image/jpeg", data });
     try { localStorage.setItem("photo:" + key, JSON.stringify({ ref, data: "data:image/jpeg;base64," + data })); } catch(e) {}
     const next = { ...savedImgs, ["img." + key]: ref };
-    await saveAllContent(savedText, next); savedImgs = next; buildPhotos(); toast("photo updated on the site 🤍");
+    await saveChanges(savedImgs, next); savedImgs = next; buildPhotos(); toast("photo updated on the site 🤍");
   } catch(e){ state.textContent = ""; toast(e.message, true); }
 });
 $("#photos").addEventListener("click", async ev => {
   if(!ev.target.matches("[data-reset]")) return;
   const key = ev.target.closest(".ph").dataset.key, next = { ...savedImgs }; delete next["img." + key];
-  try { await saveAllContent(savedText, next); savedImgs = next; buildPhotos(); toast("original photo restored"); } catch(e){ toast(e.message, true); }
+  try { await saveChanges(savedImgs, next); savedImgs = next; buildPhotos(); toast("original photo restored"); } catch(e){ toast(e.message, true); }
 });
 /* link previews: one wide picture per page, stored as a public file in ovi's drive */
 const OG_LABELS = { home:"home page", circles:"women's circles", grief:"grief gatherings", blog:"blog" };
@@ -1121,7 +1126,7 @@ function refreshText(){
 }
 $("#saveText").addEventListener("click", async () => {
   const b = $("#saveText"), text = currentText(); b.disabled = true; b.textContent = "saving…";
-  try { await saveAllContent(text, savedImgs); savedText = text; toast("saved 🤍 refresh the site to see it"); }
+  try { await saveChanges(savedText, text); savedText = text; toast("saved 🤍 refresh the site to see it"); }
   catch(e){ toast(e.message, true); }
   finally { b.textContent = "save text"; refreshText(); }
 });

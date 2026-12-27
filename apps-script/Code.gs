@@ -732,6 +732,7 @@ function sendNewsletter_(d) {
 /* the password lives in Project Settings → Script properties, under   */
 /* ADMIN_PASSWORD, so it is never in the public website code.          */
 /* ------------------------------------------------------------------ */
+// never edit the c: texts on google's script properties page: its one-line boxes remove every line break
 const CONTENT_PREFIX = 'c:';
 
 function readContent_() {
@@ -758,8 +759,12 @@ function checkAdmin_(password) {
 function saveContent_(d) {
   const denied = checkAdmin_(d.password);
   if (denied) return denied;
+  // only the fields that changed are sent. older copies of the back office sent everything, so a page
+  // left open could put old text back over newer text
+  if (!d.patch) return fail_('this page is out of date. please refresh it, then make your change again.');
   const content = d.content && typeof d.content === 'object' ? d.content : null;
   if (!content) return fail_('nothing to save.');
+  const remove = Array.isArray(d.remove) ? d.remove.map(String).filter(k => !(k in content)) : [];
   const keys = Object.keys(content);
   if (keys.length > 300) return fail_('too many fields.');
   const next = {};
@@ -773,7 +778,7 @@ function saveContent_(d) {
   if (!lock.tryLock(20000)) return fail_('busy, please try again.');
   try {
     const props = PropertiesService.getScriptProperties();
-    Object.keys(props.getProperties()).forEach(k => { if (k.indexOf(CONTENT_PREFIX) === 0 && !(k in next)) props.deleteProperty(k); });
+    remove.forEach(k => props.deleteProperty(CONTENT_PREFIX + k));
     if (Object.keys(next).length) props.setProperties(next);
   } finally {
     lock.releaseLock();
@@ -791,9 +796,9 @@ const EMAIL_DEFAULTS = {
   'email.confirmed-body': [
     'dear {name},',
     "thank you for signing up. i'm so glad you're coming.",
-    '{title}\n{date}, {time}\nmy home in charlottesville',
+    '{title}\n{date}, {time}\nmy home',
     "i'll text you the address before we gather. bring cozy clothes, a journal, and a blanket. tea and snacks will be waiting for you.",
-    'the circle is offered by donation, $11 – 33 suggested, and no one is turned away. you can give in person or via venmo at {venmo}.',
+    'the circle is offered by donation, $18 – 36 suggested, and no one is turned away. you can give in person or via venmo at {venmo}.',
     'if your plans change, reply to this email or message me in the {whatsapp group} so someone on the waitlist can take your spot.',
     '🤍 ovi',
   ].join('\n\n'),
@@ -831,7 +836,7 @@ function sendEmail_(g, first, email, status) {
     title: { text: g.title, html: `<span style="font-family:Georgia,serif;font-size:20px;color:#3B2C2A">${esc_(g.title)}</span>` },
     date: { text: prettyDate_(g.date), html: esc_(prettyDate_(g.date)) },
     time: { text: g.time, html: esc_(g.time) },
-    venmo: { text: `${venmoName} (${venmoUrl})`, html: `${link(venmoUrl, venmoName)} (${link(venmoUrl, venmoUrl)})` },
+    venmo: { text: `${venmoName} (${venmoUrl})`, html: link(venmoUrl, venmoName) },
     'whatsapp group': { text: `whatsapp group (${chatUrl})`, html: link(chatUrl, 'whatsapp group') },
     'group chat': { text: `whatsapp group (${chatUrl})`, html: link(chatUrl, 'whatsapp group') }, // older wording
   };
