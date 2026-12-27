@@ -267,7 +267,16 @@ function saveEvent_(d) {
     if (!id) id = date + '-' + Utilities.getUuid().slice(0, 4);
     const row = ["'" + id, date, "'" + time, safe_(type), safe_(title), safe_(description), capacity, !!e.hidden, status];
     if (existing) sh.getRange(existing.row, 1, 1, row.length).setValues([row]);
-    else sh.appendRow(row);
+    else {
+      // directly under the last gathering. appendRow would land near row 300, because the
+      // pre-filled checkboxes in "hide from site" count as used rows
+      const dates = sh.getRange(1, 2, Math.max(1, sh.getLastRow()), 1).getValues();
+      let at = dates.length;
+      while (at > 1 && String(dates[at - 1][0]).trim() === '') at--;
+      at++;
+      if (at > sh.getMaxRows()) sh.insertRowAfter(sh.getMaxRows());
+      sh.getRange(at, 1, 1, row.length).setValues([row]);
+    }
     SpreadsheetApp.flush();
   } finally {
     lock.releaseLock();
@@ -415,19 +424,27 @@ function tabName_(e) {
   return (day + ' · ' + e.title).toLowerCase().replace(/[\[\]*?\/\\:]/g, ' ').slice(0, 90);
 }
 
-// called on website visits (at most every 5 minutes): adds a tab for any event that has none,
-// including events typed straight into the "gatherings" tab
+// upcoming gatherings' tabs, soonest first: these belong at the far left of the sheet
+function upcomingTabs_(events, tabs) {
+  const today = isoToday_();
+  return events.filter(e => e.status === 'upcoming' && e.date >= today && tabs[e.id]).map(e => tabs[e.id]);
+}
+
+// called on website visits (at most every 5 minutes): adds a tab for any event that has none, including
+// events typed straight into the "gatherings" tab, and fixes tabs with an old name or in the wrong place
 function autoTabs_() {
   const cache = CacheService.getScriptCache();
   if (cache.get('tabsChecked')) return;
   cache.put('tabsChecked', '1', 300);
-  const tabs = eventTabs_();
-  if (readEvents_().some(e => e.status !== 'archived' && !tabs[e.id])) syncEventTabs_();
+  const tabs = eventTabs_(), events = readEvents_(), order = book_().getSheets().map(sh => sh.getName());
+  const off = events.some(e => e.status !== 'archived' &&
+    (!tabs[e.id] || (tabs[e.id].getName() !== tabName_(e) && order.indexOf(tabName_(e)) < 0)));
+  if (off || upcomingTabs_(events, tabs).some((sh, i) => order[i] !== sh.getName())) syncEventTabs_();
 }
 
 function syncEventTabs_() {
-  const ss = book_(), tabs = eventTabs_();
-  readEvents_().filter(e => e.status !== 'archived').forEach(e => {
+  const ss = book_(), tabs = eventTabs_(), events = readEvents_();
+  events.filter(e => e.status !== 'archived').forEach(e => {
     const name = tabName_(e);
     let sh = tabs[e.id];
     if (!sh) {
@@ -436,6 +453,7 @@ function syncEventTabs_() {
       sh.setFrozenRows(1);
       sh.getRange('L1').setValue("'" + e.id);
       sh.hideColumns(12);
+      tabs[e.id] = sh;
     } else if (sh.getName() !== name && !ss.getSheetByName(name)) {
       sh.setName(name);
     }
@@ -444,6 +462,11 @@ function syncEventTabs_() {
     sh.getRange('A:A').setNumberFormat('yyyy-mm-dd h:mm');
     sh.getRange('B:C').setNumberFormat('yyyy-mm-dd');
     sh.getRange('A2').setFormula('=IFERROR(SORT(FILTER(' + S + '!A2:J, IF(ISNUMBER(' + S + '!B2:B), TEXT(' + S + '!B2:B, "yyyy-mm-dd"), ' + S + '!B2:B)=$L$1), 1, TRUE), "no sign-ups yet")');
+  });
+  upcomingTabs_(events, tabs).forEach((sh, i) => {
+    if (sh.getIndex() === i + 1) return;
+    ss.setActiveSheet(sh);
+    ss.moveActiveSheet(i + 1);
   });
 }
 
