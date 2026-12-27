@@ -89,6 +89,7 @@ function doGet(e) {
   const cache = CacheService.getScriptCache();
   const hit = cache.get(SITE_CACHE_KEY);
   if (hit) return ContentService.createTextOutput(hit).setMimeType(ContentService.MimeType.JSON);
+  try { fillIds_(); } catch (err) { console.error('ids', err); }
   const out = JSON.stringify({ ok: true, gatherings: listGatherings_(), content: readContent_(), posts: listPosts_(false) });
   if (out.length < 90000) try { cache.put(SITE_CACHE_KEY, out, 60); } catch (err) { console.error('cache', err); }
   return ContentService.createTextOutput(out).setMimeType(ContentService.MimeType.JSON);
@@ -161,6 +162,33 @@ function handlePost_(e) {
 /* ------------------------------------------------------------------ */
 /* reading the sheet                                                   */
 /* ------------------------------------------------------------------ */
+// gatherings typed straight into the sheet can leave "id" blank: it is filled in once, from the date, and then
+// stays the same even if the date changes, so sign-ups never lose their gathering
+function fillIds_() {
+  const sh = sheet_(GATHERINGS_SHEET), last = sh.getLastRow();
+  if (last < 2) return;
+  const needs = r => idOf_(r[0]) === '' && r[1] !== '' && r[1] != null;
+  if (!sh.getRange(2, 1, last - 1, 2).getValues().some(needs)) return;
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(5000)) return;
+  try {
+    const tz = Session.getScriptTimeZone(), rows = sh.getRange(2, 1, last - 1, 2).getValues();
+    const used = {};
+    rows.forEach(r => { if (idOf_(r[0])) used[idOf_(r[0])] = true; });
+    rows.forEach((r, i) => {
+      const date = needs(r) ? toIsoDate_(r[1], tz) : '';
+      if (!date) return;
+      let id = date;
+      for (let n = 2; used[id]; n++) id = date + '-' + n; // a second gathering on the same day
+      used[id] = true;
+      sh.getRange(i + 2, 1).setValue("'" + id);
+    });
+    SpreadsheetApp.flush();
+  } finally {
+    lock.releaseLock();
+  }
+}
+
 function readEvents_() {
   const tz = Session.getScriptTimeZone();
   const counts = signupCounts_();
@@ -231,6 +259,7 @@ const ADMIN_ACTIONS = {
 };
 
 function adminData_() {
+  try { fillIds_(); } catch (err) { console.error('ids', err); }
   const tz = Session.getScriptTimeZone();
   const signups = sheet_(SIGNUPS_SHEET).getDataRange().getValues().slice(1).map((r, i) => ({
     row: i + 2,
